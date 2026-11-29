@@ -992,6 +992,39 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
   #st>.pgrid .ptile i{width:42px;height:42px;font-size:13px}
 }
 
+/* ===== Fırtına v3: gemi fırtınadan limana ===== */
+.keeper.st2{width:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px 14px;margin:0 0 12px;text-align:left}
+.st2h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.st2h .eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.st2h b{display:block;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:20px;margin-top:2px}
+.st2l{display:flex;gap:4px}.keeper.st2 .st2l svg{width:20px;height:28px}
+.st2l path{fill:var(--ink)}.st2l .tw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.st2l .lp{fill:var(--line)}.st2l .lp.on{fill:#f59e0b}
+.st2s{position:relative;height:84px;margin:12px 0 10px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,#dff1ed calc(var(--lit)*100%),#4a5f6e),color-mix(in srgb,#cfe9e3 calc(var(--lit)*100%),#5d7482));transition:background .5s}
+.keeper.st2 .st2r{position:absolute;inset:0;width:100%;height:100%;opacity:calc((1 - var(--lit))*.55)}
+.st2r path{stroke:#cfe0e6;stroke-width:1.4;stroke-linecap:round}
+.keeper.st2 .st2w{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px}
+.st2w path{fill:color-mix(in srgb,#14b8a6 calc(var(--lit)*100%),#2f4553);transition:fill .5s}
+.keeper.st2 .st2f{position:absolute;right:10px;bottom:8px;width:34px;height:56px;overflow:visible}
+.st2f path,.st2f .tw{fill:#fff;stroke:#0f2e2b;stroke-width:1.6;stroke-linejoin:round}.st2f>path:nth-child(2){fill:#0f2e2b}
+.st2f .bd{stroke:#0f766e;stroke-width:3}.st2f .lp{fill:#fbbf24;stroke:#0f2e2b;stroke-width:1.6}
+.st2f .bm{fill:#fde68a;stroke:none;opacity:calc(var(--lit)*.55)}
+.keeper.st2 .st2b{position:absolute;bottom:12px;width:34px;height:28px;margin-left:-17px;transition:left .55s cubic-bezier(.3,.1,.2,1);animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px) rotate(-3deg)}}
+.st2b .sl{fill:#fff;stroke:#0f2e2b;stroke-width:1.5;stroke-linejoin:round}.st2b .sl2{fill:#e3f3f0;stroke:#0f2e2b;stroke-width:1.5;stroke-linejoin:round}.st2b .hl{fill:#0f2e2b}
+.st2.hurt .st2s{box-shadow:inset 0 0 0 2px var(--bad)}
+.st2.hurt .st2b{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px) rotate(-8deg)}75%{transform:translateX(4px) rotate(6deg)}}
+.st2g{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.st2g i{height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.st2g i.ok{background:#14b8a6}.st2g i.cur{background:#f59e0b}
+.st2t{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--acc-tx);display:flex;align-items:center;gap:6px}
+.st2t::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b}
+[data-mode="dark"] .st2l path{fill:#cdeee9}[data-mode="dark"] .st2l .tw{stroke:#cdeee9}
+[data-mode="dark"] .st2s{background:linear-gradient(180deg,color-mix(in srgb,#14403b calc(var(--lit)*100%),#1b2a33),color-mix(in srgb,#0f3531 calc(var(--lit)*100%),#22333d))}
+@media (prefers-reduced-motion:reduce){.st2b{animation:none;transition:none}.st2.hurt .st2b{animation:none}}
+
 
 /* ===== Liman v3: bağlamlı fener ===== */
 .lmc{position:relative;display:grid;grid-template-columns:60px 1fr;gap:6px;align-items:center;margin:14px 0 0;border-radius:20px;background:linear-gradient(180deg,#f2f8f6,#e8f2ef);border:1px solid var(--line);padding:14px 16px 14px 4px;text-align:left;overflow:hidden;isolation:isolate;cursor:pointer;min-height:132px}

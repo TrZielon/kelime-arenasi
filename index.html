@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=33">
+<link rel="stylesheet" href="ortak.css?v=34">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=33"></script><script src="ortak.js?v=33"></script>
+<script src="firebase-config.js?v=34"></script><script src="ortak.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -631,7 +631,7 @@ function sessResume(i){
   const d=sessLoad(i);if(!d)return false;
   if(i===0){const q=d.q.map(byEn).filter(Boolean);if(!q.length)return false;K={q,total:d.total,known:d.known,flip:false};drawKart()}
   else if(i===2||i===3){const q=d.q.map(byEn).filter(Boolean);if(!q.length)return false;Q={m:i===2?'sec':'yaz',q,total:d.total,solved:d.solved,cur:null,tries:0,locked:false};nextQ()}
-  else if(i===4){const q=d.q.map(m=>({x:byEn(m.en),t:m.t,key:m.key,again:m.again})).filter(m=>m.x);if(!q.length)return false;B={q,total:d.total,ord:d.ord,lives:d.lives,hits:d.hits,miss:d.miss.map(byEn).filter(Boolean),locked:false,fell:d.fell};$('#hearts').hidden=false;drawHearts();nextBoss()}
+  else if(i===4){const q=d.q.map(m=>({x:byEn(m.en),t:m.t,key:m.key,again:m.again})).filter(m=>m.x);if(!q.length)return false;B={q,total:d.total,ord:d.ord,lives:d.lives,hits:d.hits,miss:d.miss.map(byEn).filter(Boolean),locked:false,fell:d.fell};$('#hearts').hidden=true;drawHearts();nextBoss()}
   else if(i===6){if(cur.groups[d.gi]&&cur.groups[d.gi].text)P.gi=d.gi;return false}
   else return false;
   const c=$('#cnt');KA.toast('Kaldığın yerden devam ediyorsun.');
@@ -983,19 +983,23 @@ function startBoss(){
   const last=q[q.length-1];if(!noType(last.x))last.t='yaz';last.key=1; // kilit taşı: son darbe yazarak
   const n=q.length,ord=[];for(let a=0,b=n-1;a<=b;a++,b--){ord.push(a);if(a!==b)ord.push(b)} // taşlar dıştan içe düşer, en son tepedeki kilit taşı
   B={q,total:n,ord,lives:LIVES,hits:0,miss:[],locked:false,fell:-1};
-  $('#hearts').hidden=false;drawHearts();nextBoss();
+  $('#hearts').hidden=true;nextBoss();
 }
 function drawHearts(){const h=$('#hearts');if(!h)return;const heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2 0 3.3 1 4.4 2.4 1.1-1.4 2.4-2.4 4.4-2.4 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';h.innerHTML=Array.from({length:LIVES},(_,i)=>`<span class="${i<B.lives?'':'off'}">${heart}</span>`).join('');h.setAttribute('aria-label',B.lives+' can')}
 function archSvg(){
-  const n=B.total,cx=160,cy=150,R=104,lit=B.hits/n;
-  const cloud=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})"><circle cx="-9" cy="2" r="9"/><circle cx="3" cy="-4" r="12"/><circle cx="14" cy="3" r="8"/><rect x="-18" y="2" width="40" height="9" rx="4.5"/></g>`;
-  const cl=Array.from({length:n},(_,i)=>{const a=Math.PI-((i+.5)/n)*Math.PI,x=(cx+R*Math.cos(a)).toFixed(1),y=(cy-12-R*.92*Math.sin(a)).toFixed(1);
-    const k=B.ord.indexOf(i),cls=k<B.hits?(k===B.fell?'fall':'gone'):k===B.hits?'cur':'';
-    return `<g class="cl ${cls}" style="--dx:${(Math.cos(a)*60).toFixed(0)}px">${cloud(x,y,1)}${cls==='cur'?`<path class="bolt" d="M${x} ${(+y+12).toFixed(1)}l-6 12h6l-4 11 11-15h-6l4-8z"/>`:''}</g>`}).join('');
-  const rain=Array.from({length:14},(_,i)=>`<path d="M${12+i*23} ${30+(i%3)*14}l-8 18"/>`).join('');
-  const left=B.total-B.hits;
-  return `<div class="keeper storm ${B.hurt?'hurt':''} ${B.fell>=0?'hit':''}" style="--lit:${lit.toFixed(2)};--rain:${(1-lit).toFixed(2)}"><svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" class="sky"/><path class="beam" d="M160 118L320 70V150Z"/><path class="beam" d="M160 118L0 70V150Z"/><g class="rain">${rain}</g>${cl}
-    <path class="seaz" d="M0 152c20-6 40-6 60 0s40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0 40 6 60 0V170H0Z"/><g class="lh"><path d="M150 152l3-30h14l3 30z"/><rect x="152" y="110" width="16" height="12" rx="2" class="lamp"/><path d="M149 110h22l-11-9z"/></g></svg><div class="kin"><b>${left} bulut</b><span>${B.q[0]&&B.q[0].key&&left===1?'Son bulut · son darbe':B.q[0]&&B.q[0].again?'Geri dönen bulut':'Fırtına'}</span></div></div>`;
+  const n=B.total,lit=B.hits/n,left=n-B.hits,q0=B.q[0];
+  const lamp=on=>`<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M7 6h6l-3-4z"/><rect x="6" y="6" width="8" height="7" rx="1.5" class="lp ${on?'on':''}"/><path d="M7 13l-2 13h10l-2-13" class="tw"/></svg>`;
+  const seg=Array.from({length:n},(_,i)=>`<i class="${i<B.hits?'ok':i===B.hits?'cur':''}"></i>`).join('');
+  const rain=Array.from({length:22},(_,i)=>`<path d="M${8+i*15} ${4+(i%4)*9}l-5 11"/>`).join('');
+  const x=(16+lit*76).toFixed(1);
+  const tag=q0&&q0.key&&left===1?'Son dalga · limana yazarak gir':q0&&q0.again?'Geri dönen dalga':'';
+  return `<div class="keeper st2 ${B.hurt?'hurt':''} ${B.fell>=0?'hit':''}" style="--lit:${lit.toFixed(2)}">
+    <div class="st2h"><div><span class="eyebrow">Fırtına geçişi</span><b>${left===0?'Limana vardın':left+' dalga kaldı'}</b></div><div class="st2l" aria-label="${B.lives} can">${Array.from({length:LIVES},(_,i)=>lamp(i<B.lives)).join('')}</div></div>
+    <div class="st2s" aria-hidden="true"><svg class="st2r" viewBox="0 0 330 60" preserveAspectRatio="none">${rain}</svg>
+      <svg class="st2w" viewBox="0 0 330 30" preserveAspectRatio="none"><path d="M0 14c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0V30H0Z"/></svg>
+      <svg class="st2f" viewBox="0 0 40 64"><path class="bm" d="M20 13L-120 -6V32Z"/><path d="M15 9h10l-5-6z"/><rect x="14" y="9" width="12" height="9" rx="2" class="lp"/><path d="M15 18l-3 40h16l-3-40" class="tw"/><path d="M13 32h14M12.4 45h15.2" class="bd"/></svg>
+      <svg class="st2b" style="left:${x}%" viewBox="0 0 36 30"><path d="M18 2v18M18 3l11 15H18z" class="sl"/><path d="M18 6l-9 12h9z" class="sl2"/><path d="M4 21h28l-5 7H9z" class="hl"/></svg></div>
+    <div class="st2g">${seg}</div>${tag?`<div class="st2t">${tag}</div>`:''}</div>`;
 }
 function nextBoss(){
   KA.closeLookup();
@@ -1003,10 +1007,10 @@ function nextBoss(){
   if(!B.q.length)return bossEnd(true);
   B.locked=false;prog(B.hits,B.total);
   B.fell=-1;B.hurt=false;const {x,t}=B.q[0],top=archSvg();
-  const lab=`Bulut ${B.hits+1}/${B.total} · `;
+  const lab=`Dalga ${B.hits+1}/${B.total} · `;
   if(t==='yaz'){
     B.cur={x,ans:x.en,t,m:pickM(x)};
-    ST().innerHTML=top+`<div class="card qcard"><div class="qlab">${lab}${B.q[0].key?'Son darbe · yaz':'Yaz'}</div><div class="qword">${esc(B.cur.m)}</div><input class="input yin" id="yin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz"><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="bcheck">${ic('ray')}Işık gönder</button></div><div id="fb"></div></div>`;
+    ST().innerHTML=top+`<div class="card qcard"><div class="qlab">${lab}${B.q[0].key?'Son dalga · limana yazarak gir':'Yaz'}</div><div class="qword">${esc(B.cur.m)}</div><input class="input yin" id="yin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz"><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="bcheck">${ic('ray')}Işık gönder</button></div><div id="fb"></div></div>`;
     setTimeout(()=>{const i=$('#yin');if(i)i.focus()},30);return;
   }
   if(t==='cumle'){const o=sentOpts(x);if(o){B.cur={x,t,ans:x.st,opts:o};ST().innerHTML=top;ST().insertAdjacentHTML('beforeend','<div id="mc"></div>');drawMCInto(B.cur,lab+'Cümlenin anlamı',`<div class="qsent">${KA.tokens(x.s)}</div>`);return}}
@@ -1022,16 +1026,16 @@ function bossResolve(ok,shown){
   save();prog(B.hits,B.total);
   const k=document.querySelector('.keeper');if(k)k.outerHTML=archSvg();
   const dead=B.lives<=0,won=!B.q.length;
-  feedback(ok,ok?(won?'Son bulut dağıldı, fener göründü!':'Bulut dağıldı!'):'Fırtına sertleşti',ok?esc(x.en)+' = '+esc(x.tr):'Doğru cevap: '+esc(shown)+(dead?'':' · bu bulut birazdan yine gelecek · '+B.lives+' can'),dead?'Sonucu gör':(won?'Limana dön':'Sıradaki bulut'));
+  feedback(ok,ok?(won?'Limana vardın!':'Dalgayı geçtin'):'Dalga gemiyi sarstı',ok?esc(x.en)+' = '+esc(x.tr):'Doğru cevap: '+esc(shown)+(dead?'':' · bu dalga birazdan yine gelecek · '+B.lives+' can kaldı'),dead?'Sonucu gör':(won?'Sonucu gör':'Sıradaki dalga'));
 }
 function bossMC(i){const q=B.cur;if(!q||B.locked||!q.opts)return;const ok=q.opts[i]===q.ans;document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});bossResolve(ok,q.ans)}
 async function bossYaz(){const q=B.cur;if(!q||B.locked||B.busy)return;const inp=$('#yin'),v=String(inp&&inp.value||'').trim();if(!v)return;B.busy=true;inp.disabled=true;let r={ok:false};try{r=await judgeEn(v,q.x,q.m,$('#fb'))}finally{B.busy=false}if(B.cur!==q)return;bossResolve(r.ok,q.x.en);if(r.ok&&r.how!=='exact'){const s2=document.querySelector('#fb .msg span');if(s2)s2.innerHTML=`${esc(HOW[r.how])} · listendeki kelime: <b>${esc(q.x.en)}</b>`}}
 function bossEnd(won){
   sessClear(4);$('#hearts').hidden=true;
   const rev=B.miss.length?`<div class="brev"><span class="eyebrow">Fırtınada zorlandığın kelimeler</span>${B.miss.map(x=>`<div><button class="ka-icon-btn" data-say="${esc(x.en)}" aria-label="Dinle">${ic('sound')}</button><b>${esc(x.en)}</b><span>${esc(x.tr)}</span></div>`).join('')}</div>`:'';
-  if(won){finish(4,'Fırtınayı atlattın!',`${B.total} bulut · ${B.lives} can kaldı${B.miss.length?'':' · kusursuz'}`);if(rev)ST().querySelector('.done-card').insertAdjacentHTML('beforeend',rev);return}
+  if(won){finish(4,'Fırtınayı atlattın, limana vardın',`${B.total} dalga · ${B.lives} can kaldı${B.miss.length?'':' · kusursuz geçiş'}`);if(rev)ST().querySelector('.done-card').insertAdjacentHTML('beforeend',rev);return}
   KA.sfx.bad();prog(B.hits,B.total);
-  ST().innerHTML=`<div class="card done-card"><div class="bigic bad">${mic('boss')}</div><h2>Fırtına bu sefer güçlü çıktı</h2><p class="mut">${B.hits}/${B.total} bulutu dağıttın. Aşağıdaki kelimelere bir bak, sonra tekrar dene.</p>${rev}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-p btn-lg" data-m="4">${ic('reset')}Tekrar dene</button><button class="btn btn-ghost" data-m="0">Liman ile tekrar et</button></div></div>`;
+  ST().innerHTML=`<div class="card done-card"><div class="bigic bad">${mic('boss')}</div><h2>Fırtına bu sefer güçlü çıktı</h2><p class="mut">${B.hits}/${B.total} dalgayı geçtin. Aşağıdaki kelimelere bir bak, sonra tekrar dene.</p>${rev}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-p btn-lg" data-m="4">${ic('reset')}Tekrar dene</button><button class="btn btn-ghost" data-m="0">Liman ile tekrar et</button></div></div>`;
 }
 
 /* ---------- 6. Cümle: bütün cümleler, onar onar ---------- */
