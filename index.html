@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=32">
+<link rel="stylesheet" href="ortak.css?v=33">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=32"></script><script src="ortak.js?v=32"></script>
+<script src="firebase-config.js?v=33"></script><script src="ortak.js?v=33"></script>
 <script>
 (function(){
 'use strict';
@@ -658,24 +658,49 @@ function startKart(){
   const s=shuf(pool).sort((a,b)=>bx(a)-bx(b));
   K={q:s,total:s.length,known:0,flip:false};drawKart();
 }
+/* Liman · bağlamlı fener. Uzun cümlelerde kelimenin çevresinden kısa bir pencere gösterilir; tamamı açılınca altta durur. */
+const RAYS=[[33,14,33,4],[41,16,47,8],[45,23,54,20],[25,16,19,8],[21,23,12,20]];
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lhSvg(k){return `<svg viewBox="0 0 66 126" aria-hidden="true">${RAYS.map((r,j)=>`<line class="ray ${j<k?'on':''}" x1="${r[0]}" y1="${r[1]}" x2="${r[2]}" y2="${r[3]}"/>`).join('')}<path class="st" d="M27 18h12l-6-7z"/><rect class="lamp" x="26.5" y="18" width="13" height="11" rx="2"/><path class="st" d="M24 29h18"/><path class="st" d="M27 29l-6 88h24l-6-88"/><path class="band" d="M25.4 56h15.2M23.8 84h18.4"/><path class="st" d="M10 117h46"/><path class="st" d="M0 123c6-3 10-3 16 0s10 3 16 0 10-3 16 0 10 3 18 1" opacity=".4"/></svg>`}
+const MAXW=16;
+function ctxOf(x){
+  const s=String(x&&x.s||'').trim();if(!s)return null;
+  const W=s.split(/\s+/),norm=w=>w.toLowerCase().replace(/[^a-z'-]/g,'');
+  const forms=KA.forms(x.en).map(f=>f.split(/\s+/).map(norm));
+  let at=-1,len=1;
+  for(const f of forms){for(let i=0;i<W.length&&at<0;i++){const ok=f.every((p,k)=>{const w=norm(W[i+k]||'');if(!w)return false;if(w===p)return true;const st=p.slice(0,Math.max(4,p.length-2));return p.length>=4&&w.startsWith(st)});if(ok){at=i;len=f.length}}if(at>=0)break}
+  let a=0,b=W.length;
+  if(W.length>MAXW){if(at>=0){a=Math.max(0,at-6);b=Math.min(W.length,a+MAXW);a=Math.max(0,b-MAXW)}else b=MAXW}
+  const html=W.slice(a,b).map((w,k)=>{const i=a+k;return at>=0&&i>=at&&i<at+len?`<mark>${esc(w)}</mark>`:esc(w)}).join(' ');
+  return {html:(a>0?'… ':'')+html+(b<W.length?' …':''),cut:a>0||b<W.length,found:at>=0};
+}
 function drawKart(){
   if(!K.q.length){const m=KA.meta();m.kart=(m.kart||0)+K.total;KA.saveMeta(m);return finish(0,'Limandaki bütün kelimelerle tanıştın','Liman')}
   const x=K.q[0];prog(K.known,K.total);
-  const open=K.stage==='open',ajar=K.stage==='hint',cf=K.conf;
-  // ipucu: Türkçe anlamın her kelimesinin ilk harfi görünür, gerisi gizli; varsa bir eş anlamlı
+  const open=K.stage==='open',ajar=K.stage==='hint',cf=K.conf,kat=bx(x),cx=ctxOf(x);
+  // ipucu: Türkçe anlamın her kelimesinin yalnızca ilk harfi (az ipucu, daha kalıcı öğrenme)
   const mask=t=>String(t).split(/(\s+|,|\/)/).map(w=>/^[\wçğıöşüÇĞİÖŞÜ]+$/i.test(w)&&w.length>1?w[0]+'·'.repeat(w.length-1):w).join('');
-  const hint=ajar?`<span class="slab">İpucu</span><div class="tr hintw">${esc(mask(x.tr))}</div>${x.syn&&x.syn[0]?`<span class="hsyn">eş anlamlısı: <b>${esc(x.syn[0])}</b></span>`:''}`:'';
-  const extra=open?`${x.syn&&x.syn.length?`<div class="syns"><span class="slab">Eş anlamlılar</span>${x.syn.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}${x.s?`<div class="sentbox" data-stop><div class="row" style="justify-content:space-between;gap:8px;margin-bottom:4px"><span class="slab">Örnek cümle</span><button class="ka-icon-btn" data-say="${esc(x.s)}" aria-label="Cümleyi dinle">${ic('sound')}</button></div><div class="stx">${KA.tokens(x.s)}</div>${x.st?`<details class="st"><summary>Türkçesini göster</summary>${esc(x.st)}</details>`:''}</div>`:''}`:'';
-  ST().innerHTML=`<div class="card qcard gk ${open?'open':'ask'}" id="gk"><span class="hint">${open?(cf===2?'Emindin':cf===1?'Tahmin ettin':'Bilmiyordun')+' · kitap açıldı':(ajar?'Kitap aralandı. İpucu yetti mi?':'Anlamı kitabın içinde. Ne kadar eminsin?')}</span><div class="qword">${esc(x.en)}</div><div class="row" style="justify-content:center;gap:8px"><span class="tag">Kat ${bx(x)}</span><button class="btn btn-ghost btn-sm" data-say="${esc(x.en)}">${ic('sound')}Dinle</button></div>
-    <div class="arch ${ajar?'ajar':''}"><div class="inside">${ajar?hint:`<span class="slab">Türkçe anlamı</span><div class="tr">${open?esc(x.tr):''}</div>`}</div><i class="leaf l"><u></u><u></u></i><i class="leaf r"><u></u><u></u></i><span class="lintel"></span></div>${extra}</div>
-  <div class="cardbtns gkb">${ajar?`<button class="btn btn-ok btn-lg" data-conf="1" data-go="1" style="grid-column:span 2">Hatırladım, kitabı aç</button><button class="btn btn-ghost btn-lg" data-conf="0">Yine de bilmiyorum</button>`:!open?`<button class="btn btn-ok btn-lg" data-conf="2">Eminim</button><button class="btn btn-acc btn-lg" data-conf="1">Sanırım</button><button class="btn btn-ghost btn-lg" data-conf="0">Bilmiyorum</button>`
+  const top=open||ajar?`<span class="slab">${ajar?'İpucu':'Türkçe anlamı'}</span><div class="tr ${ajar?'hintw':''}">${esc(ajar?mask(x.tr):x.tr)}</div>`
+    :`<span class="slab">${cx?'Bağlamda düşün':'Anlamını aklından geçir'}</span>`;
+  const scene=`<div class="lmc ${open?'lit':ajar?'dim':''} ${cx?'':'nocx'}"><div class="lmt-tw"><span class="bm"></span>${lhSvg(kat)}</div><div class="lmt">${top}${cx?`<p class="ctx" lang="en">${cx.html}</p>`:''}</div></div>`;
+  const full=x.s?`<div class="sentbox" data-stop><div class="row" style="justify-content:space-between;gap:8px;margin-bottom:4px"><span class="slab">${cx&&cx.cut?'Cümlenin tamamı':'Örnek cümle'}</span><button class="ka-icon-btn" data-say="${esc(x.s)}" aria-label="Cümleyi dinle">${ic('sound')}</button></div>${cx&&!cx.cut?'':`<div class="stx">${KA.tokens(x.s)}</div>`}${x.st?`<details class="st"><summary>Türkçesini göster</summary>${esc(x.st)}</details>`:''}</div>`:'';
+  const extra=open?`${x.syn&&x.syn.length?`<div class="syns"><span class="slab">Eş anlamlılar</span>${x.syn.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}${full}`:'';
+  ST().innerHTML=`<div class="card qcard gk ${open?'open':'ask'}" id="gk"><span class="hint">${open?(cf===2?'Emindin':cf===1?'Tahmin ettin':'Bilmiyordun')+' · fener yandı':(ajar?'Kısık ışık: ipucu yetti mi?':'Ne kadar eminsin?')}</span><div class="qword">${esc(x.en)}</div><div class="row" style="justify-content:center;gap:8px"><span class="tag" id="gkat">Kat ${kat}</span><button class="btn btn-ghost btn-sm" data-say="${esc(x.en)}">${ic('sound')}Dinle</button></div>
+    ${scene}${extra}</div>
+  <div class="cardbtns gkb">${ajar?`<button class="btn btn-ok btn-lg" data-conf="1" data-go="1" style="grid-column:span 2">Hatırladım, aç</button><button class="btn btn-ghost btn-lg" data-conf="0">Yine de bilmiyorum</button>`:!open?`<button class="btn btn-ok btn-lg" data-conf="2">Eminim</button><button class="btn btn-acc btn-lg" data-conf="1">Sanırım</button><button class="btn btn-ghost btn-lg" data-conf="0">Bilmiyorum</button>`
     :cf===0?`<button class="btn btn-p btn-lg" data-k="0" style="grid-column:1/-1">Öğrendim, sonra tekrar sor${ic('arrow')}</button>`
     :`<button class="btn btn-bad btn-lg" data-k="0">Yanılmışım</button><button class="btn btn-ok btn-lg" data-k="1" style="grid-column:span 2">Doğru bildim</button>`}</div>`;
 }
 function answerKart(ok){
-  const x=K.q.shift();
-  if(ok){cur.prog.box[x.en]=Math.min(5,bx(x)+(K.conf===2?2:1));K.known++;addXp(K.conf===2?2:1)}else{cur.prog.box[x.en]=1;K.q.splice(Math.min(K.q.length,4+((Math.random()*3)|0)),0,x)}
-  K.flip=false;K.stage='ask';K.conf=null;save();drawKart();
+  if(K.busy)return;const cf=K.conf,x=K.q.shift(),k0=bx(x);
+  if(ok){cur.prog.box[x.en]=Math.min(5,k0+(cf===2?2:1));K.known++;addXp(cf===2?2:1)}
+  else{cur.prog.box[x.en]=1;const p=cf===2?2+((Math.random()*2)|0):4+((Math.random()*3)|0);K.q.splice(Math.min(K.q.length,p),0,x)}
+  K.flip=false;K.stage='ask';K.conf=null;save();
+  const b=document.querySelector('.gkb');
+  // emin olunan yanlış: doğru cevaba dikkat çek (hiperdüzeltme etkisi), kelime daha erken geri gelir
+  if(!ok&&cf===2&&b){b.outerHTML=`<div class="hcn" role="status"><b>Emin olduğun bir yanlış.</b> Bu tür hatalar, doğru cevaba dikkatle bakınca en iyi düzelen hatalardır. Anlamı bir kez daha oku; kelime birkaç kart sonra yine gelecek.</div><div class="cardbtns gkb"><button class="btn btn-p btn-lg" data-hcn style="grid-column:1/-1">Anladım, devam et${ic('arrow')}</button></div>`;return}
+  if(ok&&b&&!REDUCED){const k1=bx(x);K.busy=1;b.querySelectorAll('button').forEach(z=>z.disabled=true);document.querySelectorAll('#gk .lmc .ray').forEach((r,j)=>{if(j<k1)r.classList.add('on');if(j>=k0&&j<k1)r.classList.add('new')});const t=$('#gkat');if(t)t.textContent='Kat '+k1;setTimeout(()=>{K.busy=0;drawKart()},380);return}
+  drawKart();
 }
 
 /* ---------- 2. Eşleştir ---------- */
@@ -1425,7 +1450,8 @@ document.addEventListener('click',e=>{
   const sy=t.closest('[data-say]');if(sy){KA.speak(sy.dataset.say);return}
   const mb=t.closest('[data-m]');if(mb&&!mb.closest('.ka-mode')){openMode(+mb.dataset.m);return}
   const pkb=t.closest('[data-pack]');if(pkb){KA.activeId(pkb.dataset.pack);renderHome();return}
-  if(K&&mode===0&&(K.stage!=='open'&&K.stage!=='hint')&&t.closest('#gk .arch')){K.stage='hint';drawKart();return}
+  if(K&&mode===0&&t.closest('[data-hcn]')){drawKart();return}
+  if(K&&mode===0&&(K.stage!=='open'&&K.stage!=='hint')&&t.closest('#gk .lmc')){K.stage='hint';K.hinted=1;drawKart();return}
   const cfb=t.closest('[data-conf]');if(cfb&&K){const c=+cfb.dataset.conf;if(c===1&&(K.stage!=='open'&&K.stage!=='hint')&&!cfb.dataset.go){K.stage='hint';K.hinted=1;drawKart();return}K.conf=c;K.stage='open';if(K.q[0])KA.speak(K.q[0].en);drawKart();return}
   const kb=t.closest('[data-k]');if(kb){answerKart(kb.dataset.k==='1');return}
   const mw=t.closest('[data-mw]');if(mw){pickEsle(+mw.dataset.mw,mw);return}

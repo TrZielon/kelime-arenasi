@@ -991,3 +991,34 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
   #st>.pgrid .ptile{min-height:104px;padding:18px 20px;border-radius:20px;font-size:clamp(18px,1.6vw,22px);gap:14px}
   #st>.pgrid .ptile i{width:42px;height:42px;font-size:13px}
 }
+
+
+/* ===== Liman v3: bağlamlı fener ===== */
+.lmc{position:relative;display:grid;grid-template-columns:60px 1fr;gap:6px;align-items:center;margin:14px 0 0;border-radius:20px;background:linear-gradient(180deg,#f2f8f6,#e8f2ef);border:1px solid var(--line);padding:14px 16px 14px 4px;text-align:left;overflow:hidden;isolation:isolate;cursor:pointer;min-height:132px}
+.gk.open .lmc{cursor:default}
+.lmc .lmt-tw svg{display:block;width:54px;height:104px;overflow:visible;margin:0 auto}
+.lmc .st{fill:none;stroke:#0f766e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.lmc .band{stroke:#0f766e;stroke-width:2.2;opacity:.55}
+.lmc .lamp{fill:#f2f8f6;stroke:#0f766e;stroke-width:2.2;transition:fill .2s}
+.lmc .ray{stroke:#b9d0cb;stroke-width:2.6;stroke-linecap:round;transition:stroke .3s}.lmc .ray.on{stroke:#e9b45a}
+.lmc.lit .lamp{fill:#fbbf24}.lmc.dim .lamp{fill:#fde68a}.lmc.lit .ray.on,.lmc.dim .ray.on{stroke:#f59e0b}
+.lmc .ray.new{animation:lmRay .5s ease-out}
+@keyframes lmRay{40%{stroke:#fde68a;stroke-width:4.5}}
+.lmc .bm{position:absolute;left:34px;top:30px;width:620px;height:200px;margin-top:-100px;transform-origin:0 50%;pointer-events:none;z-index:-1;opacity:0;background:radial-gradient(ellipse 70% 50% at 0 50%,rgba(251,191,36,.36),rgba(251,191,36,.1) 55%,rgba(251,191,36,0) 80%);clip-path:polygon(0 47%,100% 16%,100% 84%,0 53%)}
+.lmc.lit .bm{animation:lmSweep .45s .05s cubic-bezier(.3,.1,.2,1) forwards}.lmc.dim .bm{animation:lmSweepD .45s .05s cubic-bezier(.3,.1,.2,1) forwards}
+@keyframes lmSweep{0%{opacity:0;transform:rotate(-14deg)}30%{opacity:1}100%{opacity:.8;transform:rotate(9deg)}}
+@keyframes lmSweepD{0%{opacity:0;transform:rotate(-14deg)}100%{opacity:.45;transform:rotate(5deg)}}
+.lmc .slab{display:block}
+.lmc .tr{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(24px,6.4vw,30px);line-height:1.15;color:var(--p);margin:2px 0 6px;animation:lmRise .25s .1s both}
+.lmc.dim .tr{color:var(--ink2);letter-spacing:.04em}
+@keyframes lmRise{from{opacity:0;transform:translateY(6px)}}
+.lmc .ctx{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.lmc.lit .ctx,.lmc.dim .ctx{font-size:14px;-webkit-line-clamp:3}
+.lmc .ctx mark{background:none;color:var(--ink);font-weight:800;box-shadow:inset 0 -.42em 0 rgba(251,191,36,.38);padding:0 .1em}
+.lmc.nocx .lmt .slab{font-size:13px;letter-spacing:.06em}
+.hcn{margin:12px 0 0;padding:12px 14px;border-radius:14px;border-left:4px solid #f59e0b;background:rgba(245,158,11,.12);font-size:14px;line-height:1.5;color:var(--ink);animation:lmRise .25s ease-out}
+.hcn b{color:var(--acc-tx)}
+.hcn+.gkb{position:static}
+[data-mode="dark"] .lmc{background:linear-gradient(180deg,#0f2b28,#0c2421)}
+[data-mode="dark"] .lmc .st,[data-mode="dark"] .lmc .band{stroke:#5eead4}[data-mode="dark"] .lmc .lamp{fill:#0f2b28;stroke:#5eead4}[data-mode="dark"] .lmc .ray{stroke:#2b524d}
+[data-mode="dark"] .hcn b{color:#fbbf24}
+@media (prefers-reduced-motion:reduce){.lmc.lit .bm,.lmc.dim .bm{animation:none;opacity:.6}.lmc .tr,.hcn{animation:none}}
