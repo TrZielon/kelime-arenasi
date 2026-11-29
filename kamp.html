@@ -16,7 +16,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 .kh{padding:26px;margin-bottom:16px}
 .kh h1{font-size:clamp(28px,4vw,40px);margin:6px 0 8px}
@@ -39,7 +39,7 @@
 .gap:hover{background:var(--p-soft)}
 .gap.ok{background:var(--ok);border-color:var(--ok);color:#fff}.gap.no{background:var(--bad);border-color:var(--bad);color:#fff}
 .ins{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--acc-soft);font-family:Fraunces,serif;font-size:17.5px;line-height:1.6}
-.ins small{display:block;font:800 11px "Plus Jakarta Sans";letter-spacing:.1em;color:var(--acc2);margin-bottom:4px}
+.ins small{display:block;font:800 11px "Plus Jakarta Sans";letter-spacing:.1em;color:var(--acc-tx);margin-bottom:4px}
 .placed{background:color-mix(in srgb,var(--ok) 22%,transparent);border-radius:4px;padding:0 2px}
 .opts{display:grid;gap:8px;margin-top:14px}
 .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:600 15px/1.45 "Plus Jakarta Sans";color:var(--ink);cursor:pointer}
@@ -59,11 +59,12 @@
 .miss{text-align:left;margin-top:16px;display:grid;gap:8px}
 .miss div{padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
 @media (max-width:820px){.modes{grid-template-columns:1fr}.psg{font-size:17px}.case{font-size:17px}.stage{padding:16px}}
+.kmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.kmore a{display:flex;align-items:center;gap:12px;padding:14px 16px;text-decoration:none;color:var(--ink);min-height:64px}.kmore i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--p-soft);color:var(--p);flex:none}.kmore i svg{width:20px;height:20px}.kmore b{display:block;font-size:15px}.kmore small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
 </style>
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script>
 (()=>{
 const {$,esc,shuf}=KA,ic=KA.ic;
@@ -114,9 +115,9 @@ async function load(){
 }
 function hub(){
   G=null;if(location.hash)history.replaceState(null,'',location.pathname);const b=best();
-  $('#main').innerHTML=`<div class="gtop"><a class="btn btn-ghost btn-sm" href="oyunlar.html">${ic('back')}Oyun Salonu</a></div><section class="card kh"><span class="eyebrow">Oyun Salonu · BUEPT Okuma Kampı</span><h1>Sınavın en sık soru tiplerini çalış</h1><p>20 Boğaziçi deneme sınavını inceledim ve en çok tekrar eden üç soru tipini çıkardım. Paragraflar ve vakalar o sınavların konu seçimine, paragraf yapısına ve cümle mantığına göre, senin kelimelerinle <b>sıfırdan</b> yazılır; her tur yenidir.</p></section>
+  $('#main').innerHTML=`<section class="card kh"><span class="eyebrow">Okuma · BUEPT Okuma Kampı</span><h1>Sınavın en sık soru tiplerini çalış</h1><p>20 Boğaziçi deneme sınavını inceledim ve en çok tekrar eden üç soru tipini çıkardım. Paragraflar ve vakalar o sınavların konu seçimine, paragraf yapısına ve cümle mantığına göre, senin kelimelerinle <b>sıfırdan</b> yazılır; her tur yenidir.</p></section>
   <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="card mcard" data-go="${k}" style="--g:${m.g}"><span class="mi">${ic(m.i)}</span><b>${m.n}</b><p>${m.d}</p><small>${m.k}${b[k]!=null?` · En iyi: ${b[k]}`:''}</small></button>`).join('')}</div>
-  <p class="mut" style="margin-top:16px;font-size:13.5px"><a href="oyunlar.html">← Oyun Salonu</a> · <a href="deneme.html">Tam deneme sınavı oluştur →</a></p>`;
+  <div class="sec-h" style="margin-top:22px"><h2 class="ka-ray">${ic('ray','ry')}Diğer okuma çalışmaları</h2></div><div class="kmore"><a class="card" href="sinav.html"><i>${ic('exam')}</i><span><b>Sınav odası</b><small>Hazır BUEPT tarzı sınavlar</small></span></a><a class="card" href="deneme.html"><i>${ic('pen')}</i><span><b>Deneme sınavı oluştur</b><small>Süreli, tam reading</small></span></a><a class="card" href="haber.html"><i>${ic('news')}</i><span><b>Haber oku</b><small>Güncel metinle pratik</small></span></a><a class="card" href="lab.html"><i>${ic('game')}</i><span><b>Okuma oyunları</b><small>Mimar, Sempozyum, Tuzak…</small></span></a></div>`;
 }
 
 /* ---------- Ortak oyun akışı ---------- */
@@ -134,7 +135,7 @@ function round(data){
   else q=shuf(data||[]).slice(0,ROUND).map(x=>Object.assign({},x,{o:shuf(x.o)}));
   Object.assign(G,{i:0,ok:0,streak:0,miss:[],q});next();
 }
-function hud(){const h=$('#hud');if(h)h.innerHTML=`<span class="tag">${Math.min(G.i+1,G.q.length)}/${G.q.length}</span><span class="tag" style="background:var(--ok-soft);color:var(--ok)">${ic('check')}${G.ok}</span>${G.streak>=2?`<span class="tag" style="background:var(--acc-soft);color:var(--acc2)">${ic('flame')}${G.streak}</span>`:''}`}
+function hud(){const h=$('#hud');if(h)h.innerHTML=`<span class="tag">${Math.min(G.i+1,G.q.length)}/${G.q.length}</span><span class="tag" style="background:var(--ok-soft);color:var(--ok)">${ic('check')}${G.ok}</span>${G.streak>=2?`<span class="tag" style="background:var(--acc-soft);color:var(--acc-tx)">${ic('flame')}${G.streak}</span>`:''}`}
 function stage(h){const s=$('#stg');if(!s)return;s.innerHTML=h;hud()}
 function score(ok){if(ok){G.ok++;G.streak++;KA.sfx.ok();try{KA.addXp(2)}catch(e){}}else{G.streak=0;KA.sfx.bad()}}
 function fb(ok,h,body,miss){if(!ok&&miss)G.miss.push(miss);hud();const f=$('#fb');f.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b class="h">${h}</b>${body}</div><div class="row" style="margin-top:12px"><button class="btn btn-p" data-a="next" id="nx">${G.i+1<G.q.length?'Devam':'Sonucu gör'}${ic('arrow')}</button></div>`;const n=$('#nx');if(n)n.focus({preventScroll:true});f.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -196,7 +197,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(!G||e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Enter'&&$('#nx')){e.preventDefault();G.i++;next();return}const k='1234'.indexOf(e.key);if(k>=0&&!G.lock&&G.q.length&&G.i<G.q.length){if(G.m==='yer')ansYer(k);else(G.m==='vaka'?ansVaka:ansAna)(k)}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(MODES[h]&&(!G||G.m!==h))play(h);else if(!h&&G)hub()});
-KA.nav('oyunlar.html');
+KA.nav('kamp.html');
 const h=location.hash.slice(1);if(MODES[h])play(h);else hub();
 })();
 </script>

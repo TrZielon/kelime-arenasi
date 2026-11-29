@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f766e">
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 .hub-h{padding:24px 26px;position:relative;overflow:hidden}
 .hub-h h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0}
@@ -21,14 +21,14 @@
 .gcatbar{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin:6px 0 -6px;background:var(--bg);scrollbar-width:none}.gcatbar::-webkit-scrollbar{display:none}
 .gcatbar button{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
 .gcatbar button i{font-style:normal;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;background:var(--soft);color:var(--mut)}
-.gcatbar button.on{background:var(--p);border-color:var(--p);color:var(--p-ink)}.gcatbar button.on i{background:rgba(255,255,255,.22);color:inherit}
-.gcats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.gcats span{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--g);opacity:.9}.gcats span+span:before{content:'·';margin-right:5px;color:var(--mut)}
+.gcatbar button.on{background:var(--p);border-color:var(--p);color:var(--p-ink)}.gcatbar button.on i{background:rgba(0,0,0,.22);color:inherit}
+.gcats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.gcats span{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:color-mix(in srgb,var(--g) 72%,var(--ink))}.gcats span+span:before{content:'·';margin-right:5px;color:var(--mut)}
 .gcard{--g:var(--p);border-radius:24px;background:var(--card);box-shadow:0 0 0 1.5px var(--line) inset,var(--sh1);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s var(--spring),box-shadow .25s}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--g) 50%,var(--line)) inset,var(--sh2)}
 .gart{height:150px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--g) 22%,var(--card)),color-mix(in srgb,var(--g) 6%,var(--card)));overflow:hidden}
 .gart svg{position:absolute;inset:0;width:100%;height:100%}
 .gart .pb{position:absolute;right:12px;top:12px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--card);color:var(--ink2);box-shadow:var(--sh1)}
-.gart .nw{position:absolute;left:12px;top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--acc);color:#1f1300}
+.gart .nw{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--acc);color:#1f1300}
 .gbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .gbody h3{margin:0;font-size:22px}
 .gbody p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
@@ -75,7 +75,7 @@
 .charge{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0 2px}
 .charge i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0}
 .chargel{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mut)}
-.combo{position:absolute;left:50%;top:40%;translate:-50% -50%;font-family:Fraunces,serif;font-weight:800;font-size:34px;color:var(--acc2);pointer-events:none;animation:comboUp 1s var(--out) forwards;white-space:nowrap;text-shadow:0 2px 0 var(--card)}
+.combo{position:absolute;left:50%;top:40%;translate:-50% -50%;font-family:Fraunces,serif;font-weight:800;font-size:34px;color:var(--acc-tx);pointer-events:none;animation:comboUp 1s var(--out) forwards;white-space:nowrap;text-shadow:0 2px 0 var(--card)}
 @keyframes comboUp{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-50px) scale(1)}}
 /* MAKAS */
 .rail svg{width:100%;height:auto;display:block}
@@ -84,13 +84,13 @@
 .rail .tie{stroke:var(--line);stroke-width:2}
 .rail .st rect{fill:var(--card);stroke:var(--line2);stroke-width:2}
 .rail .st text{font:800 15px "Plus Jakarta Sans",sans-serif;fill:var(--ink);text-anchor:middle}
-.rail .st .ty{font-size:10px;fill:var(--mut);letter-spacing:.05em}
+.rail .st .ty{font-size:11px;fill:var(--mut);letter-spacing:.05em}
 .rail .st.ok rect{fill:var(--ok-soft);stroke:var(--ok)}
 .rail .st.no rect{fill:var(--bad-soft);stroke:var(--bad)}
 .rail .train .car{fill:var(--p)}.rail .train .win{fill:var(--p-ink);opacity:.85}.rail .train .chim{fill:var(--acc)}
 .rail .lever{cursor:pointer}
 .rsent{font-family:Fraunces,serif;font-size:clamp(18px,2.8vw,23px);line-height:1.5;text-align:center;margin:6px 0 12px;min-height:3em}
-.rsent .cn{display:inline-block;min-width:96px;border-bottom:3px solid var(--acc);color:var(--acc2);font-weight:800}
+.rsent .cn{display:inline-block;min-width:96px;border-bottom:3px solid var(--acc);color:var(--acc-tx);font-weight:800}
 .rsent .cn.ok{color:var(--ok);border-color:var(--ok);animation:kaStamp .45s var(--spring)}
 .rsent .cn.no{color:var(--bad);border-color:var(--bad)}
 .tbar{height:6px;border-radius:4px;background:var(--soft);overflow:hidden;margin-bottom:10px}
@@ -124,13 +124,13 @@
 .trn{font-size:14.5px;color:var(--ink2);text-align:center;margin-top:10px;animation:kaRise .4s var(--out)}
 .trn b{display:block;font-family:Fraunces,serif;color:var(--ink);font-size:17px;margin-bottom:2px}
 @media (max-width:760px){.games{grid-template-columns:1fr}.howto{grid-template-columns:1fr}.gart{height:128px}}
-@media (max-width:520px){.hub-h{padding:18px}.stage{padding:14px}.gopts{grid-template-columns:1fr 1fr}.gopts button{padding:12px 8px;font-size:14.5px}.plank{font-size:10px;height:34px}.bridge{height:160px}}
+@media (max-width:520px){.hub-h{padding:18px}.stage{padding:14px}.gopts{grid-template-columns:1fr 1fr}.gopts button{padding:12px 8px;font-size:14.5px}.plank{font-size:11px;height:34px}.bridge{height:160px}}
 #wsx{margin:16px auto 6px;max-width:760px;text-align:left}#wsx .wsrc{margin:0}
 </style>
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="view"></div></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -297,7 +297,7 @@ function railSvg(r,pick,res){
   const ties=[];for(let x=30;x<200;x+=22)ties.push(`<path class="tie" d="M${x} 118v24"/>`);
   return `<svg viewBox="0 0 600 260" id="rsvg">${ties.join('')}${RP.map((d,i)=>`<path class="trk ${pick===i?'on':''}" d="${d}" id="rp${i}"/>`).join('')}
    <g class="lever"><circle cx="200" cy="130" r="13" fill="var(--card)" stroke="var(--p)" stroke-width="4"/><path d="M200 130 L${pick==null?222:pick===0?218:pick===2?218:226} ${pick==null?130:pick===0?112:pick===2?148:130}" stroke="var(--p)" stroke-width="5" stroke-linecap="round"/></g>
-   ${r.o.map((o,i)=>`<g class="st ${res!=null&&i===r.k?'ok':res!=null&&i===pick&&i!==r.k?'no':''}" data-mo="${i}" style="cursor:pointer"><rect x="474" y="${ys[i]-24}" width="120" height="48" rx="12"/><text x="534" y="${ys[i]-2}" ${o.length>13?'style="font-size:11.5px"':''}>${esc(o.replace(',',''))}</text><text class="ty" x="534" y="${ys[i]+15}">${res!=null?r.ty[i].toUpperCase():'İSTASYON'}</text></g>`).join('')}
+   ${r.o.map((o,i)=>`<g class="st ${res!=null&&i===r.k?'ok':res!=null&&i===pick&&i!==r.k?'no':''}" data-mo="${i}" style="cursor:pointer"><rect x="474" y="${ys[i]-24}" width="120" height="48" rx="12"/><text x="534" y="${ys[i]-2}" ${o.length>13?'style="font-size:12px"':''}>${esc(o.replace(',',''))}</text><text class="ty" x="534" y="${ys[i]+15}">${res!=null?r.ty[i].toUpperCase():'İSTASYON'}</text></g>`).join('')}
    <g class="train" id="trn"><rect class="car" x="-26" y="-14" width="52" height="28" rx="8"/><rect class="win" x="-16" y="-8" width="12" height="9" rx="2"/><rect class="win" x="2" y="-8" width="12" height="9" rx="2"/><rect class="chim" x="18" y="-24" width="8" height="11" rx="2"/></g></svg>`;
 }
 function makasIntro(){setTimeout(()=>KA.src.bar('#wsx',SRCQ.makas));

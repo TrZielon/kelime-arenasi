@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 :root{--c0:#0f766e;--c1:#c0392b;--c2:#c98a0b;--sand:#efe2c0;--sand-ink:#5b4a22;--sea1:#cdebe7;--sea2:#94cfc8;--coast:#8a7442;--bord:rgba(70,52,18,.38);--gold:#f59e0b}
 [data-mode="dark"]{--c0:#1fb8a4;--c1:#e5574a;--c2:#e9a92c;--sand:#4a5541;--sand-ink:#d6dccf;--sea1:#0d302e;--sea2:#071d1c;--coast:#0b1716;--bord:rgba(0,0,0,.5)}
@@ -66,7 +66,7 @@ body.ingame .ka-tabbar{display:none}
 .pl .pi{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.15}
 .pl .nm{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl .sc{font-family:Fraunces,serif;font-size:21px;font-variant-numeric:tabular-nums}
-.pl .st{font-size:11.5px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.pl .st{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
 .pl .tw{display:inline-flex;gap:2px}.pl .tw i{width:6px;height:8px;border-radius:1.5px;background:currentColor}.pl .tw i.off{opacity:.2}
 .pl.turn{border-color:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
 .pl.dead{opacity:.45;filter:grayscale(.8)}
@@ -75,7 +75,7 @@ body.ingame .ka-tabbar{display:none}
 .pl .ans.lock{transform:scale(1);background:var(--ink2)}
 .pl .ans.ok{transform:scale(1);background:var(--ok)}
 .pl .ans.no{transform:scale(1);background:var(--bad)}
-.pl .fl{color:var(--gold);font-weight:800;font-size:11.5px;display:none}
+.pl .fl{color:var(--gold);font-weight:800;font-size:12px;display:none}
 .pl .fl.on{display:inline-flex;align-items:center}
 @keyframes pulse{50%{opacity:.45}}
 .board{padding:0;overflow:hidden;position:relative}
@@ -85,8 +85,8 @@ body.ingame .ka-tabbar{display:none}
 .joks{display:flex;gap:6px}
 .jk{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:12.5px;color:var(--ink2)}
 .jk svg{width:15px;height:15px}
-.jk i{font-style:normal;min-width:16px;height:16px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:11px}
-.jk.use{border-color:var(--gold);color:var(--acc2);background:var(--acc-soft)}
+.jk i{font-style:normal;min-width:16px;height:16px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12px}
+.jk.use{border-color:var(--gold);color:var(--acc-tx);background:var(--acc-soft)}
 .jk:disabled{opacity:.4;cursor:default}
 .mapw{position:relative;background:var(--sea2)}
 .mapw svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -107,7 +107,7 @@ body.ingame .ka-tabbar{display:none}
 .lb{pointer-events:none;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;text-anchor:middle;paint-order:stroke;stroke-linejoin:round}
 .lbn{font-size:8.6px;fill:var(--sand-ink);stroke:var(--sand);stroke-width:2.6;letter-spacing:.02em}
 .lbn.own{fill:#fff;stroke:rgba(0,0,0,.35)}
-.lbv{font-size:11px;fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:3}
+.lbv{font-size:12px;fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:3}
 .cap{pointer-events:none}
 .float{font:900 15px "Plus Jakarta Sans",sans-serif;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3.5;fill:#fff;animation:fup 1.5s ease-out forwards;pointer-events:none}
 .float.g{fill:#fde047}.float.r{fill:#fecaca}
@@ -129,7 +129,7 @@ body.ingame .ka-tabbar{display:none}
 .qh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .qtag{font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:10px;background:var(--p-soft);color:var(--p);line-height:1.3}
 .qtag.duel{background:var(--bad-soft);color:var(--bad)}
-.qtag.spec{background:var(--acc-soft);color:var(--acc2)}
+.qtag.spec{background:var(--acc-soft);color:var(--acc-tx)}
 .tmr{position:relative;width:44px;height:44px;flex:0 0 44px}
 .tmr svg{width:44px;height:44px;transform:rotate(-90deg)}
 .tmr circle{fill:none;stroke-width:3.5}
@@ -234,7 +234,7 @@ body.ingame .ka-tabbar{display:none}
   #rd{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:560px){
-  .pls{gap:6px}.pl{padding:7px 8px;gap:6px}.pl .emb{width:24px;height:28px;flex-basis:24px}.pl .sc{font-size:17px}.pl .st{font-size:10.5px}.pl .nm{font-size:11.5px}
+  .pls{gap:6px}.pl{padding:7px 8px;gap:6px}.pl .emb{width:24px;height:28px;flex-basis:24px}.pl .sc{font-size:17px}.pl .st{font-size:12px}.pl .nm{font-size:12px}
   .opts3{grid-template-columns:1fr}.choice{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
   .steps{display:none}.hero-txt{padding:0 18px;margin-top:-44px}.hero-txt p{font-size:14.5px}.rankcard{margin:16px 18px 20px}.cfg{padding:18px}
   .bhead{padding:8px 10px}.jk span{display:none}#jk{display:none}
@@ -244,7 +244,7 @@ body.ingame .ka-tabbar{display:none}
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -613,7 +613,7 @@ function end(){
   const missed=[...new Map(G.missed.map(x=>[x.en,x])).values()];
   const hgt=[132,104,86],acc=st.tot?Math.round(st.ok/st.tot*100):0;
   $('#main').innerHTML=`<section class="card end"><span class="eyebrow">${esc(MODES[CFG.mode].n)} · ${esc(DIFF[CFG.diff].n)}</span><h1>${won?(alive().length<2?'Bütün harita senin!':'Takımadanın hâkimi sensin!'):!G.pl[0].alive?'Başkentin düştü':order[1]===0?'İkinci oldun, az kaldı':'Bu sefer olmadı'}</h1>
-  <p class="mut" style="margin:0">${my} puan · +${xp} XP${after.i>before.i?` · <b style="color:var(--acc2)">Yeni rütbe: ${esc(after.n)}</b>`:` · Rütben: ${esc(after.n)}`}</p>
+  <p class="mut" style="margin:0">${my} puan · +${xp} XP${after.i>before.i?` · <b style="color:var(--acc-tx)">Yeni rütbe: ${esc(after.n)}</b>`:` · Rütben: ${esc(after.n)}`}</p>
   <div class="podium">${[order[1],order[0],order[2]].map((i,k)=>`<div style="background:${col(i)};min-height:${hgt[[1,0,2][k]]}px">${emblem(i,1)}<b>${score(i)}</b><small>${['2.','1.','3.'][k]} · ${esc(G.pl[i].n)}</small></div>`).join('')}</div>
   ${medals.length?`<div class="medals">${medals.map(([i,n],k)=>`<span class="medal" style="animation-delay:${k*.12}s"><i>${ic(i)}</i>${esc(n)}</span>`).join('')}</div>`:''}
   <div class="tiles"><div><b>%${acc}</b><span>${st.ok}/${st.tot} doğru</span></div><div><b>${st.best}</b><span>en uzun seri</span></div><div><b>${st.caps+st.razed}</b><span>fetih</span></div><div><b>${st.def}</b><span>savunma</span></div></div>

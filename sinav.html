@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 :root{--inkc:#1f3fb0;--hand:Caveat,"Segoe Print","Bradley Hand",cursive}
 /* ---------- Kütüphane ---------- */
@@ -132,7 +132,7 @@
 .sheet{position:sticky;top:130px;max-height:calc(100vh - 146px);display:flex;flex-direction:column;overflow:hidden}
 .sh-h{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .types{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.types span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--ink2)}
+.types span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--ink2)}
 .sh-tabs{display:flex;gap:4px;padding:3px;border-radius:11px;background:var(--soft);margin-top:10px}
 .sh-tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px;font-weight:800;font-size:13px;color:var(--mut)}
 .sh-tabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
@@ -151,11 +151,11 @@
 .sop{flex:1;min-width:0;text-align:left;border:1.5px dashed var(--line2);border-radius:10px;background:transparent;padding:6px 9px;font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sop.has{border-style:solid;color:var(--ink);font-family:var(--hand);font-size:17px;padding:3px 9px}
 .skey{flex:1;min-height:34px;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--card);font-size:13px;resize:vertical}
-.ttag{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--mut);flex:0 0 auto}
-.aib{flex:0 0 auto;font-weight:800;font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--acc-soft);color:var(--acc2);border:0}
+.ttag{font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--mut);flex:0 0 auto}
+.aib{flex:0 0 auto;font-weight:800;font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--acc-soft);color:var(--acc-tx);border:0}
 .qrow .fl{margin-left:auto;width:30px;height:30px;flex:0 0 30px;border:0;background:none;border-radius:8px;color:var(--line2);display:grid;place-items:center}
 .qrow .fl svg{width:16px;height:16px}
-.qrow .fl.on{color:var(--acc2)}
+.qrow .fl.on{color:var(--acc-tx)}
 .qrow.ok{background:var(--ok-soft)}.qrow.no{background:var(--bad-soft)}
 .qrow.ok .bub button.on{background:var(--ok);border-color:var(--ok)}
 .qrow.no .bub button.on{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -165,7 +165,7 @@
 .qrow.part{background:color-mix(in srgb,#f59e0b 16%,var(--card))}
 .qrow.part .bub button.on{background:#d97706;border-color:#d97706;color:#fff}
 .bub.multi button{border-radius:8px}
-.autosave{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.autosave{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut)}
 .autosave svg{width:13px;height:13px;color:var(--ok)}
 .info.mkread{display:grid;gap:8px;justify-items:start}
 .rdm{display:flex;gap:10px;align-items:flex-start;text-align:left;max-width:440px;margin:14px auto 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;line-height:1.45;color:var(--ink2);cursor:pointer}
@@ -202,7 +202,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script type="module">
 const {$,esc}=KA;const ic=KA.ic;
 const icT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>';

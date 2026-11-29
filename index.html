@@ -24,13 +24,13 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
 .hero .sub{color:var(--ink2);font-size:15.5px;max-width:520px}
 .hero .row{margin-top:20px}
-.rank{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--acc-soft);color:var(--acc2);font-weight:800;font-size:12.5px}
+.rank{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--acc-soft);color:var(--acc-tx);font-weight:800;font-size:12.5px}
 [data-mode="dark"] .rank{color:var(--acc)}
 .rank svg{width:15px;height:15px}
 .hello{font-size:13.5px;color:var(--mut);font-weight:700;margin:4px 2px 10px}
@@ -48,7 +48,7 @@
 .today .st.done b{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line2)}
 .today .st.now{background:var(--acc-soft);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .today .st.now i{background:var(--acc);color:var(--acc-ink)}
-.today .st em{margin-left:auto;color:var(--acc2)}.today .st em svg{width:18px;height:18px}
+.today .st em{margin-left:auto;color:var(--acc-tx)}.today .st em svg{width:18px;height:18px}
 .lsel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .lsel .select{width:auto;min-height:40px;max-width:230px}
 .lname{font-size:13px;font-weight:700}
@@ -79,7 +79,7 @@
 .ring .meta{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mut)}
 .ring.done .ico{background:var(--ok-soft);color:var(--ok)}
 .ring.next{border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft),var(--sh1)}
-.ring .st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.ring .st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
 .ring.done .st{background:var(--ok-soft);color:var(--ok)}
 .ring.next .st{background:var(--p);color:var(--p-ink)}
 .ring.boss .ico{background:var(--bad-soft);color:var(--bad)}
@@ -97,7 +97,7 @@
 .badges{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
 .badge{text-align:center;padding:12px 6px;border-radius:16px;background:var(--soft);font-size:12px;font-weight:800;color:var(--mut);opacity:.55}
 .badge.on{opacity:1;background:var(--acc-soft);color:var(--ink)}
-.badge div{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--acc2)}
+.badge div{width:38px;height:38px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--acc-tx)}
 .badge div svg{width:20px;height:20px}
 .prep{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-bottom:16px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--acc-soft)}
 .prep p{margin:0;flex:1;font-size:14px;font-weight:600;line-height:1.45}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -482,9 +482,9 @@ function renderHome(){
   }
   const aid=KA.activeId();cur=packs.find(p=>p.id===aid)||packs[0];KA.activeId(cur.id);fixPack(cur);
   if(!cur.aud&&!AUD_RUN.has(cur.id)&&cur.id!=='def'&&cur.id!=='unk')setTimeout(()=>runAudit(cur),300);
-  const styCard=(!AUD_RUN.has(cur.id)&&!BUSY&&cur.sty!==2&&cur.id!=='unk'&&cur.items.some(x=>x.s))?`<div class="card prep"><span style="color:var(--acc2)">${ic('spark')}</span><p><b>Yeni BUEPT üslubu hazır.</b> Bu listenin cümle ve paragraflarını yenileyelim mi? İlerlemen korunur.</p><div class="row" style="gap:6px"><button class="btn btn-acc btn-sm" data-a="styup">${ic('reset')}Yenile</button><button class="btn btn-ghost btn-sm" data-a="styno">Şimdilik kalsın</button></div></div>`:'';
+  const styCard=(!AUD_RUN.has(cur.id)&&!BUSY&&cur.sty!==2&&cur.id!=='unk'&&cur.items.some(x=>x.s))?`<div class="card prep"><span style="color:var(--acc-tx)">${ic('spark')}</span><p><b>Yeni BUEPT üslubu hazır.</b> Bu listenin cümle ve paragraflarını yenileyelim mi? İlerlemen korunur.</p><div class="row" style="gap:6px"><button class="btn btn-acc btn-sm" data-a="styup">${ic('reset')}Yenile</button><button class="btn btn-ghost btn-sm" data-a="styno">Şimdilik kalsın</button></div></div>`:'';
   const audCard=AUD_RUN.has(cur.id)?`<div class="card prep"><span class="ka-spin"></span><p>Yapay zekâ kartlarını denetliyor: yer değiştirmiş, karışmış ya da yanlış anlamlı kartlar düzeltiliyor…</p></div>`:
-    (cur.audLog&&cur.audLog.length&&!cur.audSeen)?`<div class="card prep"><span style="color:var(--acc2)">${ic('spark')}</span><p>Yapay zekâ listende <b>${cur.audLog.length} kartı</b> düzeltti (yer değiştirmiş dil, aynı satıra karışmış kelimeler, yanlış anlam).</p><div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" data-a="audlog">Neleri düzeltti?</button>${cur.bak?'<button class="btn btn-ghost btn-sm" data-a="audundo">Geri al</button>':''}<button class="btn btn-acc btn-sm" data-a="audok">Tamam</button></div></div>`:'';
+    (cur.audLog&&cur.audLog.length&&!cur.audSeen)?`<div class="card prep"><span style="color:var(--acc-tx)">${ic('spark')}</span><p>Yapay zekâ listende <b>${cur.audLog.length} kartı</b> düzeltti (yer değiştirmiş dil, aynı satıra karışmış kelimeler, yanlış anlam).</p><div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" data-a="audlog">Neleri düzeltti?</button>${cur.bak?'<button class="btn btn-ghost btn-sm" data-a="audundo">Geri al</button>':''}<button class="btn btn-acc btn-sm" data-a="audok">Tamam</button></div></div>`:'';
   const st=cur.prog.steps,done=st.filter(Boolean).length,nx=nextMode(),meta=KA.meta();
   const learned=cur.items.filter(x=>bx(x)>=3).length,acc=meta.tot?Math.round(meta.ok/meta.tot*100)+'%':'—';
   const ms=missing(cur),needs=ms.tr+ms.s+ms.g>0;
@@ -493,9 +493,9 @@ function renderHome(){
   const maxT=Math.max(1,...tiers.map(t=>t.n));
   const badges=[['İlk liman','kart',st[0]||meta.kart>0],['Keskin göz','sec',meta.tot>=30&&meta.ok/meta.tot>=.9],['7 gün seri','flame',KA.streak(meta)>=7],['Fırtınayı atlatan','boss',!!st[4]],['Yazar','yaz',!!st[3]],['Feneri yakan','para',!!st[6]]];
   H.innerHTML=`
-  ${audCard||(needs?'':styCard)}${!audCard&&needs?`<div class="card prep" id="prep"><span style="color:var(--acc2)">${ic('spark')}</span><p id="prepTxt">${BUSY?'Hazırlanıyor…':`Bu listede ${[ms.tr&&ms.tr+' kelimenin anlamı',ms.s&&ms.s+' kelimenin örnek cümlesi',ms.g&&ms.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik.`}</p><button class="btn btn-acc btn-sm" data-a="prep" ${BUSY?'disabled':''}>${ic('spark')}Hazırla</button></div>`:''}
   ${todayHtml(nx)}
   <div class="sec-h"><h2 class="ka-ray">${ic('ray','ry')}Kelime rotası</h2><div class="lsel"><span class="rank">${ic('lh')}${rankOf(cur.prog.xp||0)}</span>${packs.length>1?`<select class="select" id="pk" aria-label="Liste seç">${packs.map(p=>`<option value="${esc(p.id)}" ${p.id===cur.id?'selected':''}>${esc(p.name)} (${p.items.length})</option>`).join('')}</select>`:`<span class="mut lname">${esc(cur.name)} · ${cur.items.length} kelime</span>`}</div></div>
+  ${audCard||(needs?'':styCard)}${!audCard&&needs?`<div class="card prep" id="prep"><span style="color:var(--acc-tx)">${ic('spark')}</span><p id="prepTxt">${BUSY?'Hazırlanıyor…':`Bu listede ${[ms.tr&&ms.tr+' kelimenin anlamı',ms.s&&ms.s+' kelimenin örnek cümlesi',ms.g&&ms.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik.`}</p><button class="btn btn-acc btn-sm" data-a="prep" ${BUSY?'disabled':''}>${ic('spark')}Hazırla</button></div>`:''}
   ${roadHtml(st,nx)}
   ${hubHtml()}
   <section class="stats">
@@ -1022,7 +1022,7 @@ function nextGroup(){
   C.gi=ni;groupCumle();
 }
 function stripCumle(){const done=cDone();
-  if(C.bu)return srcBar(5)+`<div class="groups scr">${C.G.map((g,i)=>{const t=buTitle(g[0].t),h=g.reduce((n,x)=>n+x.hit.length,0);return `<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="${esc(t)}">${esc(t.length>22?t.slice(0,20)+'…':t)}${h?` <b style="color:var(--acc2)">★${h}</b>`:''}</button>`}).join('')}</div>`;
+  if(C.bu)return srcBar(5)+`<div class="groups scr">${C.G.map((g,i)=>{const t=buTitle(g[0].t),h=g.reduce((n,x)=>n+x.hit.length,0);return `<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="${esc(t)}">${esc(t.length>22?t.slice(0,20)+'…':t)}${h?` <b style="color:var(--acc-tx)">★${h}</b>`:''}</button>`}).join('')}</div>`;
   return `<div class="groups">${C.G.map((g,i)=>`<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="Grup ${i+1}">${i+1}</button>`).join('')}</div>`}
 function ctxHtml(x){const t=BUDB&&BUDB.texts.find(v=>v.id===x.t),p=t&&t.paras[x.pi];if(!p)return '';const k=p.indexOf(x.s);return `<div class="ctxp">${k<0?esc(p):esc(p.slice(0,k))+'<mark>'+esc(x.s)+'</mark>'+esc(p.slice(k+x.s.length))}</div>`}
 function markHits(s,hit){let h=KA.tokens(s);if(!hit||!hit.length)return h;const F=myForms();return h.replace(/<span class="tk" data-w="([^"]+)">/g,(m,w)=>{const en=F.get(w.toLowerCase())||[...F.keys()].find(f=>f.length>4&&w.toLowerCase().startsWith(f.replace(/e$/,'')))&&F.get([...F.keys()].find(f=>f.length>4&&w.toLowerCase().startsWith(f.replace(/e$/,''))));return en&&hit.includes(en)?`<span class="tk hit" data-w="${w}">`:m})}

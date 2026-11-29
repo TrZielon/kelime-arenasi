@@ -16,14 +16,14 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=25">
+<link rel="stylesheet" href="ortak.css?v=26">
 <style>
 :root{--sans:"Plus Jakarta Sans",system-ui,sans-serif}
 .lh{padding:24px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
 .lh h1{font-size:clamp(28px,4vw,40px);margin:6px 0 8px}.lh p{color:var(--ink2);margin:0}
 .prof{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .pchip{display:flex;flex-direction:column;align-items:center;min-width:74px;padding:10px 12px;border-radius:16px;background:var(--soft)}
-.pchip b{font:800 20px var(--sans)}.pchip small{font-size:11.5px;font-weight:700;color:var(--mut)}
+.pchip b{font:800 20px var(--sans)}.pchip small{font-size:12px;font-weight:700;color:var(--mut)}
 .lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lcard{padding:0;text-align:left;border:1px solid var(--line);cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;overflow:hidden}
 .lcard:hover{border-color:var(--g);transform:translateY(-2px)}
@@ -31,9 +31,9 @@
 .lcard .art:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.18))}
 .lcard .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
 .lcard b{font-family:Fraunces,serif;font-size:21px}.lcard p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5}
-.tags{display:flex;gap:5px;flex-wrap:wrap}.tags span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}.tags span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
 .tags span.big{background:var(--g);color:#fff}
-.stars{color:var(--acc2);letter-spacing:2px;font-size:15px}
+.stars{color:var(--acc-tx);letter-spacing:2px;font-size:15px}
 .sec{margin-top:20px}.sec h2{font-size:21px;margin:0 0 10px}
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pu{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:6px}
@@ -47,7 +47,7 @@
 .hud{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:0 0 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(0,0,0,.05)}
 .hud .hp{font-size:17px;letter-spacing:1px}.hud .hp .x{filter:grayscale(1);opacity:.3}
 .hud .h{font:800 14px var(--sans);padding:5px 10px;border-radius:999px;background:var(--soft)}
-.hud .h.cb{background:var(--acc-soft);color:var(--acc2)}
+.hud .h.cb{background:var(--acc-soft);color:var(--acc-tx)}
 .hud .pus{display:flex;gap:5px;margin-left:auto}
 .hud .pus button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:4px 9px;font:800 13px var(--sans);color:var(--ink);cursor:pointer;display:flex;gap:4px;align-items:center}
 .hud .pus button:disabled{opacity:.35;cursor:default}.hud .pus button.act{border-color:var(--p);background:var(--p-soft)}
@@ -64,7 +64,7 @@
 .how{display:grid;gap:8px;margin:10px 0}.how div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45}.how i{font-style:normal;font-size:18px}
 .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
 .diff button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;font:800 14px var(--sans);color:var(--ink);cursor:pointer}
-.diff button small{display:block;font-weight:600;font-size:11.5px;color:var(--mut);margin-top:3px}
+.diff button small{display:block;font-weight:600;font-size:12px;color:var(--mut);margin-top:3px}
 .diff button.on{border-color:var(--p);background:var(--p-soft)}
 .minishop{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .minishop button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font:700 13px var(--sans);color:var(--ink);cursor:pointer}
@@ -74,9 +74,9 @@
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .shake{animation:sh .4s}
 .flt{position:fixed;z-index:999;pointer-events:none;font:800 20px var(--sans);color:var(--ok);text-shadow:0 2px 8px rgba(0,0,0,.15);animation:fl 1s ease-out forwards}
-.flt.no{color:var(--bad)}.flt.cb{color:var(--acc2);font-size:24px}
+.flt.no{color:var(--bad)}.flt.cb{color:var(--acc-tx);font-size:24px}
 @keyframes fl{0%{transform:translate(-50%,0) scale(.8);opacity:0}15%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{transform:translate(-50%,-60px);opacity:0}}
-.banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);z-index:998;font:800 32px Fraunces,serif;color:var(--acc2);text-shadow:0 4px 20px rgba(0,0,0,.2);pointer-events:none;animation:bn 1.2s forwards;white-space:nowrap}
+.banner{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);z-index:998;font:800 32px Fraunces,serif;color:var(--acc-tx);text-shadow:0 4px 20px rgba(0,0,0,.2);pointer-events:none;animation:bn 1.2s forwards;white-space:nowrap}
 @keyframes bn{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
 /* mimar */
 .mgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:start}
@@ -105,7 +105,7 @@ mark.cue{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;
 .mod .bb{flex:1;padding:14px 16px;border-radius:4px 18px 18px 18px;background:var(--soft);font-family:Fraunces,serif;font-size:19px;line-height:1.5}
 .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
 .who button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font:700 14px var(--sans);color:var(--ink);cursor:pointer;text-align:left}
-.who button small{display:block;font-weight:600;font-size:11.5px;color:var(--mut)}
+.who button small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
 .who button.ok{border-color:var(--ok);background:var(--ok-soft)}.who button.no{border-color:var(--bad);background:var(--bad-soft)}.who button.gone{opacity:.25}
 .rep{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}.rep i{display:block;height:100%;background:linear-gradient(90deg,#6d28d9,var(--acc2));transition:width .5s}
 .wl{font-size:13px;color:var(--mut);font-weight:700}
@@ -135,7 +135,7 @@ mark.cue{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;
 .coins{display:flex;gap:4px;align-items:center}.coins i{width:18px;height:18px;border-radius:50%;background:var(--acc2);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}.coins i.u{background:var(--soft);box-shadow:none}.coins i.over{background:var(--bad)}
 /* sonuç */
 .end{text-align:center;padding:28px}.end .big{font:800 50px var(--sans);color:var(--p)}
-.end .st{font-size:40px;letter-spacing:6px;color:var(--acc2)}
+.end .st{font-size:40px;letter-spacing:6px;color:var(--acc-tx)}
 .gain{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .gain span{padding:8px 12px;border-radius:999px;background:var(--soft);font:800 14px var(--sans)}
 .rev{text-align:left;display:grid;gap:8px;margin-top:16px}
@@ -147,7 +147,7 @@ mark.cue{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=25"></script><script src="ortak.js?v=25"></script>
+<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
 <script>
 (()=>{
 const {$,esc,shuf}=KA,ic=KA.ic;

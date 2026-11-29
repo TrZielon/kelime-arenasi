@@ -1,8 +1,8 @@
 /* Pharos · ortak tasarım dosyası (bütün sayfalar kullanır) */
 :root,[data-mode="light"]{
-  --bg:#f3f7f6;--bg2:#e8f1ef;--card:#ffffff;--card2:#f8fbfa;--ink:#0f2e2b;--ink2:#33524e;--mut:#5f7a76;
+  --bg:#f3f7f6;--bg2:#e8f1ef;--card:#ffffff;--card2:#f8fbfa;--ink:#0f2e2b;--ink2:#33524e;--mut:#526d69;
   --line:#d8e6e3;--line2:#c3d8d4;--soft:#ebf4f2;--p:#0f766e;--p2:#14b8a6;--p-ink:#ffffff;--p-soft:#d7efeb;
-  --acc:#f59e0b;--acc2:#d97706;--acc-ink:#2a1700;--acc-soft:#fdf1d9;
+  --acc:#f59e0b;--acc2:#d97706;--acc-tx:#a14a07;--acc-ink:#2a1700;--acc-soft:#fdf1d9;
   --ok:#15803d;--ok-soft:#dcf3e4;--bad:#dc2626;--bad-soft:#fde4e4;--warn:#b45309;
   --sh1:0 1px 2px rgba(15,46,43,.06),0 2px 8px rgba(15,46,43,.05);
   --sh2:0 2px 4px rgba(15,46,43,.05),0 14px 34px -14px rgba(15,46,43,.25);
@@ -11,7 +11,7 @@
 [data-mode="dark"]{
   --bg:#061312;--bg2:#0a1d1b;--card:#0d2421;--card2:#102b28;--ink:#e6f4f1;--ink2:#bcd5d0;--mut:#86a8a2;
   --line:#1d3b37;--line2:#28504a;--soft:#11302c;--p:#2dd4bf;--p2:#5eead4;--p-ink:#03201c;--p-soft:#0f3a35;
-  --acc:#fbbf24;--acc2:#f59e0b;--acc-ink:#2a1700;--acc-soft:#33280e;
+  --acc:#fbbf24;--acc2:#f59e0b;--acc-tx:#fbbf24;--acc-ink:#2a1700;--acc-soft:#33280e;
   --ok:#34d399;--ok-soft:#0e3326;--bad:#f87171;--bad-soft:#3a1616;--warn:#fbbf24;
   --sh1:0 1px 2px rgba(0,0,0,.4);
   --sh2:0 2px 6px rgba(0,0,0,.35),0 18px 40px -18px rgba(0,0,0,.7);
@@ -62,7 +62,7 @@ img{max-width:100%}
   .ka-mode button{padding:0 9px}
   .ka-hide-sm{display:none!important}
   .ka-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .ka-tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:800}
+  .ka-tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:800}
   .ka-tabbar a svg{width:22px;height:22px}
   .ka-tabbar a.on{color:var(--p);background:var(--p-soft)}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -72,7 +72,7 @@ img{max-width:100%}
 .ka-wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
 @media (max-width:820px){.ka-wrap{padding:16px 14px 40px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh1)}
-.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .mut{color:var(--mut)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:13px;border:1px solid transparent;font-weight:800;font-size:14.5px;text-decoration:none;transition:transform .08s,filter .15s,background .15s;white-space:nowrap}
 .btn:active{transform:translateY(1px)}
@@ -92,7 +92,7 @@ img{max-width:100%}
 .pill:hover{background:var(--soft)}
 .pill.on{border-color:var(--p);color:var(--p);background:var(--p-soft)}
 .pill:disabled{opacity:.45;cursor:default}
-.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--soft);color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--ink2)}
 .input,.textarea,.select{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:12px 14px;outline:none;transition:border-color .15s}
 .input:focus,.textarea:focus,.select:focus{border-color:var(--p)}
 .textarea{min-height:120px;resize:vertical;line-height:1.55}
@@ -229,7 +229,7 @@ body .tkt::before{top:-13px}body .tkt::after{bottom:-13px}
 .tk-stub{border-left:2px dashed var(--line2);display:grid;place-items:center;text-align:center;padding:12px 8px;background:var(--card2)}
 .tk-stub svg{width:30px;height:30px;color:var(--acc);fill:var(--acc);transform-origin:50% 100%;animation:kaFlick 1.7s ease-in-out infinite}
 .tk-stub b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1}
-.tk-stub span{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.tk-stub span{font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
 .tring{position:relative;width:84px;height:84px;flex:0 0 84px}
 .tring svg{width:84px;height:84px;transform:rotate(-90deg)}
 .tring circle{fill:none;stroke-width:4.2;stroke-linecap:round}
@@ -237,13 +237,13 @@ body .tkt::before{top:-13px}body .tkt::after{bottom:-13px}
 .tring .v{stroke:var(--p);stroke-dasharray:100;animation:kaRing 1.3s .3s var(--out) backwards}
 @keyframes kaRing{from{stroke-dashoffset:100}}
 .tring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.05}
-.tring b{font-size:21px}.tring span{font-size:11px;color:var(--mut);font-weight:700}
+.tring b{font-size:21px}.tring span{font-size:12px;color:var(--mut);font-weight:700}
 .tk-txt{flex:1;min-width:170px}
 .tk-txt h3{font-size:18px;margin:2px 0 8px}
 .week{display:flex;gap:6px}
-.week span{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--mut);border:1.5px dashed var(--line2)}
+.week span{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut);border:1.5px dashed var(--line2)}
 .week span.d{border:0;background:var(--p);color:var(--p-ink);animation:kaStamp .45s var(--spring) backwards;animation-delay:calc(.5s + var(--i)*.09s)}
-.week span.t{border:2px solid var(--acc);color:var(--acc2)}
+.week span.t{border:2px solid var(--acc);color:var(--acc-tx)}
 @keyframes kaStamp{from{opacity:0;transform:scale(2.2) rotate(-25deg)}}
 /* yol */
 body .road{padding:14px 22px 10px;overflow:hidden}
@@ -273,7 +273,7 @@ body .road{padding:14px 22px 10px;overflow:hidden}
 .rstop.up .lab{bottom:68px}.rstop.dn .lab{top:72px}
 .rstop .lab b{display:block;font-size:14.5px}
 .rstop .lab span{font-size:12px;color:var(--mut);font-weight:700}
-.rstop.now .lab span{color:var(--acc2);font-weight:800}
+.rstop.now .lab span{color:var(--acc-tx);font-weight:800}
 .rstop.done .lab span{color:var(--ok)}
 @media (max-width:900px){
   body .road{padding:14px 14px 10px}
@@ -333,7 +333,7 @@ body .badge b{font-variant-numeric:tabular-nums}
 #kaXp{font-variant-numeric:tabular-nums}
 .ka-links a{white-space:nowrap}
 @media (max-width:1340px){.ka-mode button span{display:none}.ka-mode button{padding:0 9px}.ka-links a{padding:8px 10px}}
-@media (max-width:820px){.ka-tabbar a{white-space:nowrap;font-size:10.5px}}
+@media (max-width:820px){.ka-tabbar a{white-space:nowrap;font-size:12px}}
 @media (max-width:600px){body .pwa{flex-wrap:wrap}body .pwa>div{flex:1 1 180px}}
 /* ---------- Kıvrımlı alt çizgi ---------- */
 .sq{position:relative;white-space:nowrap}
@@ -344,7 +344,7 @@ body .badge b{font-variant-numeric:tabular-nums}
 /* ---------- Günün kelimesi + liste desteleri ---------- */
 .xrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;margin-top:16px}
 body .wod{padding:20px 22px;display:grid;gap:6px;align-content:start;position:relative;overflow:hidden}
-.wod .tape{position:absolute;top:16px;right:-36px;transform:rotate(38deg);background:var(--acc);color:var(--acc-ink);font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:4px 42px}
+.wod .tape{position:absolute;top:16px;right:-36px;transform:rotate(38deg);background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 42px}
 .wod h3{font-size:clamp(28px,4vw,38px);margin:0;display:flex;flex-wrap:wrap;padding-right:40px}
 .wod h3 span{display:inline-block;animation:kaDrop .6s var(--spring) backwards;animation-delay:calc(.4s + var(--i,0)*.05s)}
 @keyframes kaDrop{from{opacity:0;transform:translateY(-22px) rotate(-12deg)}}
@@ -394,7 +394,7 @@ body #st>.gkb{animation:none;grid-template-columns:1fr 1fr 1fr}
 .gk.open .leaf.r{animation:kaLeafR .75s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes kaLeafL{to{transform:perspective(600px) rotateY(82deg);opacity:.0}}
 @keyframes kaLeafR{to{transform:perspective(600px) rotateY(-82deg);opacity:.0}}
-.gk .slab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.gk .slab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .gk .syns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:16px;animation:kaRise .45s .35s var(--out) backwards}
 .gk .syns .slab{width:100%;text-align:center}
 .gk .sentbox{width:min(100%,560px);margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft);text-align:left;font-size:17px;line-height:1.7;animation:kaRise .45s .45s var(--out) backwards}
@@ -411,7 +411,7 @@ body #st>.wheel{animation:none}
 .wheel.done>svg{animation:kaSpinOnce 1s var(--out)}
 @keyframes kaSpinOnce{to{transform:rotate(360deg)}}
 .wheel .hub{position:absolute;left:27%;top:27%;width:46%;height:46%;border-radius:50%;background:var(--p);color:var(--p-ink);display:grid;place-content:center;justify-items:center;text-align:center;padding:10%;gap:2px;box-shadow:0 8px 0 color-mix(in srgb,var(--p) 68%,#000)}
-.wheel .hub span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.wheel .hub span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .wheel .hub b{font-family:Fraunces,serif;font-size:clamp(15px,3.6vw,22px);line-height:1.2;animation:kaHub .45s var(--spring);overflow-wrap:anywhere}
 .wheel .hub b svg{width:40px;height:40px}
 .wheel .hub small{font-weight:800;opacity:.8;font-size:12px}
@@ -423,15 +423,15 @@ body #st>.wheel{animation:none}
 .wtile.gone{--d:color-mix(in srgb,var(--acc2) 80%,#000);background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 var(--d);scale:.9;opacity:.85}
 .wtile.no{animation:kaShake .45s}
 /* ---------- Seri sayacı ve tur sonu damgaları ---------- */
-.combo{display:inline-flex;align-items:center;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc2);white-space:nowrap}
+.combo{display:inline-flex;align-items:center;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc-tx);white-space:nowrap}
 .combo.pop{animation:kaCpop .5s var(--spring)}.combo.brk{animation:kaCbrk .5s ease}
 @keyframes kaCpop{40%{transform:scale(1.35) rotate(-6deg)}}
 @keyframes kaCbrk{30%{transform:translateY(6px) rotate(8deg);opacity:.4}}
 .endb{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .eb{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;gap:2px;border:3px double currentColor;color:var(--p);background:var(--card);rotate:var(--r);animation:kaSlam .5s var(--spring) backwards;animation-delay:var(--dl)}
-.eb:nth-child(2){color:var(--acc2)}
+.eb:nth-child(2){color:var(--acc-tx)}
 .eb b{font-family:Fraunces,serif;font-size:24px;line-height:1}
-.eb span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.eb span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 /* ---------- Haber: bülten ---------- */
 .sec-b{display:flex;justify-content:space-between;align-items:end;margin:30px 0 12px}
 .sec-b h2{font-size:22px;margin:0}
@@ -442,7 +442,7 @@ body #st>.wheel{animation:none}
 .brow:hover .bn{color:var(--acc)}
 .brow .bstrip{align-self:stretch;border-radius:6px;background-size:cover;background-position:center;min-height:56px}
 .brow .bm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:700;color:var(--mut)}
-.brow .bm .cat,.brow .bm .done{position:static;background:var(--soft);color:var(--ink2);padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;gap:4px;align-items:center}
+.brow .bm .cat,.brow .bm .done{position:static;background:var(--soft);color:var(--ink2);padding:2px 8px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;gap:4px;align-items:center}
 .brow .bm .done{background:var(--ok-soft);color:var(--ok)}.brow .bm .done svg{width:12px;height:12px}
 .brow h3{font-size:19px;margin:6px 0 4px}
 .brow p{margin:0;color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -470,7 +470,7 @@ body #st>.keeper{animation:none}
 .keeper .kin i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bad-soft);color:var(--bad)}
 .keeper .kin i svg{width:24px;height:24px}
 .keeper .kin b{font-family:Fraunces,serif;font-size:20px;margin-top:4px}
-.keeper .kin span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.keeper .kin span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .keeper.hit .kin i{animation:kaShake .45s}
 .keeper.hurt .kin i{animation:kaHop .5s var(--spring);background:var(--bad);color:#fff}
 .brev{display:grid;gap:6px;margin:16px auto 0;max-width:420px;text-align:left}
@@ -507,14 +507,14 @@ body .word h2,body .rtop h2{animation:kaDrop .6s var(--spring) backwards}
 .arch.ajar::before{background:radial-gradient(60% 90% at 50% 100%,color-mix(in srgb,var(--acc) 55%,var(--card2)),var(--card2) 75%);animation:kaGlow 2s ease-in-out infinite}
 @keyframes kaGlow{50%{filter:brightness(1.08)}}
 .arch.ajar .inside>*{animation:kaRise .45s .25s var(--out) backwards}
-.arch .hintw{letter-spacing:.06em;color:var(--acc2)!important}
+.arch .hintw{letter-spacing:.06em;color:var(--acc-tx)!important}
 .arch .hsyn{font-size:13px;color:var(--ink2);font-weight:600}
 .arch .hsyn b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ---------- Kendi yapay zekân ---------- */
 .ka-ai{cursor:pointer;font-family:inherit}
-.ka-ai .spk{color:var(--acc2)}
+.ka-ai .spk{color:var(--acc-tx)}
 .ka-ai.low{border-color:var(--acc);background:var(--acc-soft)}
 .ka-ai.on .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
 .ka-ai.on b{font-size:12.5px}
@@ -540,7 +540,7 @@ body .word h2,body .rtop h2{animation:kaDrop .6s var(--spring) backwards}
 .aiw-st .btn{margin-bottom:8px}
 .aiw-note{font-size:12.5px!important;color:var(--mut)!important}
 .mk{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line) inset;background:#fff;color:#202124;max-width:360px}
-.mk-bar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#f1f3f4;font-size:11px;color:#5f6368}
+.mk-bar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#f1f3f4;font-size:12px;color:#5f6368}
 .mk-bar i{width:7px;height:7px;border-radius:50%;background:#dadce0}
 .mk-bar span{margin-left:6px;background:#fff;border-radius:6px;padding:2px 8px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .mk-body{position:relative;padding:12px;display:grid;gap:8px;font-size:13px}
@@ -548,7 +548,7 @@ body .word h2,body .rtop h2{animation:kaDrop .6s var(--spring) backwards}
 .mk-in{border:1px solid #dadce0;border-radius:6px;padding:6px 8px;color:#5f6368}
 .mk-btn{justify-self:start;background:#1a73e8;color:#fff;border-radius:6px;padding:5px 12px;font-weight:700;font-size:12.5px}
 .mk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e8eaed;border-radius:8px;padding:8px}
-.mk-row.key code{font-size:11.5px;color:#3c4043;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-row.key code{font-size:12px;color:#3c4043;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mk-copy{border:1px solid #dadce0;border-radius:6px;padding:3px 8px;font-weight:700;font-size:12px;color:#1a73e8;white-space:nowrap}
 .mk .hot{box-shadow:0 0 0 3px rgba(26,115,232,.3);animation:mkPulse 1.6s ease-in-out infinite}
 @keyframes mkPulse{50%{box-shadow:0 0 0 7px rgba(26,115,232,.08)}}
@@ -640,7 +640,7 @@ body:has(.ka-modal) .aiw-ban,body:has(.aiw) .aiw-ban{display:none}
 
 .ka-links .nsm{display:none}.ka-tabbar .nlg{display:none}.ka-tabbar .nsm{display:inline}
 
-.ka-chip small.kl{display:inline!important;font-size:11px;font-weight:800;margin-left:1px}
+.ka-chip small.kl{display:inline!important;font-size:12px;font-weight:800;margin-left:1px}
 
 /* mobil üst çubuk: tema, ses ve YZ durumu tek menüde */
 .ka-more{display:none}
@@ -662,7 +662,7 @@ body:has(.ka-modal) .aiw-ban,body:has(.aiw) .aiw-ban{display:none}
    ========================================================= */
 :root,[data-mode="light"]{--sea:#d3ebe6;--sky:#eef7f5;--hl:#fde68a;--storm:#9fb4b1}
 [data-mode="dark"]{--sea:#0b2d29;--sky:#0a1c1a;--hl:#5c4a12;--storm:#2b4743}
-.eyebrow{color:var(--acc2)}
+.eyebrow{color:var(--acc-tx)}
 [data-mode="dark"] .eyebrow{color:var(--acc)}
 /* kıvrık köşe: öne çıkan kart ya da sıradaki adım */
 .ka-fold{position:relative}
@@ -693,7 +693,7 @@ body:has(.ka-modal) .aiw-ban,body:has(.aiw) .aiw-ban{display:none}
 @media (max-width:520px){.arch{height:165px}}
 
 /* ---------- Pusula (eski Çark) ---------- */
-.wheel::before{content:"N";position:absolute;left:50%;top:3%;translate:-50% 0;font:800 13px/1 "Plus Jakarta Sans",sans-serif;color:var(--acc2);letter-spacing:.1em}
+.wheel::before{content:"N";position:absolute;left:50%;top:3%;translate:-50% 0;font:800 13px/1 "Plus Jakarta Sans",sans-serif;color:var(--acc-tx);letter-spacing:.1em}
 .wheel::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--line2) 70%,transparent);pointer-events:none}
 .wheel .hub::before{content:"";position:absolute;left:50%;top:-14px;translate:-50% 0;border:9px solid transparent;border-bottom:16px solid var(--acc);border-top:0}
 .wheel circle.on{stroke:var(--acc)}
@@ -704,9 +704,48 @@ body:has(.ka-modal) .aiw-ban,body:has(.aiw) .aiw-ban{display:none}
 .keeper .st.gone{fill:color-mix(in srgb,var(--acc) 16%,transparent);stroke:var(--acc);opacity:.6}
 .keeper .st.fall{fill:var(--storm)}
 .keeper .gr{stroke:var(--p2);opacity:.5;stroke-dasharray:14 8}
-.keeper .kin i{background:var(--acc-soft);color:var(--acc2)}
+.keeper .kin i{background:var(--acc-soft);color:var(--acc-tx)}
 .keeper.hurt .kin i{background:var(--storm);color:#fff}
 
 /* ---------- Okuma metinleri: dar sütun, rahat satır ---------- */
 .ka-read{max-width:65ch;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:17px;line-height:1.75}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+
+/* =========================================================
+   UX turu 2: rehberlere göre düzeltmeler
+   (NN/g sezgiselleri, WCAG 2.2 AA, Material 3, Apple HIG, Laws of UX)
+   ========================================================= */
+/* WCAG 2.4.11: klavye odağı yapışkan üst çubuğun / sekme çubuğunun altında kalmasın */
+html{scroll-padding-top:84px;scroll-padding-bottom:104px}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+/* WCAG 1.4.3: soluk metinler en az 4.5:1 */
+.eyebrow{font-size:12px;letter-spacing:.1em}
+.ka-foot a{display:inline-block;padding:12px 6px;margin:-6px 0}
+/* Fitts / Apple HIG 44pt / Material 48dp: dokunmatik ekranda dokunma alanları */
+@media (pointer:coarse){
+  .btn,.btn-sm{min-height:44px}
+  .ka-icon-btn,.ka-tools .ka-icon-btn{width:44px;height:44px}
+  .ka-tools .ka-chip,.ka-chip{height:44px}
+  .tier{min-height:44px}
+  .select,select,input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+}
+/* Material 3 gezinme çubuğu: 5 hedef, etkin göstergesi (hap), 12px etiket */
+@media (max-width:820px){
+  .ka-tabbar a{font-size:12px;gap:4px;padding:6px 2px 7px;min-height:56px;justify-content:center}
+  .ka-tabbar a svg{width:24px;height:24px}
+  .ka-tabbar a.on{color:var(--p)}
+}
+/* Okunabilirlik: uzun metin satırları 50-75 karakter */
+.ka-measure,.ka-measure p{max-width:68ch}
+/* haber sıra numaraları: büyük metin için en az 3:1 */
+.brow .bn{color:color-mix(in srgb,var(--mut) 70%,var(--line2))}
+@media (pointer:coarse){
+  .pill,.seg button,.chips button,.dir,.gcatbar button,.ka-icon-btn.pwax{min-height:44px}
+  .ka-icon-btn.pwax{min-width:44px}
+  .ka-brand{min-height:44px}
+  .ka-tools .ka-chip.ka-acc{min-width:44px;justify-content:center}
+}
+/* Uzun açıklama paragrafları geniş ekranda da 75 karakteri geçmesin (Baymard 50-75) */
+@media (min-width:900px){.card>p,.card>div>p,.brow p,.prep p{max-width:72ch}[style*="text-align:center"]>p,.center>p{margin-inline:auto}}
+.ka-foot a{padding:13px 6px}
+@media (pointer:coarse){.dir button,.wsrc-seg button{min-height:44px}}
