@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=34">
+<link rel="stylesheet" href="ortak.css?v=35">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=34"></script><script src="ortak.js?v=34"></script>
+<script src="firebase-config.js?v=35"></script><script src="ortak.js?v=35"></script>
 <script>
 (function(){
 'use strict';
@@ -621,7 +621,7 @@ function sessSnap(){
   if(!cur||mode<0)return;const o=sessAll(),t=Date.now();let d=null;
   if(mode===0&&K&&K.q.length)d={q:K.q.map(x=>x.en),total:K.total,known:K.known};
   else if((mode===2||mode===3)&&Q&&Q.q.length)d={q:Q.q.map(x=>x.en),total:Q.total,solved:Q.solved};
-  else if(mode===4&&B&&B.q.length&&B.lives>0)d={q:B.q.map(m=>({en:m.x.en,t:m.t,key:m.key||0,again:m.again||0})),total:B.total,ord:B.ord,lives:B.lives,hits:B.hits,miss:B.miss.map(x=>x.en),fell:B.fell};
+  else if(mode===4&&B&&B.q.length&&B.lives>0)d={q:B.q.map(m=>({en:m.x.en,t:m.t,key:m.key||0,again:m.again||0})),total:B.total,ord:B.ord,lives:B.lives,hits:B.hits,miss:B.miss.map(x=>x.en),fell:B.fell,missAt:B.missAt||[]};
   else if(mode===6&&!P.bu)d={gi:P.gi};
   if(d){o[mode]=Object.assign(d,{t});sessPut(o)}else if(o[mode]&&mode!==6){delete o[mode];sessPut(o)}
 }
@@ -631,7 +631,7 @@ function sessResume(i){
   const d=sessLoad(i);if(!d)return false;
   if(i===0){const q=d.q.map(byEn).filter(Boolean);if(!q.length)return false;K={q,total:d.total,known:d.known,flip:false};drawKart()}
   else if(i===2||i===3){const q=d.q.map(byEn).filter(Boolean);if(!q.length)return false;Q={m:i===2?'sec':'yaz',q,total:d.total,solved:d.solved,cur:null,tries:0,locked:false};nextQ()}
-  else if(i===4){const q=d.q.map(m=>({x:byEn(m.en),t:m.t,key:m.key,again:m.again})).filter(m=>m.x);if(!q.length)return false;B={q,total:d.total,ord:d.ord,lives:d.lives,hits:d.hits,miss:d.miss.map(byEn).filter(Boolean),locked:false,fell:d.fell};$('#hearts').hidden=true;drawHearts();nextBoss()}
+  else if(i===4){const q=d.q.map(m=>({x:byEn(m.en),t:m.t,key:m.key,again:m.again})).filter(m=>m.x);if(!q.length)return false;B={q,total:d.total,ord:d.ord,lives:d.lives,hits:d.hits,miss:d.miss.map(byEn).filter(Boolean),locked:false,fell:d.fell,missAt:d.missAt||[]};$('#hearts').hidden=true;drawHearts();nextBoss()}
   else if(i===6){if(cur.groups[d.gi]&&cur.groups[d.gi].text)P.gi=d.gi;return false}
   else return false;
   const c=$('#cnt');KA.toast('Kaldığın yerden devam ediyorsun.');
@@ -989,7 +989,7 @@ function drawHearts(){const h=$('#hearts');if(!h)return;const heart='<svg viewBo
 function archSvg(){
   const n=B.total,lit=B.hits/n,left=n-B.hits,q0=B.q[0];
   const lamp=on=>`<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M7 6h6l-3-4z"/><rect x="6" y="6" width="8" height="7" rx="1.5" class="lp ${on?'on':''}"/><path d="M7 13l-2 13h10l-2-13" class="tw"/></svg>`;
-  const seg=Array.from({length:n},(_,i)=>`<i class="${i<B.hits?'ok':i===B.hits?'cur':''}"></i>`).join('');
+  const MA=B.missAt||[],seg=Array.from({length:n},(_,i)=>`<i class="${i<B.hits?'ok':i===B.hits?'cur':''}${MA.includes(i)?' miss':''}"></i>`).join('');
   const rain=Array.from({length:22},(_,i)=>`<path d="M${8+i*15} ${4+(i%4)*9}l-5 11"/>`).join('');
   const x=(16+lit*76).toFixed(1);
   const tag=q0&&q0.key&&left===1?'Son dalga · limana yazarak gir':q0&&q0.again?'Geri dönen dalga':'';
@@ -998,8 +998,22 @@ function archSvg(){
     <div class="st2s" aria-hidden="true"><svg class="st2r" viewBox="0 0 330 60" preserveAspectRatio="none">${rain}</svg>
       <svg class="st2w" viewBox="0 0 330 30" preserveAspectRatio="none"><path d="M0 14c14-6 28-6 42 0s28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0 28-6 42 0 28 6 42 0V30H0Z"/></svg>
       <svg class="st2f" viewBox="0 0 40 64"><path class="bm" d="M20 13L-120 -6V32Z"/><path d="M15 9h10l-5-6z"/><rect x="14" y="9" width="12" height="9" rx="2" class="lp"/><path d="M15 18l-3 40h16l-3-40" class="tw"/><path d="M13 32h14M12.4 45h15.2" class="bd"/></svg>
-      <svg class="st2b" style="left:${x}%" viewBox="0 0 36 30"><path d="M18 2v18M18 3l11 15H18z" class="sl"/><path d="M18 6l-9 12h9z" class="sl2"/><path d="M4 21h28l-5 7H9z" class="hl"/></svg></div>
-    <div class="st2g">${seg}</div>${tag?`<div class="st2t">${tag}</div>`:''}</div>`;
+      <svg class="st2x" viewBox="0 0 80 30" preserveAspectRatio="none"><path d="M0 30C14 30 20 4 40 4s26 26 40 26Z"/></svg>
+      <div class="st2bw" style="left:${x}%"><svg class="st2b" viewBox="0 0 36 30"><path d="M18 2v18M18 3l11 15H18z" class="sl"/><path d="M18 6l-9 12h9z" class="sl2"/><path d="M4 21h28l-5 7H9z" class="hl"/></svg><span class="st2p"></span></div></div>
+    <div class="st2g">${seg}</div><div class="st2k"><span><i class="o"></i>Geçilen</span><span><i class="m"></i>Hata yapılan dalga</span><span class="st2n">${B.hits}/${n} · ${(B.miss||[]).length} hata</span></div>${tag?`<div class="st2t">${tag}</div>`:''}</div>`;
+}
+function stormUpd(ok){
+  const k=document.querySelector('.keeper.st2');if(!k)return;
+  if(!ok){B.missAt=B.missAt||[];if(!B.missAt.includes(B.hits))B.missAt.push(B.hits)}
+  const n=B.total,lit=B.hits/n,left=n-B.hits,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  k.style.setProperty('--lit',lit.toFixed(2));
+  const w=k.querySelector('.st2bw');if(w)w.style.left=(16+lit*76).toFixed(1)+'%';
+  const h=k.querySelector('.st2h b');if(h)h.textContent=left===0?'Limana vardın':left+' dalga kaldı';
+  k.querySelectorAll('.st2g i').forEach((e,i)=>{e.className=(i<B.hits?'ok':i===B.hits?'cur':'')+((B.missAt||[]).includes(i)?' miss':'')});
+  k.querySelectorAll('.st2l .lp').forEach((e,i)=>e.classList.toggle('on',i<B.lives));
+  const nn=k.querySelector('.st2n');if(nn)nn.textContent=`${B.hits}/${n} · ${(B.miss||[]).length} hata`;
+  const p=k.querySelector('.st2p');if(p){p.textContent=ok?(left===0?'Liman!':'+1 dalga'):'−1 can';p.className='st2p '+(ok?'up':'dn')}
+  k.classList.remove('go','bad','hurt');void k.offsetWidth;if(!red)k.classList.add(ok?'go':'bad');if(!ok)k.classList.add('hurt');
 }
 function nextBoss(){
   KA.closeLookup();
@@ -1024,7 +1038,7 @@ function bossResolve(ok,shown){
   if(ok){B.fell=B.hits;B.hits++;KA.sfx.hit();addXp(2);cur.prog.box[x.en]=Math.min(5,bx(x)+1)}
   else{B.lives=Math.max(0,B.lives-1);B.hurt=true;KA.sfx.bad();drawHearts();cur.prog.box[x.en]=1;if(!B.miss.includes(x))B.miss.push(x);m.again=1;if(m.t==='yaz'&&!m.key)m.t='ters';B.q.splice(Math.min(B.q.length,2),0,m)}
   save();prog(B.hits,B.total);
-  const k=document.querySelector('.keeper');if(k)k.outerHTML=archSvg();
+  stormUpd(ok);
   const dead=B.lives<=0,won=!B.q.length;
   feedback(ok,ok?(won?'Limana vardın!':'Dalgayı geçtin'):'Dalga gemiyi sarstı',ok?esc(x.en)+' = '+esc(x.tr):'Doğru cevap: '+esc(shown)+(dead?'':' · bu dalga birazdan yine gelecek · '+B.lives+' can kaldı'),dead?'Sonucu gör':(won?'Sonucu gör':'Sıradaki dalga'));
 }
