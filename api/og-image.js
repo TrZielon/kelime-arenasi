@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   if (url.protocol !== 'https:' || !ALLOWED.test(url.hostname)) return res.status(400).json({ error: 'host' });
   try {
     const r = await fetch(url.origin + url.pathname, {
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; KelimeArenasi/1.0; +https://kelime-arenasi-d8zm.vercel.app)' },
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; KelimeArenasi/1.0; +https://pharosapp.vercel.app)' },
       redirect: 'follow',
     });
     if (!r.ok) return res.status(404).json({ error: 'page' });

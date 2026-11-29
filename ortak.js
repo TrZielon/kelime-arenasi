@@ -1,10 +1,33 @@
 /* Pharos · ortak kod (bütün sayfalar kullanır) */
 (function(){
 'use strict';
-/* Vercel'in her yüklemede verdiği geçici adresler (…-xxxx-hasan-2037.vercel.app) ana adrese yönlendirilir.
-   Böylece Google girişi her zaman yetkili adreste çalışır. İsim değişirse burayı güncelle. */
-const KA_HOST='kelime-arenasi-d8zm.vercel.app';
-if(location.hostname!==KA_HOST&&!/-git-/.test(location.hostname)&&/^kelime-arenasi-d8zm-.+\.vercel\.app$/.test(location.hostname)){location.replace('https://'+KA_HOST+location.pathname+location.search+location.hash);return}
+/* Adres: pharosapp.vercel.app. Eski adres (kelime-arenasi-d8zm) ve Vercel'in geçici adresleri buraya yönlendirilir.
+   Eski adresten ilk geçişte cihazdaki ilerleme (localStorage) adresin # kısmıyla taşınır; # sunucuya gönderilmez. */
+const KA_HOST='pharosapp.vercel.app',KA_OLD='kelime-arenasi-d8zm.vercel.app';
+const h=location.hostname,tail=location.pathname+location.search;
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+const zip=async(u,inv)=>{const cs=inv?new DecompressionStream('gzip'):new CompressionStream('gzip');return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(cs)).arrayBuffer())};
+if(h===KA_OLD){
+  let sent=false;try{sent=localStorage.getItem('ka_mig_sent')==='1'}catch(e){}
+  const go=frag=>location.replace('https://'+KA_HOST+tail+(frag||location.hash));
+  if(sent){go();return}
+  try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}
+    const raw=new TextEncoder().encode(JSON.stringify(o));
+    const fin=frag=>{try{localStorage.setItem('ka_mig_sent','1')}catch(e){}go(frag)};
+    if(!Object.keys(o).length){go();return}
+    if(window.CompressionStream)zip(raw).then(z=>fin('#kamig=z.'+b64e(z))).catch(()=>fin('#kamig=p.'+b64e(raw)));
+    else fin('#kamig=p.'+b64e(raw));
+  }catch(e){go()}
+  return}
+if(h!==KA_HOST&&!/-git-/.test(h)&&/^kelime-arenasi-d8zm-.+\.vercel\.app$/.test(h)){location.replace('https://'+KA_HOST+tail+location.hash);return}
+if(location.hash.indexOf('#kamig=')===0){
+  const t=location.hash.slice(7),clean=()=>history.replaceState(null,'',tail);
+  const put=u=>{try{if(localStorage.getItem('ka_mig_done')!=='1'){const o=JSON.parse(new TextDecoder().decode(u));Object.keys(o).forEach(k=>{if(k!=='ka_mig_sent')localStorage.setItem(k,o[k])});localStorage.setItem('ka_mig_done','1')}}catch(e){}};
+  if(t.indexOf('p.')===0){put(b64d(t.slice(2)));clean()}
+  else if(t.indexOf('z.')===0&&window.DecompressionStream){document.documentElement.style.visibility='hidden';zip(b64d(t.slice(2)),1).then(put).catch(()=>{}).then(()=>{clean();location.reload()});return}
+  else clean();
+}
 const KA=window.KA={};
 const $=KA.$=(s,r)=>(r||document).querySelector(s);
 const esc=KA.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -295,7 +318,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=29" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=30" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -688,7 +711,7 @@ const CFG=window.KA_FIREBASE;
 if(!CFG||!CFG.apiKey||!CFG.projectId)return; // ayar yoksa hiçbir şey görünmez
 const V='10.12.2',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const FLAG='ka_fb',SYNC='ka_fb_sync';
-const NOSYNC=new Set(['ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute',FLAG,SYNC]);
+const NOSYNC=new Set(['ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
 const MAX=800000;
 let FB=null,loading=null,user=null,dirty=new Set(),timer=null,applying=false;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{Storage.prototype._kaSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{Storage.prototype._kaDel.call(localStorage,k)}catch(e){}},keys:()=>{try{return Object.keys(localStorage)}catch(e){return[]}}};

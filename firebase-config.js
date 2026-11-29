@@ -4,7 +4,7 @@
 window.KA_FIREBASE = {
   apiKey: "AIzaSyBDPREJZQzhjoTbGghbxSUy77cX7pWwrBQ",
   // Giriş sayfası sitenin kendi adresinden açılır (vercel.json /__/auth yönlendirmesi). iPhone ve uygulama modunda girişin çalışması için gerekli.
-  authDomain: location.hostname === "kelime-arenasi-d8zm.vercel.app" ? "kelime-arenasi-d8zm.vercel.app" : "kelime-arenasi-d15cb.firebaseapp.com",
+  authDomain: location.hostname === "pharosapp.vercel.app" ? "pharosapp.vercel.app" : "kelime-arenasi-d15cb.firebaseapp.com",
   projectId: "kelime-arenasi-d15cb",
   storageBucket: "kelime-arenasi-d15cb.firebasestorage.app",
   messagingSenderId: "435899196018",
