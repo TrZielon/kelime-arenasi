@@ -1,6 +1,444 @@
 {
-  "updated": "2026-11-28T06:20:21.739Z",
+  "updated": "2026-11-29T06:20:21.775Z",
   "items": [
+    {
+      "id": "mx1g9qpfgb0s",
+      "date": "2026-11-29",
+      "category": "World",
+      "title": "Israeli leadership rivals to hold critical talks to break election deadlock",
+      "src": "https://www.bbc.co.uk/news/articles/cmd7122nrnygo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/db77/live/eabc95a0-eb98-11f1-bdd0-e527ae0222ff.jpg",
+      "levels": {
+        "1": {
+          "text": "Benjamin Netanyahu is the caretaker prime minister of Israel. He will meet Gadi Eisenkot for important talks. The country has an election deadlock because it is hard to form a government. Now, Gadi Eisenkot has one week to form an administration. Both men are political rivals. They hope these critical talks will break the deadlock in the government. People are waiting to see if they can work together and make a new administration in time.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "Israel formed a new government last week.",
+                "Benjamin Netanyahu won a new election easily.",
+                "Gadi Eisenkot has retired from Israeli politics.",
+                "Two Israeli rivals will meet to try to form a government."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does 'rivals' mean in this text?",
+              "opts": [
+                "Teachers",
+                "Best friends",
+                "People competing against each other",
+                "Helpers"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "How much time does Gadi Eisenkot have to form an administration?",
+              "opts": [
+                "One year",
+                "One week",
+                "One month",
+                "One day"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "The talks already ended successfully.",
+                "Benjamin Netanyahu is the caretaker prime minister.",
+                "Gadi Eisenkot has two weeks to form a government.",
+                "There is no election deadlock in Israel."
+              ],
+              "ans": 1
+            }
+          ]
+        },
+        "2": {
+          "text": "Israel is currently facing an election deadlock, and two political rivals are preparing to talk. Caretaker Prime Minister Benjamin Netanyahu will hold critical meetings with Gadi Eisenkot. The main goal of these discussions is to break the political stalemate in the country. Gadi Eisenkot has been given just one week to form an administration. Because time is limited, these talks are very important for the future of the government. The meeting between Netanyahu and Eisenkot could decide if a new administration is possible or if the deadlock will continue. Both leaders are under pressure to find a solution before the deadline ends.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the news article?",
+              "opts": [
+                "Critical talks to solve Israel's election deadlock",
+                "A new law passed by the Israeli parliament",
+                "A military meeting between two generals",
+                "A national vote to elect a new president"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "In the text, what does the word 'deadlock' mean?",
+              "opts": [
+                "A friendly agreement between rivals",
+                "A situation where no progress can be made",
+                "A sudden victory in a game",
+                "A type of door lock used in elections"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Who is the caretaker prime minister mentioned in the text?",
+              "opts": [
+                "A unnamed official",
+                "Benjamin Netanyahu",
+                "Gadi Eisenkot",
+                "An elected judge"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is FALSE based on the text?",
+              "opts": [
+                "Benjamin Netanyahu will meet Gadi Eisenkot.",
+                "Benjamin Netanyahu has one week to form an administration.",
+                "Gadi Eisenkot has one week to form an administration.",
+                "The talks aim to break the election deadlock."
+              ],
+              "ans": 1
+            }
+          ]
+        },
+        "3": {
+          "text": "In an effort to resolve Israel's ongoing election deadlock, caretaker Prime Minister Benjamin Netanyahu is set to hold critical talks with his political rival, Gadi Eisenkot. The upcoming discussions are seen as a pivotal moment for the nation's political landscape, as the country struggles to overcome political paralysis. Eisenkot has been given a strict time frame of just one week to successfully form a new administration. Facing this tight deadline, the leaders must navigate their differences to determine whether a viable government can be established. If Netanyahu and Eisenkot fail to break the stalemate during these urgent negotiations, the political crisis in Israel will continue. Consequently, all eyes are on the two rivals as they prepare for these high-stakes meetings aimed at creating a stable leadership.",
+          "quiz": [
+            {
+              "q": "What is the primary focus of the report?",
+              "opts": [
+                "Netanyahu's resignation from politics",
+                "Eisenkot's failure to form a working government",
+                "High-stakes talks between Netanyahu and Eisenkot to resolve a political deadlock",
+                "The results of a newly held general election in Israel"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What is the meaning of the word 'critical' as used in the text?",
+              "opts": [
+                "Fault-finding",
+                "Unimportant",
+                "Crucial or extremely important",
+                "Easy and simple"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What role does Benjamin Netanyahu currently hold according to the text?",
+              "opts": [
+                "Election commissioner",
+                "Former President",
+                "Caretaker Prime Minister",
+                "Head of the opposition"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE according to the summary provided?",
+              "opts": [
+                "Gadi Eisenkot has a week to form an administration.",
+                "Eisenkot is the current caretaker prime minister.",
+                "Benjamin Netanyahu refused to meet with Gadi Eisenkot.",
+                "A new government has already been successfully formed."
+              ],
+              "ans": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx1g9qq71yu7",
+      "date": "2026-11-29",
+      "category": "World",
+      "title": "Ex-president's murder trial to re-open memories of violent drug war",
+      "src": "https://www.bbc.co.uk/news/articles/cqlym41jnezgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/6e29/live/615389e0-ea3f-11f1-9fc4-ef897a334b75.jpg",
+      "levels": {
+        "1": {
+          "text": "Former president Rodrigo Duterte started a famous anti-drug campaign. During this violent time, thousands of people died. People called these events a drug war. Families of the victims felt sad and angry for a long time. They wanted justice and truth. They did not get answers or accountability when the killings began. Now, a murder trial is starting. This new trial will re-open old, painful memories of the violence. However, it also gives thousands of victims a real chance to see accountability for the deaths for the first time.",
+          "quiz": [
+            {
+              "q": "What is the main idea of this story?",
+              "opts": [
+                "A former president is starting a new anti-drug campaign.",
+                "A murder trial gives victims of a violent drug war a chance for accountability.",
+                "Families are trying to forget the memories of a drug war.",
+                "Thousands of people are protesting against a new law."
+              ],
+              "ans": 1
+            },
+            {
+              "q": "What does 'accountability' mean in this story?",
+              "opts": [
+                "Taking responsibility for actions",
+                "Starting a new campaign",
+                "Making a lot of money",
+                "Forgetting the past quickly"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Who started the anti-drug campaign?",
+              "opts": [
+                "The victims' families",
+                "Rodrigo Duterte",
+                "A local police chief",
+                "A group of news readers"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which sentence is TRUE according to the story?",
+              "opts": [
+                "The murder trial will bring back memories of the drug war.",
+                "Victims received accountability as soon as the killings started.",
+                "No one died during the anti-drug campaign.",
+                "Rodrigo Duterte is currently the active president."
+              ],
+              "ans": 0
+            }
+          ]
+        },
+        "2": {
+          "text": "Former president Rodrigo Duterte led a violent anti-drug campaign that resulted in the deaths of thousands of people. Since the killings first began, the victims and their families were denied accountability for the violence. The period became known as a dark drug war, leaving many people without justice or answers for years. Now, a murder trial for the former president is set to begin. This trial will re-open painful memories of that violent time for many citizens. However, it also offers a key opportunity for the thousands of victims. For the first time, they have a chance to finally see accountability and justice for the deaths caused during the campaign.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the news article?",
+              "opts": [
+                "The political future of Rodrigo Duterte",
+                "A new anti-drug law being created",
+                "A murder trial offering accountability for a violent drug war",
+                "The end of all trials in the country"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "In this text, what does 'denied' mean?",
+              "opts": [
+                "Refused or not granted",
+                "Given freely",
+                "Accepted officially",
+                "Taught to someone"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "How many people died in the anti-drug campaign?",
+              "opts": [
+                "Thousands of people",
+                "None",
+                "A few individuals",
+                "Exactly one hundred"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "The upcoming trial will bring back painful memories.",
+                "Victims were granted full accountability from the very beginning.",
+                "Rodrigo Duterte recently won a new election.",
+                "The drug war resulted in zero deaths."
+              ],
+              "ans": 0
+            }
+          ]
+        },
+        "3": {
+          "text": "A murder trial involving former president Rodrigo Duterte is set to re-open painful memories of a violent anti-drug campaign that claimed thousands of lives. Since the killings originally began, thousands of victims and their grieving families were continuously denied the accountability they sought. The violent period left deep scars across the nation, as many citizens were forced to live without justice for years. The upcoming court proceedings mark a significant shift, offering these victims a long-awaited path toward official justice. While the trial will inevitably force the public to confront tragic events from the past, it provides the first real opportunity for the victims of the drug war to finally hold those responsible accountable for the immense loss of life.",
+          "quiz": [
+            {
+              "q": "What is the primary subject of the article?",
+              "opts": [
+                "A murder trial reopening memories and offering long-denied accountability",
+                "The economic impact of an anti-drug policy",
+                "A debate over new police methods",
+                "The retirement of former president Rodrigo Duterte"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "What is the meaning of 'confront' as suggested in the context of the text?",
+              "opts": [
+                "To run away from something",
+                "To face or deal with a difficult reality",
+                "To destroy official court records",
+                "To give money to a victim"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "What was denied to the victims since the killings began?",
+              "opts": [
+                "Financial aid",
+                "Medical care",
+                "Accountability",
+                "New homes"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE according to the article?",
+              "opts": [
+                "The anti-drug campaign was entirely peaceful.",
+                "Rodrigo Duterte stopped the trial from happening.",
+                "The trial offers victims a long-awaited path toward justice.",
+                "Victims had already received justice long before this trial."
+              ],
+              "ans": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx1g9qjs5j0m",
+      "date": "2026-11-29",
+      "category": "World",
+      "title": "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+      "src": "https://www.bbc.co.uk/news/articles/c58j4mw1ndwyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/0581/live/5cbbafc0-eb93-11f1-a094-5fdc692f3e33.jpg",
+      "levels": {
+        "1": {
+          "text": "Taiwan held local elections. The main opposition party won the election for the mayor of Taipei. They beat a candidate who criticizes Beijing. The mayor of Taipei is an important job in Taiwan. However, the ruling party, the DPP, also got good results. Beijing thinks the DPP wants separation. The DPP won in some areas that usually support the opposition party. Both parties had successes in different places during these elections. People watched the results carefully because relations with Beijing are very important to Taiwan.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "The city of Taipei cancelled its local elections.",
+                "The DPP lost every seat in the elections.",
+                "Taiwan had elections where different parties won in different areas.",
+                "Beijing chose the new mayor of Taipei."
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What does the word 'criticizes' mean in this text?",
+              "opts": [
+                "To agree with someone completely",
+                "To say that someone or something is bad or wrong",
+                "To help someone win a local election",
+                "To give money to a political group"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Who won the election for the mayor of Taipei?",
+              "opts": [
+                "A leader from Beijing",
+                "The main opposition party",
+                "A new political party",
+                "The ruling DPP party"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE according to the text?",
+              "opts": [
+                "Beijing views the DPP as a party that wants separation.",
+                "Taipei is not an important city in Taiwan.",
+                "The opposition party won every single area in Taiwan.",
+                "The ruling party lost all its strongholds."
+              ],
+              "ans": 0
+            }
+          ]
+        },
+        "2": {
+          "text": "Taiwan recently held local elections across the island. The main opposition party successfully defended the Taipei mayoralty. They defeated a rival candidate who is a known critic of Beijing. Winning the mayor's seat in the capital city is a major victory for the opposition. However, the ruling Democratic Progressive Party, or DPP, also achieved important wins. Beijing views the ruling DPP as a party of separatists. Despite this label, the DPP won elections in several areas that were traditionally considered strongholds for the opposition party. In the end, the election results showed a mixed political picture, with both the opposition and the ruling party securing key victories in different regions.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the news article?",
+              "opts": [
+                "A new agreement between Taipei and Beijing",
+                "The history of political parties in Taipei",
+                "The results of recent local elections in Taiwan",
+                "The resignation of the mayor of Taipei"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "In the text, what does the word 'strongholds' mean?",
+              "opts": [
+                "Places where a party usually has strong support",
+                "Large military buildings in the capital city",
+                "Areas where elections are never held",
+                "Cities that do not like any political parties"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "How does Beijing view the ruling DPP party?",
+              "opts": [
+                "As separatists",
+                "As part of the opposition",
+                "As neutral voters",
+                "As strong allies"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Which statement is TRUE based on the article?",
+              "opts": [
+                "Beijing supported the candidate who criticized them.",
+                "The DPP defeated the opposition to win the Taipei mayoralty.",
+                "The DPP won in some areas that were opposition strongholds.",
+                "The opposition party failed to win any seats in the capital."
+              ],
+              "ans": 2
+            }
+          ]
+        },
+        "3": {
+          "text": "In Taiwan's recent local elections, the primary opposition party successfully fended off a candidate critical of Beijing to retain control of the Taipei mayoralty. Holding the mayoral post in the capital city represents a crucial political triumph for the opposition. However, the ruling Democratic Progressive Party (DPP) also scored notable victories elsewhere. Beijing officially views the ruling DPP as separatists. Despite Beijing's hostility toward the ruling party, the DPP managed to win in several regions that were historically regarded as reliable strongholds for the opposition. The election outcomes demonstrate a divided political landscape, as the opposition held onto the key capital city while the ruling DPP expanded its influence into traditional opposition territory.",
+          "quiz": [
+            {
+              "q": "What is the main focus of this report?",
+              "opts": [
+                "The opposition party losing control of the capital city",
+                "Beijing taking direct control of Taiwan's local councils",
+                "The DPP changing its official policy regarding Beijing",
+                "A balanced outcome in Taiwan's local elections between major parties"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the phrase 'fended off' mean as used in the text?",
+              "opts": [
+                "Gave up a political position",
+                "Supported an idea from Beijing",
+                "Joined forces with a rival candidate",
+                "Defeated or resisted an opponent"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "In which city did the opposition party hold onto the mayoralty?",
+              "opts": [
+                "An unknown region",
+                "Taipei",
+                "Beijing",
+                "A DPP stronghold"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE according to the passage?",
+              "opts": [
+                "The candidate who criticized Beijing won the Taipei mayoralty.",
+                "The opposition party won every region previously held by the DPP.",
+                "The DPP failed to win any areas outside of Taipei.",
+                "Beijing considers the ruling DPP party to be separatists."
+              ],
+              "ans": 3
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "mx00tvlrbksv",
       "date": "2026-11-28",
@@ -3942,444 +4380,6 @@
           ]
         }
       }
-    },
-    {
-      "id": "mwel8518uzwk",
-      "date": "2026-11-13",
-      "category": "World",
-      "title": "Ex-Nvidia CEO Jensen Huang Summoned to Testify Before Congress",
-      "src": "https://www.bbc.co.uk/news/articles/cmq5vd1wdgz6o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "levels": {
-        "1": {
-          "text": "Jensen Huang was the head of Nvidia. Nvidia is one of the most valuable companies in the world. On Thursday, Huang abruptly quit his job. He left after revelations of alleged extramarital affairs. Now, Huang is summoned to testify before Congress. People want to hear his statements about an affair with an alleged Chinese spy. This news surprised many people around the world because Nvidia is a very famous company. Congress wants to get clear answers about what happened. The situation is very serious for the former company leader.",
-          "quiz": [
-            {
-              "q": "What is the main idea of the story?",
-              "opts": [
-                "Nvidia bought a new company in China.",
-                "Congress started a new computer company.",
-                "Jensen Huang wrote a book about his job.",
-                "Jensen Huang quit Nvidia and must talk to Congress."
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does the word \"abruptly\" mean in the text?",
-              "opts": [
-                "With great happiness",
-                "Suddenly and unexpectedly",
-                "Very slowly",
-                "After many years"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "When did Jensen Huang quit his job at Nvidia?",
-              "opts": [
-                "On Monday",
-                "On Wednesday",
-                "On Thursday",
-                "On Tuesday"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "Huang was asked to testify before Congress.",
-                "Congress praised Huang for his hard work.",
-                "Huang is still the current head of Nvidia.",
-                "Nvidia is a small, unknown company."
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "2": {
-          "text": "Jensen Huang, the former head of Nvidia, has been summoned to testify before Congress. Nvidia is recognized as one of the world's most valuable companies. However, Huang abruptly quit his position on Thursday. His sudden resignation happened after revelations of alleged extramarital affairs became public. Now, Congress wants him to answer questions regarding an affair with an alleged Chinese spy. This sudden event has shocked the business world due to Nvidia's major global importance. Members of Congress want to investigate the situation fully to understand the potential risks and facts surrounding the allegations. Huang must now prepare to speak to lawmakers about these serious claims.",
-          "quiz": [
-            {
-              "q": "What is the main topic of this news report?",
-              "opts": [
-                "A trip by American leaders to visit China",
-                "A new business law passed by Congress",
-                "The resignation of Nvidia's former head and his summons by Congress",
-                "Nvidia's plan to make cheap computers"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "In the text, what does \"revelations\" mean?",
-              "opts": [
-                "Future business plans",
-                "Rules made by a government",
-                "New products sold in stores",
-                "Secrets that are made known"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What kind of company is Nvidia described as?",
-              "opts": [
-                "One of the world's most valuable companies",
-                "A government agency in Washington",
-                "A small local business",
-                "A new company with no money"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is FALSE based on the text?",
-              "opts": [
-                "Huang is currently still leading Nvidia.",
-                "Huang quit his job on Thursday.",
-                "Huang is accused of having an affair with an alleged Chinese spy.",
-                "Huang was asked to testify before Congress."
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "3": {
-          "text": "Jensen Huang, the former chief executive officer of Nvidia, has been summoned to testify before Congress following his sudden departure from the company. Nvidia ranks among the most valuable companies in the world, making Huang's abrupt resignation on Thursday a major global story. The executive stepped down after revelations emerged regarding alleged extramarital affairs. The congressional summons specifically relates to allegations concerning an affair with an alleged Chinese spy. Lawmakers intend to question the former chief executive to examine the details and potential implications of these personal relationships. The sudden downfall of such a prominent corporate leader has sent shockwaves through the tech industry and international business community. As Congress prepares for the upcoming hearing, Huang faces intense public scrutiny over his actions and his alleged connections.",
-          "quiz": [
-            {
-              "q": "What is the main focus of the article?",
-              "opts": [
-                "Congressional inquiries into Jensen Huang after his sudden resignation",
-                "Trade agreements between the United States and China",
-                "Nvidia's financial success in the global market",
-                "New government regulations for technology companies"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What does the word \"prominent\" mean as used in the context of the story?",
-              "opts": [
-                "Young and inexperienced",
-                "Quiet and secret",
-                "Inexpensive and basic",
-                "Important and well-known"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Why was Huang summoned by Congress?",
-              "opts": [
-                "To explain why Nvidia's stock price dropped",
-                "To testify about an affair with an alleged Chinese spy",
-                "To discuss Nvidia's new microchips",
-                "To accept a special award from lawmakers"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Which of the following statements is TRUE according to the passage?",
-              "opts": [
-                "Nvidia is considered a low-value company.",
-                "Congress refused to talk to the former Nvidia chief executive.",
-                "Huang quit abruptly on Thursday following revelations of affairs.",
-                "Huang resigned months before the public found out."
-              ],
-              "ans": 2
-            }
-          ]
-        }
-      },
-      "img": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/f66c/live/4f0358a0-def1-11f1-bb80-c5cef03337ce.jpg"
-    },
-    {
-      "id": "mwel84digxnk",
-      "date": "2026-11-13",
-      "category": "World",
-      "title": "Zelensky welcomes US bringing Europe into Russia-Ukraine peace talks",
-      "src": "https://www.bbc.co.uk/news/articles/ckn80j9jv3jxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "levels": {
-        "1": {
-          "text": "President Zelensky is the leader of Ukraine. He is happy about a new decision by the US. The US wants European leaders to join peace talks about Russia and Ukraine. Zelensky says this is a good idea. He believes it makes sense because Ukraine wants to join the European Union in the future. Ukraine hopes to become a part of the EU later. Zelensky thinks European leaders should help in these important discussions. He welcomes the US choice to bring Europe to the peace talks.",
-          "quiz": [
-            {
-              "q": "What is the main idea of the story?",
-              "opts": [
-                "Russia joined the European Union.",
-                "Ukraine is leaving the EU.",
-                "Zelensky supports European leaders joining peace talks.",
-                "The US wants to end all talks with Europe."
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What does 'welcomes' mean in the text?",
-              "opts": [
-                "Feels afraid of",
-                "Is happy to accept",
-                "Says goodbye to",
-                "Stops immediately"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Why does Zelensky think European leaders should be in the talks?",
-              "opts": [
-                "Because Europe is far away",
-                "Because Ukraine wants to join the EU",
-                "Because the US asked for money",
-                "Because Ukraine is already an EU member"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "True or False: Zelensky thinks it makes sense for European leaders to join the talks.",
-              "opts": [
-                "Only Russia thinks so",
-                "True",
-                "Not mentioned",
-                "False"
-              ],
-              "ans": 1
-            }
-          ]
-        },
-        "2": {
-          "text": "Ukrainian President Volodymyr Zelensky has welcomed a move by the United States to include European leaders in Russia-Ukraine peace talks. Zelensky stated that it makes complete sense for leaders from Europe to participate in these discussions. He explained that Ukraine hopes to eventually become a member of the European Union. Because of this goal, he believes European involvement in the peace process is very important. The Ukrainian leader agrees with the US decision to bring Europe into the negotiations. He wants European nations to help shape the discussions about peace, as Ukraine looks toward a future inside the European Union.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the news article?",
-              "opts": [
-                "The EU rejecting Ukraine's application",
-                "Ukraine's refusal to talk with the US",
-                "Zelensky's approval of Europe joining peace negotiations",
-                "A new war between the US and Europe"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What does the word 'eventually' mean in the text?",
-              "opts": [
-                "Never in the future",
-                "Right now",
-                "In the past",
-                "At an unspecified later time"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Which organization does Ukraine hope to join in the future?",
-              "opts": [
-                "The European Union",
-                "The United States",
-                "An Asian alliance",
-                "A Russian council"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "Zelensky believes European involvement in the peace process makes sense.",
-                "Zelensky opposes the US decision.",
-                "Ukraine has already joined the European Union.",
-                "The US wants to exclude Europe from peace talks."
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "3": {
-          "text": "Ukrainian President Volodymyr Zelensky has expressed support for a decision by the United States to bring European leaders into peace talks aimed at resolving the conflict between Russia and Ukraine. Zelensky welcomed the US initiative, asserting that it makes logical sense for European leaders to be directly involved in the diplomatic discussions. He highlighted Ukraine's long-term goal of eventually gaining membership in the European Union as a key reason for their inclusion. According to Zelensky, since Ukraine hopes to integrate into the EU in the future, European nations have a clear interest in the peace process. By bringing Europe to the negotiating table alongside the US, Ukraine believes the peace talks will better reflect its future aspirations within the European community.",
-          "quiz": [
-            {
-              "q": "What is the main focus of this article?",
-              "opts": [
-                "The US taking total control of the EU",
-                "European leaders refusing to meet with Zelensky",
-                "Russia ending all peace talks with Ukraine",
-                "Zelensky backing the inclusion of European leaders in peace talks"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does the word 'initiative' mean as used in the text?",
-              "opts": [
-                "A new plan or action",
-                "A final peace treaty",
-                "A strong disagreement",
-                "A financial payment"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What strategic goal does Ukraine hope to achieve in the future?",
-              "opts": [
-                "Leaving all European groups",
-                "Joining the United States",
-                "Joining the European Union",
-                "Stopping all diplomatic discussions"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which of the following is FALSE based on the text?",
-              "opts": [
-                "Ukraine has no interest in joining the European Union.",
-                "The US decided to bring European leaders into the peace talks.",
-                "Zelensky believes European inclusion in the talks makes logical sense.",
-                "Zelensky welcomed the US move."
-              ],
-              "ans": 0
-            }
-          ]
-        }
-      },
-      "img": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/9462/live/a60e9f80-df2b-11f1-a701-fddedf244c16.jpg"
-    },
-    {
-      "id": "mwel83v4rrhd",
-      "date": "2026-11-13",
-      "category": "World",
-      "title": "North Korean Hackers Use Fake Video Calls in Crypto Hack",
-      "src": "https://www.bbc.co.uk/news/articles/cqdj1ellpd70o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "levels": {
-        "1": {
-          "text": "North Korean hackers stole 400 million dollars in crypto money. They used fake video calls to trick people. The FBI said this happened over the last 18 months. The scheme is called FaceStealer. More than 900 victims lost their money to these hackers. They thought the video calls were real, but they were fake. The FBI warns people about these dangerous tricks. Hackers use new ideas to steal money online. People must be very careful when they talk on video calls. Crypto money is hard to get back after it is stolen.",
-          "quiz": [
-            {
-              "q": "What is the main idea of the story?",
-              "opts": [
-                "The FBI made a new video call tool for everyone.",
-                "Crypto money is becoming cheap around the world.",
-                "More than 900 hackers went to prison recently.",
-                "North Korean hackers stole money using fake video calls."
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does 'victims' mean in this text?",
-              "opts": [
-                "People who are hurt or tricked",
-                "FBI workers",
-                "People who steal money",
-                "Video call tools"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "How much money did the hackers steal?",
-              "opts": [
-                "400 million dollars",
-                "18 million dollars",
-                "400 dollars",
-                "900 dollars"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "The scheme happened over the last 18 months.",
-                "Less than 100 people lost money.",
-                "Hackers used real video calls to help people.",
-                "The FBI created the FaceStealer scheme."
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "2": {
-          "text": "North Korean hackers have stolen $400 million in cryptocurrency using a sneaky trick, according to the FBI. The cybercriminals used fake video calls to target unsuspecting individuals. This malicious operation is known as the FaceStealer scheme. Over the last 18 months, more than 900 victims are believed to have fallen prey to this fraud. The hackers created realistic video calls to deceive people and gain access to their valuable digital funds. The FBI revealed details of the crime to warn the public about the evolving threats in the crypto world. Experts advise everyone to verify the identity of people on video calls, especially when dealing with financial matters, to avoid losing their digital assets.",
-          "quiz": [
-            {
-              "q": "What is the main focus of this news article?",
-              "opts": [
-                "How to invest safely in cryptocurrency",
-                "A $400 million crypto hack using fake video calls",
-                "A new video calling app created by the FBI",
-                "A conflict between North Korea and the FBI"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What does 'deceive' mean in the text?",
-              "opts": [
-                "To trick someone",
-                "To pay someone",
-                "To help someone",
-                "To call someone"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "How many victims are thought to have been tricked by the scheme?",
-              "opts": [
-                "Over 1,800",
-                "Exactly 400",
-                "More than 900",
-                "Fewer than 18"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which statement is TRUE based on the story?",
-              "opts": [
-                "No money was actually lost in the hack.",
-                "The victims were all FBI agents.",
-                "The FBI says North Korean hackers used fake video calls.",
-                "The FaceStealer scheme lasted for five years."
-              ],
-              "ans": 2
-            }
-          ]
-        },
-        "3": {
-          "text": "According to the FBI, North Korean hackers successfully orchestrated a massive $400 million cryptocurrency theft by deploying deceptive fake video calls. Investigators report that this sophisticated operation, dubbed the FaceStealer scheme, has been active over the last 18 months. During this period, more than 900 victims are thought to have fallen prey to the cybercriminals' tactics. The perpetrators used convincing video call impersonations to trick targets into compromising their security and surrendering access to their digital assets. The revelation highlights the increasing ingenuity of state-sponsored hackers who exploit modern communication technology for financial gain. As virtual interactions become standard in the financial sector, authorities emphasize the urgent need for heightened vigilance and stronger authentication measures to combat such fraudulent practices.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the news report?",
-              "opts": [
-                "A global ban on virtual interactions in the financial sector",
-                "A $400M crypto theft involving fake video calls by North Korean hackers",
-                "A breakdown of cryptocurrency market values",
-                "The release of new authentication software by the FBI"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What does 'orchestrated' mean as used in the text?",
-              "opts": [
-                "Planned and directed a complex event",
-                "Discovered by accident",
-                "Prevented from happening",
-                "Sung in a large group"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Over what timeframe did the FaceStealer scheme take place?",
-              "opts": [
-                "The last 18 months",
-                "The last 18 days",
-                "The last 400 days",
-                "The last 900 days"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "The scheme relied entirely on fake text messages.",
-                "The FBI calls the operation the FaceStealer scheme.",
-                "The hackers were unable to steal any crypto money.",
-                "Fewer than 500 people fell prey to the scheme."
-              ],
-              "ans": 1
-            }
-          ]
-        }
-      },
-      "img": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/c16a/live/65ee22f0-df02-11f1-b6e1-5b169363fed4.jpg"
     }
   ]
 }
