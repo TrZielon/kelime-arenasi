@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=26">
+<link rel="stylesheet" href="ortak.css?v=27">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=26"></script><script src="ortak.js?v=26"></script>
+<script src="firebase-config.js?v=27"></script><script src="ortak.js?v=27"></script>
 <script>
 (function(){
 'use strict';
@@ -642,20 +642,24 @@ function startEsle(){
 function roundEsle(){
   const done=new Set(cur.prog.mdone||[]),rem=withTr().filter(x=>!done.has(x.en));
   if(!rem.length){cur.prog.mdone=[];return finish(1,'Pusula her yönü gösterdi','Pusula')}
-  const r=[];shuf(rem).forEach(o=>{if(r.length<6&&!r.some(y=>MEAN(y).some(v=>sharesM(o,v))))r.push(o)});if(r.length<2)r.push(...shuf(rem).filter(o=>!r.includes(o)).slice(0,2-r.length));M.r=r;M.mm=r.map(pickM);M.ok=new Set();M.order=shuf(r.map((_,i)=>i));M.pos=shuf(r.map((_,i)=>i));M.pi=0;M.lock=false;M.fresh=true;
+  const r=[];shuf(rem).forEach(o=>{if(r.length<6&&!r.some(y=>MEAN(y).some(v=>sharesM(o,v))))r.push(o)});if(r.length<2)r.push(...shuf(rem).filter(o=>!r.includes(o)).slice(0,2-r.length));M.r=r;M.mm=r.map(pickM);M.ok=new Set();M.order=shuf(r.map((_,i)=>i));M.pos=shuf(r.map((_,i)=>i));M.pi=0;M.lock=false;M.fresh=true;M.last=null;
   prog(M.all-rem.length,M.all);drawEsle();
 }
+const DIRS=['K','KD','D','GD','G','GB','B','KB'];
+const dirOf=(k,n)=>DIRS[Math.round(k/n*8)%8];
 function drawEsle(){
-  const n=M.r.length,t=M.order[M.pi],done=M.ok.size===n,C=2*Math.PI*46,g=4;
-  const arcs=M.pos.map((wi,k)=>`<circle class="${M.ok.has(wi)?'on':''}" cx="50" cy="50" r="46" pathLength="${n*100}" stroke-dasharray="${100-g} ${n*100-100+g}" stroke-dashoffset="${-(k*100)+50-g/2}"/>`).join('');
-  ST().innerHTML=`<p class="qlab" style="text-align:center;margin:0 0 6px">Ortadaki anlamın kelimesini pusuladan seç</p><div class="wheel ${M.fresh?'in':''} ${done?'done':''}" style="--n:${n}"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)">${arcs}</g></svg>
-    <div class="hub"><span>${done?'Pusula tamam':'Anlamı'}</span><b>${done?ic('check'):esc(M.mm?M.mm[t]:M.r[t].tr)}</b><small>${M.ok.size} / ${n}</small></div>
-    ${M.pos.map((wi,k)=>`<button class="wtile ${M.ok.has(wi)?'gone':''}" data-mw="${wi}" style="--a:${(k/n*360).toFixed(1)}deg;--k:${k}" ${M.ok.has(wi)?'disabled':''}>${esc(M.r[wi].en)}</button>`).join('')}</div>`;
+  const n=M.r.length,t=M.order[M.pi],done=M.ok.size===n,ang=k=>k/n*360;
+  const ticks=Array.from({length:24},(_,i)=>`<path d="M60 ${i%6?13:12}V${i%6?17:20}" transform="rotate(${i*15} 60 60)"/>`).join('');
+  const marks=M.pos.map((wi,k)=>`<g transform="rotate(${ang(k)} 60 60)"><circle cx="60" cy="27" r="5" class="${M.ok.has(wi)?'on':''}"/></g>`).join('');
+  const deg=M.last!=null?ang(M.pos.indexOf(M.last)):0;
+  ST().innerHTML=`<div class="psl card ${done?'done':''}"><div class="pcomp ${M.last==null?'wob':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="rim"/><circle cx="60" cy="60" r="46" class="face"/><g class="tk">${ticks}</g>${marks}<text x="60" y="44" class="nn">K</text><g class="needle" style="transform:rotate(${deg}deg)"><path d="M60 30 66.5 60H53.5Z" class="n1"/><path d="M60 90 66.5 60H53.5Z" class="n2"/></g><circle cx="60" cy="60" r="5.5" class="pin"/></svg></div>
+    <div class="pmean"><span class="eyebrow">${done?'Pusula tamam':'Bu anlamın kelimesi hangisi?'}</span><b>${done?'Bütün yönleri buldun':esc(M.mm?M.mm[t]:M.r[t].tr)}</b><small>${M.ok.size} / ${n} yön bulundu</small></div></div>
+    <div class="pgrid">${M.pos.map((wi,k)=>`<button class="ptile ${M.ok.has(wi)?'gone':''}" data-mw="${wi}" ${M.ok.has(wi)?'disabled':''}><i>${dirOf(k,n)}</i><span>${esc(M.r[wi].en)}</span>${M.ok.has(wi)?`<em>${ic('check')}</em>`:''}</button>`).join('')}</div>`;
   M.fresh=false;
 }
 function pickEsle(i,el){
   if(M.lock||M.ok.has(i))return;const t=M.order[M.pi];
-  if(i===t){M.ok.add(i);KA.speak(M.r[i].en);KA.sfx.ok();tally(true);addXp(1);cur.prog.mdone=[...new Set([...(cur.prog.mdone||[]),M.r[i].en])];cur.prog.box[M.r[i].en]=Math.max(2,bx(M.r[i]));save();M.pi++;
+  if(i===t){M.ok.add(i);M.last=i;KA.speak(M.r[i].en);KA.sfx.ok();tally(true);addXp(1);cur.prog.mdone=[...new Set([...(cur.prog.mdone||[]),M.r[i].en])];cur.prog.box[M.r[i].en]=Math.max(2,bx(M.r[i]));save();M.pi++;
     drawEsle();if(M.ok.size===M.r.length){M.lock=true;setTimeout(()=>{if(mode===1)roundEsle()},1100)}}
   else{tally(false);KA.sfx.bad();el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
 }
@@ -710,15 +714,18 @@ function nextQ(){
   const x=Q.q[0];Q.locked=false;Q.tries=0;prog(Q.solved,Q.total);
   if(Q.m==='yaz'){
     Q.cur={x,ans:x.en,m:pickM(x)};
-    ST().innerHTML=`<div class="card qcard"><div class="qlab">Türkçe → İngilizce yaz</div><div class="qword">${esc(Q.cur.m)}</div><input class="input yin" id="yin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizcesini yaz" aria-label="İngilizce cevap"><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="ycheck">Kontrol et</button><button class="btn btn-ghost" data-a="yskip">Bilmiyorum</button></div><div id="fb"></div></div>`;
+    const dt=new Date(),gn=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'][dt.getDay()];
+    ST().innerHTML=`<div class="card qcard logbook" id="lb"><div class="lbh"><span>${ic('log')}Seyir defteri</span><span>${gn} · Kayıt ${Q.solved+1} / ${Q.total}</span></div><div class="lbe"><small>Bugünkü kayıt (Türkçe)</small><div class="qword">${esc(Q.cur.m)}</div></div><label class="lbw"><small>İngilizcesini deftere yaz</small><span class="lbin">${ic('pen')}<input class="yin" id="yin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="……………" aria-label="İngilizce cevap"></span></label><div class="row" style="justify-content:center;margin-top:16px"><button class="btn btn-p btn-lg" data-a="ycheck">${ic('check')}Kaydet</button><button class="btn btn-ghost" data-a="yskip">Bilmiyorum</button></div><div class="stamp" aria-hidden="true">KAYDEDİLDİ</div><div id="fb"></div></div>`;
     setTimeout(()=>{const i=$('#yin');if(i)i.focus()},30);return;
   }
   const dirEn=Math.random()<.5;
   const op=wordOpts(x,dirEn);Q.cur={x,dirEn,ans:op.ans,m:op.m,opts:op};
   drawMC(Q.cur,dirEn?'İngilizce → Türkçe':'Türkçe → İngilizce',dirEn?`<div class="qword">${esc(x.en)}</div><button class="btn btn-ghost btn-sm" data-say="${esc(x.en)}">${ic('sound')}Dinle</button>`:`<div class="qword">${esc(op.m)}</div>`);
+  if(mode===2){const sw=document.querySelector('.scope .sword [data-say]');if(sw){sw.closest('.scopec').appendChild(sw);sw.classList.add('sayb')}}
 }
+function scopeHtml(lab,body){return `<div class="card qcard scopec"><div class="qlab">${lab}</div><div class="scope" id="scope"><svg viewBox="0 0 320 170" aria-hidden="true"><defs><clipPath id="lens"><circle cx="106" cy="85" r="80"/><circle cx="214" cy="85" r="80"/></clipPath><mask id="lensm" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="170"><rect width="320" height="170" fill="#fff"/><circle cx="106" cy="85" r="78" fill="#000"/><circle cx="214" cy="85" r="78" fill="#000"/></mask></defs><g clip-path="url(#lens)"><rect width="320" height="170" class="sky"/><path class="sea" d="M0 112h320v58H0z"/><g class="wv"><path d="M-40 118c20-6 40-6 60 0s40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0"/><path d="M-70 136c20-6 40-6 60 0s40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0" opacity=".6"/></g><g class="ship"><path d="M0 108h26l-5 6H5z"/><path d="M12 108V92l10 13z"/></g><g class="ch"><circle cx="160" cy="85" r="34"/><path d="M160 40v26M160 104v26M115 85h26M179 85h26"/></g></g><rect width="320" height="170" class="frame" mask="url(#lensm)"/></svg><div class="sword">${body}</div></div></div>`}
 function drawMC(q,lab,body){
-  ST().innerHTML=`<div class="card qcard"><div class="qlab">${lab}</div>${body}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div>`;
+  ST().innerHTML=`${mode===2?scopeHtml(lab,body):`<div class="card qcard"><div class="qlab">${lab}</div>${body}</div>`}<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div>`;
 }
 function feedback(ok,main,sub,btn,extra){
   const f=$('#fb');if(!f)return;
@@ -729,7 +736,7 @@ function answerMC(i){
   const q=Q.cur;if(!q||Q.locked||!q.opts)return;Q.locked=true;
   const ok=q.opts[i]===q.ans;
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});
-  tally(ok);
+  tally(ok);const sc=$('#scope');if(sc)sc.classList.add(ok?'hit':'fog');
   if(ok){Q.q.shift();Q.solved++;addXp(1);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1)}
   else{Q.q.push(Q.q.shift());KA.sfx.bad();cur.prog.box[q.x.en]=1}
   save();prog(Q.solved,Q.total);
@@ -793,8 +800,10 @@ async function yazCheck(skip){
   let res={ok:false};if(!skip){Q.busy=true;if(inp)inp.disabled=true;try{res=await judgeEn(raw,q.x,q.m,$('#fb'))}finally{Q.busy=false;if(inp)inp.disabled=false}}
   if(Q.cur!==q)return;
   const all=esc(q.x.en)+' = '+esc(MEAN(q.x).join(', '));
-  if(res.ok){Q.locked=true;Q.q.shift();Q.solved++;tally(true);addXp(2);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1);save();prog(Q.solved,Q.total);inp.disabled=true;
+  const lbk=$('#lb');
+  if(res.ok){if(lbk)lbk.classList.add('stamped');Q.locked=true;Q.q.shift();Q.solved++;tally(true);addXp(2);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1);save();prog(Q.solved,Q.total);inp.disabled=true;
     return feedback(true,HOW[res.how],res.how==='exact'?all:`Listendeki kelime: <b>${esc(q.x.en)}</b>${res.not?' · '+esc(res.not):''}`)}
+  if(lbk){lbk.classList.remove('blot');void lbk.offsetWidth;lbk.classList.add('blot')}
   if(!skip&&Q.tries===0){Q.tries=1;Q.last=raw;KA.sfx.bad();const t=forms(q.x.en)[0],hint=t.length>2?t[0]+' '+'_ '.repeat(t.length-2)+t[t.length-1]:t[0]+' _';inp.select();$('#fb').innerHTML=`<div class="fbar no" style="justify-content:center"><div class="msg" style="text-align:center"><b style="color:var(--warn)">Bir hakkın daha var</b><span>İpucu: <code style="font-size:16px;letter-spacing:.06em">${esc(hint)}</code> (${t.length} harf)</span>${res.not?`<span class="ainote">✦ ${esc(res.not)}</span>`:''}</div></div>`;return}
   Q.locked=true;Q.undo={x:q.x,box:bx(q.x),ans:raw};Q.q.push(Q.q.shift());tally(false);KA.sfx.bad();cur.prog.box[q.x.en]=1;save();if(inp)inp.disabled=true;
   const alts=cur.items.filter(o=>o!==q.x&&sharesM(o,q.m)).map(o=>o.en);
@@ -907,13 +916,15 @@ function startBoss(){
 }
 function drawHearts(){const h=$('#hearts');if(!h)return;const heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2 0 3.3 1 4.4 2.4 1.1-1.4 2.4-2.4 4.4-2.4 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';h.innerHTML=Array.from({length:LIVES},(_,i)=>`<span class="${i<B.lives?'':'off'}">${heart}</span>`).join('');h.setAttribute('aria-label',B.lives+' can')}
 function archSvg(){
-  const n=B.total,cx=160,cy=150,r1=92,r2=138,pt=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1)];
-  const stones=Array.from({length:n},(_,i)=>{const a0=Math.PI-(i/n)*Math.PI,a1=Math.PI-((i+1)/n)*Math.PI,g=.012;
-    const [x1,y1]=pt(r1,a0-g),[x2,y2]=pt(r2,a0-g),[x3,y3]=pt(r2,a1+g),[x4,y4]=pt(r1,a1+g);
+  const n=B.total,cx=160,cy=150,R=104,lit=B.hits/n;
+  const cloud=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})"><circle cx="-9" cy="2" r="9"/><circle cx="3" cy="-4" r="12"/><circle cx="14" cy="3" r="8"/><rect x="-18" y="2" width="40" height="9" rx="4.5"/></g>`;
+  const cl=Array.from({length:n},(_,i)=>{const a=Math.PI-((i+.5)/n)*Math.PI,x=(cx+R*Math.cos(a)).toFixed(1),y=(cy-12-R*.92*Math.sin(a)).toFixed(1);
     const k=B.ord.indexOf(i),cls=k<B.hits?(k===B.fell?'fall':'gone'):k===B.hits?'cur':'';
-    return `<path class="st ${cls}" d="M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r1} ${r1} 0 0 0 ${x1} ${y1}Z"/>`}).join('');
+    return `<g class="cl ${cls}" style="--dx:${(Math.cos(a)*60).toFixed(0)}px">${cloud(x,y,1)}${cls==='cur'?`<path class="bolt" d="M${x} ${(+y+12).toFixed(1)}l-6 12h6l-4 11 11-15h-6l4-8z"/>`:''}</g>`}).join('');
+  const rain=Array.from({length:14},(_,i)=>`<path d="M${12+i*23} ${30+(i%3)*14}l-8 18"/>`).join('');
   const left=B.total-B.hits;
-  return `<div class="keeper ${B.hurt?'hurt':''} ${B.fell>=0?'hit':''}"><svg viewBox="0 0 320 160" aria-hidden="true">${stones}<path class="gr" d="M8 152h304"/></svg><div class="kin"><i>${mic('boss')}</i><b>${left} bulut</b><span>${B.q[0]&&B.q[0].key&&left===1?'Son bulut · son darbe':B.q[0]&&B.q[0].again?'Geri dönen bulut':'Fırtına'}</span></div></div>`;
+  return `<div class="keeper storm ${B.hurt?'hurt':''} ${B.fell>=0?'hit':''}" style="--lit:${lit.toFixed(2)};--rain:${(1-lit).toFixed(2)}"><svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" class="sky"/><path class="beam" d="M160 118L320 70V150Z"/><path class="beam" d="M160 118L0 70V150Z"/><g class="rain">${rain}</g>${cl}
+    <path class="seaz" d="M0 152c20-6 40-6 60 0s40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0 40 6 60 0V170H0Z"/><g class="lh"><path d="M150 152l3-30h14l3 30z"/><rect x="152" y="110" width="16" height="12" rx="2" class="lamp"/><path d="M149 110h22l-11-9z"/></g></svg><div class="kin"><b>${left} bulut</b><span>${B.q[0]&&B.q[0].key&&left===1?'Son bulut · son darbe':B.q[0]&&B.q[0].again?'Geri dönen bulut':'Fırtına'}</span></div></div>`;
 }
 function nextBoss(){
   KA.closeLookup();
@@ -924,7 +935,7 @@ function nextBoss(){
   const lab=`Bulut ${B.hits+1}/${B.total} · `;
   if(t==='yaz'){
     B.cur={x,ans:x.en,t,m:pickM(x)};
-    ST().innerHTML=top+`<div class="card qcard"><div class="qlab">${lab}${B.q[0].key?'Son darbe · yaz':'Yaz'}</div><div class="qword">${esc(B.cur.m)}</div><input class="input yin" id="yin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz"><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="bcheck">Vur</button></div><div id="fb"></div></div>`;
+    ST().innerHTML=top+`<div class="card qcard"><div class="qlab">${lab}${B.q[0].key?'Son darbe · yaz':'Yaz'}</div><div class="qword">${esc(B.cur.m)}</div><input class="input yin" id="yin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz"><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="bcheck">${ic('ray')}Işık gönder</button></div><div id="fb"></div></div>`;
     setTimeout(()=>{const i=$('#yin');if(i)i.focus()},30);return;
   }
   if(t==='cumle'){const o=sentOpts(x);if(o){B.cur={x,t,ans:x.st,opts:o};ST().innerHTML=top;ST().insertAdjacentHTML('beforeend','<div id="mc"></div>');drawMCInto(B.cur,lab+'Cümlenin anlamı',`<div class="qsent">${KA.tokens(x.s)}</div>`);return}}
@@ -1372,7 +1383,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- Başlat ---------- */
-KA.nav('index.html',{stats:true});
+KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B});
 (function legacyQueue(){const q=KA.store.get('ka_news_added_words',null);if(Array.isArray(q)&&q.length){q.forEach(w=>{if(w&&w.en&&w.tr)KA.addUnknown(w.en,w.tr)});KA.store.del('ka_news_added_words')}})();
 renderHome();
 })();
