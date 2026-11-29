@@ -1032,9 +1032,18 @@ function nextGroup(){
   if(ni<0){cReset();if(!C.bu)save();return finish(5,'Bütün cümleleri çözdün',C.total+' cümle')}
   C.gi=ni;groupCumle();
 }
+/* Sinyal: bağlaç ve kesinlik işaretleri */
+const SIGW={k:'although though however despite whereas yet but nevertheless nonetheless instead while conversely unlike contrast',n:'because since therefore thus hence consequently due cause causes caused',ko:'if unless provided whether otherwise',d:'may might must could likely unlikely rarely often always seldom only partly entirely largely mainly slightly significantly',o:'not never no nor without neither hardly barely'};
+const SIGN={k:'Karşıtlık',n:'Neden-sonuç',ko:'Koşul',d:'Derece ve kesinlik',o:'Olumsuzluk'};
+const SIGM=(()=>{const m=new Map();Object.entries(SIGW).forEach(([k,v])=>v.split(' ').forEach(w=>m.set(w,k)));return m})();
+function sigMark(html){const seen=new Set();let i=0;const out=html.replace(/<span class="tk( hit)?" data-w="([^"]+)">/g,(m,h,w)=>{const k=SIGM.get(String(w).toLowerCase());i++;if(k)seen.add(k);return `<span class="tk${h||''}${k?' sg sg-'+k:''}" data-w="${w}" style="--i:${i}">`});return {html:out,seen:[...seen]}}
+function wdiff(a,b){const A=String(a).split(/\s+/),B=String(b).split(/\s+/),n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=lowTr(A[i]).replace(/[^a-zçğıöşü0-9]/g,'')===lowTr(B[j]).replace(/[^a-zçğıöşü0-9]/g,'')?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const oa=[],ob=[];let i=0,j=0;while(i<n&&j<m){if(lowTr(A[i]).replace(/[^a-zçğıöşü0-9]/g,'')===lowTr(B[j]).replace(/[^a-zçğıöşü0-9]/g,'')){oa.push(esc(A[i]));ob.push(esc(B[j]));i++;j++}else if(L[i+1][j]>=L[i][j+1]){oa.push('<del>'+esc(A[i])+'</del>');i++}else{ob.push('<ins>'+esc(B[j])+'</ins>');j++}}
+  while(i<n)oa.push('<del>'+esc(A[i++])+'</del>');while(j<m)ob.push('<ins>'+esc(B[j++])+'</ins>');return [oa.join(' '),ob.join(' ')]}
 function stripCumle(){const done=cDone();
   if(C.bu)return srcBar(5)+`<div class="groups scr">${C.G.map((g,i)=>{const t=buTitle(g[0].t),h=g.reduce((n,x)=>n+x.hit.length,0);return `<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="${esc(t)}">${esc(t.length>22?t.slice(0,20)+'…':t)}${h?` <b style="color:var(--acc-tx)">★${h}</b>`:''}</button>`}).join('')}</div>`;
-  return `<div class="groups">${C.G.map((g,i)=>`<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="Grup ${i+1}">${i+1}</button>`).join('')}</div>`}
+  return `<div class="tuner"><span class="tlab">Kanallar</span><div class="groups scr">${C.G.map((g,i)=>`<button class="pill ${i===C.gi?'on':''} ${g.every(x=>done.has(x.en))?'done':''}" data-cg="${i}" title="Kanal ${i+1}">K${i+1}</button>`).join('')}</div></div>`}
 function ctxHtml(x){const t=BUDB&&BUDB.texts.find(v=>v.id===x.t),p=t&&t.paras[x.pi];if(!p)return '';const k=p.indexOf(x.s);return `<div class="ctxp">${k<0?esc(p):esc(p.slice(0,k))+'<mark>'+esc(x.s)+'</mark>'+esc(p.slice(k+x.s.length))}</div>`}
 function markHits(s,hit){let h=KA.tokens(s);if(!hit||!hit.length)return h;const F=myForms();return h.replace(/<span class="tk" data-w="([^"]+)">/g,(m,w)=>{const en=F.get(w.toLowerCase())||[...F.keys()].find(f=>f.length>4&&w.toLowerCase().startsWith(f.replace(/e$/,'')))&&F.get([...F.keys()].find(f=>f.length>4&&w.toLowerCase().startsWith(f.replace(/e$/,''))));return en&&hit.includes(en)?`<span class="tk hit" data-w="${w}">`:m})}
 function nextCumle(){
@@ -1043,40 +1052,46 @@ function nextCumle(){
   if(!C.q.length){
     const ni=C.G.findIndex(g=>!g.every(x=>done.has(x.en)));
     if(ni<0)return nextGroup();
-    const nm=C.bu?buTitle(C.G[ni][0].t):'Grup '+(ni+1);
-    ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('check')}</div><h2 style="font-size:26px">${C.bu?esc(buTitle(C.G[C.gi][0].t)):'Grup '+(C.gi+1)} tamam</h2><p class="mut">${C.G.length-C.G.filter(g=>g.every(x=>done.has(x.en))).length} ${C.bu?'metin':'grup'} kaldı.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="cnext">${esc(nm)}${C.bu?'':"'e"} geç${ic('arrow')}</button></div></div>`;
+    const nm=C.bu?buTitle(C.G[ni][0].t):'Kanal '+(ni+1);
+    ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('check')}</div><h2 style="font-size:26px">${C.bu?esc(buTitle(C.G[C.gi][0].t)):'Kanal '+(C.gi+1)} temizlendi</h2>${C.gs?`<p style="margin:4px 0 0"><b>${C.gs.ok}</b> mesaj ilk denemede çözüldü · <b>${C.gs.bad}</b> parazit</p>`:''}<p class="mut">${C.G.length-C.G.filter(g=>g.every(x=>done.has(x.en))).length} ${C.bu?'metin':'grup'} kaldı.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p btn-lg" data-a="cnext">${esc(nm)}${C.bu?'':''} kanalına geç${ic('arrow')}</button></div></div>`;
     return;
   }
   const x=C.q[0];
   if(C.bu&&x.dv!==2){const my=C;ST().innerHTML=stripCumle()+'<div class="card done-card"><span class="ka-spin"></span><p class="mut">Sıradaki cümlelerin şıkları hazırlanıyor…</p></div>';buHarden(C.q.slice(0,5)).then(()=>{if(C!==my||mode!==5)return;if(x.dv!==2){C.q.shift();cMark(x.en);KA.toast('Bu cümlenin şıkları hazırlanamadı, atlandı.')}nextCumle()});return}
   const o=C.bu?shuf([x.st,...x.d.slice(0,3)]):sentOpts(x);
   if(!o){C.q.shift();cMark(x.en);return nextCumle()}
-  C.cur={x,ans:x.st,opts:o};C.locked=false;
-  const lab=C.bu?`<span lang="en">${esc(buTitle(x.t))}</span> · ¶${x.pi+1}`:'Grup '+(C.gi+1);
-  ST().innerHTML=stripCumle()+`<div class="card qcard"><div class="qlab">${lab} · Cümlenin anlamı hangisi?</div><div class="qsent">${C.bu?markHits(x.s,x.hit):KA.tokens(x.s)}</div>${C.bu&&x.hit.length?`<div class="row" style="gap:6px;justify-content:flex-start;margin:4px 0">${x.hit.map(w=>`<span class="tag">★ Listendeki kelime: ${esc(w)}</span>`).join('')}</div>`:''}<div class="row" style="justify-content:flex-start"><button class="btn btn-ghost btn-sm" data-say="${esc(x.s)}">${ic('sound')}Cümleyi dinle</button>${C.bu?`<button class="btn btn-ghost btn-sm" data-a="ctx">${ic('book')}${C.ctx?'Paragrafı gizle':'Paragrafta gör'}</button>`:''}</div>${C.bu&&C.ctx?ctxHtml(x):''}</div><div class="opts">${o.map((v,i)=>`<button class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${esc(v)}</span></button>`).join('')}</div><div id="fb"></div>`;
+  C.cur={x,ans:x.st,opts:o};C.locked=false;C.gs=C.gs&&C.gs.g===C.gi?C.gs:{g:C.gi,ok:0,bad:0};C.str=C.str||0;
+  const lab=C.bu?`<span lang="en">${esc(buTitle(x.t))}</span> · ¶${x.pi+1}`:`Mesaj ${C.G[C.gi].length-C.q.length+1} / ${C.G[C.gi].length}`;
+  const mk=sigMark(C.bu?markHits(x.s,x.hit):KA.tokens(x.s)),bars=Array.from({length:5},(_,k)=>`<i class="${k<Math.min(5,C.str)?'on':''}" style="height:${6+k*3}px"></i>`).join('');
+  ST().innerHTML=stripCumle()+`<div class="card sigc"><div class="sig-top"><span class="led"></span><b>KANAL ${C.gi+1}</b><span class="freq">${(88.2+C.gi*1.6).toFixed(1)} MHz</span><span class="bars" title="Seri: ${C.str}" aria-label="Sinyal gücü ${Math.min(5,C.str)}/5">${bars}</span></div>
+  <div class="sig-scr"><small>GELEN MESAJ · ${lab}</small><div class="qsent sigtext">${mk.html}</div>${mk.seen.length?`<div class="sig-leg">${mk.seen.map(k=>`<span class="sgl sg-${k}">${SIGN[k]}</span>`).join('')}</div>`:''}</div>
+  ${C.bu&&x.hit.length?`<div class="row" style="gap:6px;justify-content:flex-start;margin:10px 0 0">${x.hit.map(w=>`<span class="tag">★ Listendeki kelime: ${esc(w)}</span>`).join('')}</div>`:''}
+  <div class="row sig-act"><button class="btn btn-ghost btn-sm" data-say="${esc(x.s)}">${ic('sound')}Mesajı dinle</button>${C.bu?`<button class="btn btn-ghost btn-sm" data-a="ctx">${ic('book')}${C.ctx?'Paragrafı gizle':'Paragrafta gör'}</button>`:''}</div>${C.bu&&C.ctx?ctxHtml(x):''}</div>
+  <p class="sig-q">Bu mesajın Türkçesi hangisi?</p><div class="opts sigopts">${o.map((v,i)=>`<button class="opt" data-o="${i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(v)}</span></button>`).join('')}</div><div id="fb"></div>`;
   const on=document.querySelector('.groups.scr .pill.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
 }
 function answerCumle(i){
   const q=C.cur;if(!q||C.locked)return;C.locked=true;
   const ok=q.opts[i]===q.ans;
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});
-  tally(ok);
-  if(ok){C.q.shift();cMark(q.x.en);addXp(1);KA.sfx.ok()}else{C.q.push(C.q.shift());KA.sfx.bad()}
+  tally(ok);const sc=document.querySelector('.sigc');if(sc){sc.classList.remove('clear','noise');void sc.offsetWidth;sc.classList.add(ok?'clear':'noise')}
+  if(ok){C.q.shift();cMark(q.x.en);addXp(1);KA.sfx.ok();C.str=(C.str||0)+1;if(!q.x._m&&C.gs)C.gs.ok++}else{C.q.push(C.q.shift());KA.sfx.bad();C.str=0;q.x._m=1;if(C.gs)C.gs.bad++}
   save();prog(cDone().size,C.total);
-  feedback(ok,ok?'Doğru!':'Bu cümle tekrar gelecek',(ok?'':'Doğru çeviri: '+esc(q.ans))+(q.x.dn?(ok?'':'<br>')+'<b>Kilit nokta:</b> '+esc(q.x.dn):''));
+  let ex='';if(!ok){const [mine,right]=wdiff(q.opts[i],q.ans);ex=`<div class="sigdiff"><div><small>Senin seçtiğin</small><p>${mine}</p></div><div><small>Doğru çeviri</small><p>${right}</p></div></div>`}
+  feedback(ok,ok?'Mesaj alındı!':'Parazit var · bu mesaj tekrar gelecek',q.x.dn?'<b>Kilit nokta:</b> '+esc(q.x.dn):(ok?'':'Kırmızılar senin şıkkındaki farklı kelimeler, yeşiller doğru çevirideki karşılıkları.'),null,ex);
 }
 
 /* ---------- 7. Paragraf: kabataslak özet ---------- */
 let P={gi:0};
 const PL=()=>P.bu?P.L:cur.groups;
-function pSave(now){if(!P.bu)return save(now);const o=buSt();P.L.forEach(g=>{if(g.ok||g.last||g.draft||g.ana0)o.p[g.key]={ok:g.ok||false,last:g.last||null,draft:g.draft||'',ana:g.ana0||''}});buPut(o)}
+function pSave(now){if(!P.bu)return save(now);const o=buSt();P.L.forEach(g=>{if(g.ok||g.last||g.draft||g.ana0||g.marks)o.p[g.key]={ok:g.ok||false,last:g.last||null,draft:g.draft||'',ana:g.ana0||'',marks:g.marks||null}});buPut(o)}
 async function startParaBu(){
   ST().innerHTML=srcBar(6)+'<div class="card done-card"><span class="ka-spin"></span><p class="mut">BUEPT metinleri yükleniyor…</p></div>';
   let db;try{db=await buLoad()}catch(e){ST().innerHTML=srcBar(6)+`<div class="card done-card"><p class="bad">${esc(e.message)}</p></div>`;return}
   if(mode!==6)return;
   const o=buSt(),F=myForms(),cu=new Map(db.kursu.map(k=>[k.t+':'+k.i,k]));
   const L=[];db.texts.forEach(t=>t.paras.forEach((p,i)=>{const n=p.split(/\s+/).length,key=t.id+':'+i,c=cu.get(key);if(!c&&(n<60||n>185||!/^[A-Z“"‘']/.test(p)))return;const st=o.p[key]||{};
-    L.push({key,t:t.id,i,text:p,ana:c?c.ana:(st.ana||''),ana0:c?'':(st.ana||''),nok:c?c.nok:[],cur:!!c,w:hitsOf(p,F),gl:{},ok:!!st.ok,last:st.last||null,draft:st.draft||''})}));
+    L.push({key,t:t.id,i,text:p,ana:c?c.ana:(st.ana||''),ana0:c?'':(st.ana||''),nok:c?c.nok:[],cur:!!c,w:hitsOf(p,F),gl:{},ok:!!st.ok,last:st.last||null,draft:st.draft||'',marks:st.marks||undefined})}));
   L.sort((a,b)=>(b.cur-a.cur)||(b.w.length-a.w.length));
   P.bu=1;P.L=L;P.tt=P.tt||'';
   let k=L.findIndex(g=>!g.ok&&(!P.tt||g.t===P.tt));if(k<0)k=0;if(P.gi>=L.length)P.gi=k;if(!P.ok0){P.gi=k;P.ok0=1}
@@ -1101,10 +1116,12 @@ function drawPara(){
   else head=`<div class="groups">${G.map((x,i)=>x.text?`<button class="pill ${i===P.gi?'on':''} ${x.ok?'done':''}" data-pg="${i}">${i+1}</button>`:'').join('')}</div>`;
   ST().innerHTML=head+`
   <div class="card qcard" style="text-align:left"><div class="row" style="justify-content:space-between"><span class="qlab">${P.bu?'<span lang="en">'+esc(buTitle(g.t))+'</span> · Paragraf '+(g.i+1):'Paragraf '+(P.gi+1)}</span><div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" data-say="${esc(g.text)}">${ic('sound')}Dinle</button>${P.bu?`<button class="btn btn-ghost btn-sm" data-a="prand">${ic('reset')}Başka paragraf</button>`:`<button class="btn btn-ghost btn-sm" data-a="regen">${ic('reset')}Yeni paragraf</button>`}</div></div>
-  <div class="para" id="ptext">${P.bu?markHits(g.text,g.w):KA.tokens(g.text)}</div>
+  <div class="fstep"><span class="${g.last||(g.marks&&Object.keys(g.marks).length)?'d':'on'}">1 · Oku ve işaretle</span><span class="${g.ok?'d':(g.last||(g.marks&&Object.keys(g.marks).length))?'on':''}">2 · Özetle</span><span class="${g.ok?'d':''}">3 · Feneri yak</span></div>
+  <div class="pens" role="group" aria-label="İşaretleme kalemi"><button class="pen pa ${P.pen==='a'?'on':''}" data-pen="a">${ic('hl')}Ana fikir</button><button class="pen pd ${P.pen==='d'?'on':''}" data-pen="d">${ic('hl')}Destekleyen nokta</button><span class="mut penhint">${P.pen?'Bir cümleye dokun; tekrar dokunursan silinir.':'Kalem seç, sonra cümleye dokun. Kelimeye dokunmak anlamını açar.'}</span></div>
+  <div class="para fpara ${P.pen?'penon':''}" id="ptext">${senHtml(g)}</div>
   <div class="row" style="margin-top:12px;gap:6px">${g.w.map(w=>`<span class="tag">${P.bu?'★ ':''}${esc(w)}</span>`).join('')}</div></div>
-  <div class="card qcard sumbox"><label for="ap" style="font-weight:800;font-size:16px">Kabataslak özetini çıkar</label><p class="mut" style="margin:4px 0 12px;font-size:14px">Paragrafın ana fikrini ve en önemli noktasını kendi cümlelerinle, Türkçe olarak 1-3 cümlede yaz. Bot %70 ve üzerini geçer sayar.</p>
-  <textarea class="textarea" id="ap" placeholder="Örnek: Yazar, … olduğunu savunuyor; çünkü …">${esc(g.draft||'')}</textarea>
+  <div class="card qcard sumbox"><label for="ap" style="font-weight:800;font-size:16px">Kabataslak özetini çıkar</label><p class="mut" style="margin:4px 0 10px;font-size:14px">Ana fikri ve en önemli noktayı kendi cümlelerinle, Türkçe olarak 1-3 cümlede yaz. Baraj %60.</p>${markRecap(g)}
+  <textarea class="textarea" id="ap" placeholder="Örnek: Yazar, … olduğunu savunuyor; çünkü …">${esc(g.draft||'')}</textarea><div class="fchk" id="fchk">${fChecks(g.draft||'',g.text)}</div>
   <div class="row" style="margin-top:12px"><button class="btn btn-p btn-lg" data-a="grade">${ic('check')}Özeti değerlendir</button>${g.ok?`<span class="tag" style="background:var(--ok-soft);color:var(--ok)">${ic('check')} Bu paragraf geçildi</span>`:''}</div>
   <div id="gres">${g.last?resultHtml(g.last):''}</div></div>`;
 }
@@ -1144,8 +1161,8 @@ async function grade(){
     if(!ilgili){sc=Math.min(sc,10);why='Özet paragrafla ilgili bulunmadı.'}
     else if(!hasEv){sc=Math.min(sc,55);why='Özetteki ana fikir paragrafa dayandırılamadı. Merkezi iddiayı daha açık yaz.'}
     else if(overlap(t,g)===0){sc=Math.min(sc,55);why='Özetinde paragrafın anahtar kavramlarından hiçbiri yok.'}
-    else if(a<25){sc=Math.min(sc,60);why='Paragrafın ana fikri özette net değil.'}
-    const pass=sc>=70;
+    else if(a<25){sc=Math.min(sc,55);why='Paragrafın ana fikri özette net değil.'}
+    const pass=sc>=60;
     let A=a,N=n,D=d;if(sc<a+n+d&&a+n+d>0){const f=sc/(a+n+d);A=Math.round(a*f);N=Math.round(n*f);D=sc-A-N}
     g.last={sc,a:A,n:N,d:D,why,yorum:String(j.yorum||''),eksik:String(j.eksik||''),ornek:String(j.ornek||g.ana||'')};
     if(pass&&!g.ok){g.ok=true;addXp(15)}
@@ -1156,15 +1173,29 @@ async function grade(){
     prog(PL().filter(x=>x.ok).length,PL().filter(x=>x.text).length);
   }finally{const b=document.querySelector('[data-a="grade"]');if(b)b.disabled=false}
 }
+function senSplit(t){return String(t).match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[t]}
+function senHtml(g){const m=g.marks||{};return senSplit(g.text).map((x,k)=>`<span class="sen ${m[k]==='a'?'ma':m[k]==='d'?'md':''}" data-sn="${k}">${P.bu?markHits(x,g.w):KA.tokens(x)}</span>`).join(' ')}
+function markRecap(g){const m=g.marks||{},S=senSplit(g.text),a=Object.keys(m).filter(k=>m[k]==='a'),d=Object.keys(m).filter(k=>m[k]==='d');if(!a.length&&!d.length)return '';
+  return `<div class="recap">${a.map(k=>`<div class="ra"><small>Ana fikir</small>${esc(S[k]||'')}</div>`).join('')}${d.map(k=>`<div class="rd"><small>Destek</small>${esc(S[k]||'')}</div>`).join('')}</div>`}
+function fChecks(t,para){const w=(lowTr(t).match(/[a-zçğıöşüâîû]+/g)||[]),ns=(String(t).match(/[.!?]+/g)||[]).length||(w.length?1:0),en=new Set(String(para).toLowerCase().match(/[a-z]+/g)||[]),cp=w.length?w.filter(x=>en.has(x)).length/w.length:0;
+  const it=[[w.length>=8,'En az 8 kelime'],[ns>=1&&ns<=3,'1-3 cümle'],[w.length>0&&/[çğıöşü]/.test(lowTr(t))&&cp<.45,'Türkçe ve kendi cümlelerin'],[w.length>0&&cp<.25,'Paragraftan kopya yok']];
+  return it.map(([ok,l])=>`<span class="${ok?'ok':''}">${ic(ok?'check':'plus')}${l}</span>`).join('')}
+function towerSvg(L){const v=Math.max(0,Math.min(100,L.sc)),pass=v>=60,h=112,y=134-h*v/100,base=134;
+  return `<svg class="ftower ${pass?'lit':''}" viewBox="0 0 150 160" role="img" aria-label="Fener %${v} doldu, baraj %60"><defs><clipPath id="twc"><path d="M58 140l8-104h18l8 104z"/></clipPath></defs>
+  <path class="fbeam" d="M75 26L150 0V52Z"/><path class="fbeam" d="M75 26L0 0V52Z"/>
+  <path d="M58 140l8-104h18l8 104z" class="fshell"/><rect x="50" y="${y.toFixed(1)}" width="50" height="${(base-y+8).toFixed(1)}" class="ffill" clip-path="url(#twc)"/>
+  <line x1="40" x2="110" y1="${(134-h*.6).toFixed(1)}" y2="${(134-h*.6).toFixed(1)}" class="fbar"/><text x="112" y="${(134-h*.6+4).toFixed(1)}" class="fbt">%60</text>
+  <rect x="64" y="16" width="22" height="16" rx="3" class="flamp"/><path d="M60 16h30L75 4z" class="froof"/><path d="M40 146h70" class="fbase"/></svg>`}
 function resultHtml(L){
   if(L.local)return `<div class="fbar no" style="margin-top:14px"><div class="msg"><b>%0 · Değerlendirilmedi</b><span>${esc(L.msg)}</span></div></div>`;
-  const pass=L.sc>=70,c=pass?'var(--ok)':(L.sc>=45?'var(--acc2)':'var(--bad)');
+  const pass=L.sc>=60,c=pass?'var(--ok)':(L.sc>=45?'var(--acc-tx)':'var(--bad)');
   const G=PL(),gg=G[P.gi];let nx=G.findIndex((x,i)=>x.text&&!x.ok&&i!==P.gi&&(!P.bu||x.t===gg.t));if(nx<0)nx=G.findIndex((x,i)=>x.text&&!x.ok&&i!==P.gi);
-  return `<div class="score"><div class="dial" style="--v:${L.sc};--c:${c}"><span>%${L.sc}</span></div><div><b style="font-size:18px;color:${c}">${pass?'Geçti':'Geçmedi'}</b> <span class="mut">· eşik %70</span>
-  <div class="rub"><div><b>${L.a}/50</b>Ana fikir</div><div><b>${L.n}/30</b>Önemli noktalar</div><div><b>${L.d}/20</b>Doğruluk</div></div></div></div>
+  const bar=(v,mx,l)=>`<div class="rb"><div class="rbh"><span>${l}</span><b>${v}/${mx}</b></div><i><u style="width:${Math.round(v/mx*100)}%"></u></i></div>`;
+  return `<div class="fres"><div class="fviz">${towerSvg(L)}<div class="fsc" style="color:${c}">%${L.sc}</div><b style="color:${c}">${pass?'Fener yandı · geçti':'Henüz yanmadı'}</b><span class="mut" style="font-size:12.5px">Baraj %60</span></div>
+  <div class="frub">${bar(L.a,50,'Ana fikir')}${bar(L.n,30,'Önemli noktalar')}${bar(L.d,20,'Doğruluk')}</div></div>
   ${L.why?`<p class="bad" style="font-weight:700;margin:12px 0 0">${esc(L.why)}</p>`:''}
-  ${L.yorum?`<p style="margin:10px 0 0">${esc(L.yorum)}</p>`:''}${L.eksik?`<p class="mut" style="margin:6px 0 0"><b>Eksik nokta:</b> ${esc(L.eksik)}</p>`:''}
-  ${L.ornek?`<div class="ideal"><b>Örnek kabataslak özet:</b> ${esc(L.ornek)}</div>`:''}
+  ${L.yorum?`<p style="margin:12px 0 0">${esc(L.yorum)}</p>`:''}${L.eksik?`<p class="mut" style="margin:6px 0 0"><b>Eksik nokta:</b> ${esc(L.eksik)}</p>`:''}
+  ${L.ornek?`<div class="fcmp"><div><small>Senin özetin</small><p>${esc(gg&&gg.draft||'')}</p></div><div class="ideal2"><small>Örnek kabataslak özet</small><p>${esc(L.ornek)}</p></div></div>`:''}
   ${pass&&nx>=0?`<div class="row" style="margin-top:14px"><button class="btn btn-p" data-pg="${nx}">Sıradaki paragraf${ic('arrow')}</button></div>`:''}`;
 }
 async function regen(){
@@ -1341,6 +1372,8 @@ function exportPack(){
 /* ---------- Olaylar ---------- */
 document.addEventListener('click',e=>{
   const t=e.target;
+  const pn=t.closest('[data-pen]');if(pn&&mode===6){P.pen=P.pen===pn.dataset.pen?null:pn.dataset.pen;const g=PL()[P.gi];if(g){const ta=$('#ap');if(ta)g.draft=ta.value}drawPara();return}
+  if(P.pen&&mode===6){const sn=t.closest('.sen');if(sn){const g=PL()[P.gi],k=sn.dataset.sn;g.marks=g.marks||{};g.marks[k]=g.marks[k]===P.pen?undefined:P.pen;if(!g.marks[k])delete g.marks[k];const ta=$('#ap');if(ta)g.draft=ta.value;pSave();drawPara();return}}
   const tk=t.closest('.tk');if(tk){const host=tk.closest('.para,.qsent,.sentbox,.serif');const ctx=host?host.textContent:'';const it=Q&&Q.cur&&Q.cur.x||K&&K.q&&K.q[0];lookupOn(tk,ctx,(C&&C.cur&&C.cur.x&&C.cur.x.mo)||(it&&it.mo));return}
   if(t.closest('#flip')&&!t.closest('[data-stop]')){K.flip=!K.flip;K.anim='turn';drawKart();return}
   const sy=t.closest('[data-say]');if(sy){KA.speak(sy.dataset.say);return}
@@ -1383,7 +1416,8 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- Başlat ---------- */
-KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B,K});
+KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B,K,C,P,cur,save});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='ap'&&mode===6){const g=PL()[P.gi],f=$('#fchk');if(f&&g)f.innerHTML=fChecks(e.target.value,g.text)}});
 (function legacyQueue(){const q=KA.store.get('ka_news_added_words',null);if(Array.isArray(q)&&q.length){q.forEach(w=>{if(w&&w.en&&w.tr)KA.addUnknown(w.en,w.tr)});KA.store.del('ka_news_added_words')}})();
 renderHome();
 })();
