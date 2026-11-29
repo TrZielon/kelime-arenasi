@@ -1078,3 +1078,8 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
 .st2k span{display:inline-flex;align-items:center;gap:5px}.st2k i{width:10px;height:6px;border-radius:4px;display:inline-block}.st2k i.o{background:#14b8a6}.st2k i.m{width:6px;height:6px;border-radius:50%;background:#e11d48}
 .st2k .st2n{margin-left:auto;color:var(--ink);font-weight:800}
 @media (prefers-reduced-motion:reduce){.keeper.st2 .st2bw{transition:none}.keeper.st2 .st2b{animation:none}}
+/* Sinyal v3: mesajdaki liste kelimeleri */
+.sig-ws{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 14px 12px}
+.sig-ws span{font-size:12px;font-weight:700;color:var(--mut);margin-right:2px}
+.sig-ws b{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--acc-tx)}
+[data-mode="dark"] .sig-ws b{color:#fbbf24}

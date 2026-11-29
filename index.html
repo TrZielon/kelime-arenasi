@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=35">
+<link rel="stylesheet" href="ortak.css?v=36">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=35"></script><script src="ortak.js?v=35"></script>
+<script src="firebase-config.js?v=36"></script><script src="ortak.js?v=36"></script>
 <script>
 (function(){
 'use strict';
@@ -588,8 +588,8 @@ const SKILL=['Anlamı hatırla','Anlamdan kelimeyi bul','Doğru anlamı seç','�
 function ringMeta(i){return SKILL[i]+' · '+ringMeta0(i)}
 function ringMeta0(i){
   const n=withTr().length;
-  if(i===4)return '12 bulut · 3 can';
-  if(i===5){if(srcOf(5)==='bu')return 'BUEPT metinleri · 150 cümle';const s=sentOf().length;return s?s+' cümle':'Cümle hazır değil'}
+  if(i===4)return '12 dalga · 3 can';
+  if(i===5){if(srcOf(5)==='bu')return 'BUEPT metinleri · 150 cümle';const k=Math.ceil(n/10);return n>=4?k+' kanal · kanal başına ~4 mesaj':'En az 4 kelime gerekli'}
   if(i===6){if(srcOf(6)==='bu')return 'BUEPT metinleri · 18 metin';const g=cur.groups.filter(g=>g.text).length;return g?g+' paragraf':'Paragraf hazır değil'}
   return n+' kelime';
 }
@@ -663,12 +663,13 @@ const RAYS=[[33,14,33,4],[41,16,47,8],[45,23,54,20],[25,16,19,8],[21,23,12,20]];
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function lhSvg(k){return `<svg viewBox="0 0 66 126" aria-hidden="true">${RAYS.map((r,j)=>`<line class="ray ${j<k?'on':''}" x1="${r[0]}" y1="${r[1]}" x2="${r[2]}" y2="${r[3]}"/>`).join('')}<path class="st" d="M27 18h12l-6-7z"/><rect class="lamp" x="26.5" y="18" width="13" height="11" rx="2"/><path class="st" d="M24 29h18"/><path class="st" d="M27 29l-6 88h24l-6-88"/><path class="band" d="M25.4 56h15.2M23.8 84h18.4"/><path class="st" d="M10 117h46"/><path class="st" d="M0 123c6-3 10-3 16 0s10 3 16 0 10-3 16 0 10 3 18 1" opacity=".4"/></svg>`}
 const MAXW=16;
+function wordAt(en,s){const W=String(s||'').split(/\s+/),norm=w=>w.toLowerCase().replace(/[^a-z'-]/g,'');
+  const forms=KA.forms(en).map(f=>f.split(/\s+/).map(norm));let at=-1,len=1;
+  for(const f of forms){for(let i=0;i<W.length&&at<0;i++){const ok=f.every((p,k)=>{const w=norm(W[i+k]||'');if(!w)return false;if(w===p)return true;const st=p.slice(0,Math.max(4,p.length-2));return p.length>=4&&w.startsWith(st)});if(ok){at=i;len=f.length}}if(at>=0)break}
+  return {W,at,len}}
 function ctxOf(x){
   const s=String(x&&x.s||'').trim();if(!s)return null;
-  const W=s.split(/\s+/),norm=w=>w.toLowerCase().replace(/[^a-z'-]/g,'');
-  const forms=KA.forms(x.en).map(f=>f.split(/\s+/).map(norm));
-  let at=-1,len=1;
-  for(const f of forms){for(let i=0;i<W.length&&at<0;i++){const ok=f.every((p,k)=>{const w=norm(W[i+k]||'');if(!w)return false;if(w===p)return true;const st=p.slice(0,Math.max(4,p.length-2));return p.length>=4&&w.startsWith(st)});if(ok){at=i;len=f.length}}if(at>=0)break}
+  const {W,at,len}=wordAt(x.en,s);
   let a=0,b=W.length;
   if(W.length>MAXW){if(at>=0){a=Math.max(0,at-6);b=Math.min(W.length,a+MAXW);a=Math.max(0,b-MAXW)}else b=MAXW}
   const html=W.slice(a,b).map((w,k)=>{const i=a+k;return at>=0&&i>=at&&i<at+len?`<mark>${esc(w)}</mark>`:esc(w)}).join(' ');
@@ -1083,7 +1084,7 @@ function cReset(){if(C&&C.bu){const o=buSt();o.c=[];buPut(o)}else cur.prog.cdone
 let C=null;
 function startCumle(){
   if(srcOf(5)==='bu')return startCumleBu();
-  const pool=sentOf();if(pool.length<4)return emptyMsg('Cümleler henüz hazır değil. Hazırla düğmesiyle akademik cümleleri oluştur.',true);
+  const pool=cur.items.filter(x=>x.tr);if(pool.length<4)return emptyMsg('Sinyal için listende en az 4 anlamı olan kelime olmalı.',true);
   const order=[],seen=new Set();
   cur.groups.forEach(g=>g.w.forEach(en=>{const x=pool.find(p=>p.en===en);if(x&&!seen.has(x.en)){seen.add(x.en);order.push(x)}}));
   pool.forEach(x=>{if(!seen.has(x.en))order.push(x)});
@@ -1107,12 +1108,54 @@ async function startCumleBu(){
   let gi=G.findIndex(g=>!g.every(x=>done.has(x.en)));if(gi<0)gi=0;
   C={G,gi,total,bu:1,ctx:false};groupCumle();
 }
+/* Sinyal: kanaldaki kelimeler birkaç kısa mesajda birlikte kullanılır (her kelimeye ayrı cümle yok); 3 şık, tek belirgin fark */
+const SIG_SYS=`Sen BUEPT hazırlık öğrencileri için İngilizce okuma alıştırması yazıyorsun. Girdideki kelime listesini {N} kısa İngilizce cümleye dağıt.
+Kurallar:
+- Her cümle listeden 2 ya da 3 kelimeyi doğal biçimde kullansın; listedeki HER kelime en az bir cümlede geçsin. Kelimeyi girdide verilen Türkçe anlamıyla kullan.
+- Cümleler 10-18 kelime, B1-B2 düzeyi: akademik konu ama sade yapı; en fazla bir yan cümle.
+- "st": cümlenin doğal, akıcı Türkçe çevirisi.
+- "d": 2 yanlış Türkçe şık. Doğru çeviriyle aynı uzunlukta ve aynı yapıda olsun ama TEK ve fark edilebilir bir noktada yanlış olsun: ya listedeki kelimelerden birinin anlamı yanlış çevrilsin ya da cümlenin yönü ters dönsün (olumlu/olumsuz, artış/azalış, neden/sonuç). İki yanlış şık farklı noktalarda yanlış olsun. Çok ince, neredeyse aynı anlam farkları kullanma.
+- "w": cümlede geçen liste kelimeleri, girdideki yazımla.
+- "dn": Doğru şıkkı ayıran noktayı anlatan kısa Türkçe ipucu (en fazla 15 kelime).
+YALNIZCA geçerli JSON: {"items":[{"s":"","st":"","d":["",""],"w":["",""],"dn":""}]}`;
+const sigKey=g=>g.map(x=>x.en).join('|');
+const sigCached=g=>cur&&cur.sig&&cur.sig[sigKey(g)]||null;
+const SIGRUN=new Map();
+function sigGen(g){
+  const key=sigKey(g);if(SIGRUN.has(key))return SIGRUN.get(key);
+  const pr=(async()=>{
+    const n=Math.max(2,Math.ceil(g.length/2.5));
+    const r=await KA.askJ(SIG_SYS.replace('{N}',n),g.map((x,i)=>`${i+1}. ${x.en} = ${x.tr}`).join('\n'),{tier:'quick',ms:70000});
+    const ok=[];
+    ((r.json&&r.json.items)||[]).forEach(o=>{
+      if(!o||typeof o.s!=='string'||typeof o.st!=='string'||!Array.isArray(o.d))return;
+      const st=o.st.trim(),d=[...new Set(o.d.map(v=>String(v).trim()).filter(v=>v&&v!==st))].slice(0,2);if(d.length<2||!o.s.trim())return;
+      const ws=g.filter(x=>wordAt(x.en,o.s).at>=0).map(x=>x.en);if(!ws.length)return;
+      ok.push({s:o.s.trim(),st,d,ws,dn:String(o.dn||'').slice(0,160)})});
+    if(!ok.length)throw new Error('Kanal hazırlanamadı');
+    cur.sig=cur.sig||{};cur.sig[key]=ok;save();return ok;
+  })();
+  SIGRUN.set(key,pr);pr.finally(()=>SIGRUN.delete(key));return pr;
+}
+function sigQueue(g,L,done){
+  const q=[],cov=new Set();
+  (L||[]).forEach(o=>{o.ws.forEach(w=>cov.add(w));if(!o.ws.every(w=>done.has(w)))q.push(o)});
+  // mesajlara girmeyen kelime: kendi örnek cümlesi varsa tek başına gelir, yoksa bu kanalda atlanır
+  g.forEach(x=>{if(cov.has(x.en)||done.has(x.en))return;if(x.s&&x.st)q.push(x);else cMark(x.en)});
+  C.qn=q.length;C.sd=0;return shuf(q);
+}
+function easyOpts(x){const o=sentOpts(x);if(!o)return null;const w=o.filter(v=>v!==x.st).slice(0,2);return shuf([x.st,...w])}
 async function groupCumle(){
   const done=cDone();
   const g=C.G[C.gi];C.q=C.bu?g.filter(x=>!done.has(x.en)):shuf(g.filter(x=>!done.has(x.en)));
   if(!C.q.length){return nextGroup()}
   if(C.bu){const first=C.q.slice(0,6);if(first.some(x=>x.dv!==2)){const my=C;ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">Şıklar hazırlanıyor…</h2><p class="mut">Bu metnin cümleleri için doğru çeviri ve BUEPT tarzı çeldiriciler yazılıyor. Yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`;await buHarden(first);if(C!==my)return}}
-  else if(C.q.some(x=>x.dv!==2)){const my=C;ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">BUEPT tarzı şıklar hazırlanıyor…</h2><p class="mut">Her cümle için birbirine çok yakın, çeldirici çeviriler yazılıyor. Bu yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`;await hardenSet(C.q);if(C!==my)return}
+  else{const my=C,g2=g;const have=sigCached(g2);if(!have){ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">Kanal ${C.gi+1} hazırlanıyor…</h2><p class="mut">Bu kanaldaki ${g2.length} kelime, her biri 2-3 kelime içeren kısa mesajlara yerleştiriliyor. Yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`}
+    const L=have||await sigGen(g2).catch(()=>null);if(C!==my||mode!==5)return;
+    C.q=sigQueue(g2,L,done);if(!C.q.length)return nextGroup();
+    const nx=C.G[C.gi+1];if(nx&&!sigCached(nx))sigGen(nx).catch(()=>{});
+  }
+  if(false){const my=C;ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">BUEPT tarzı şıklar hazırlanıyor…</h2><p class="mut">Her cümle için birbirine çok yakın, çeldirici çeviriler yazılıyor. Bu yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`;await hardenSet(C.q);if(C!==my)return}
   nextCumle();
 }
 function nextGroup(){
@@ -1147,14 +1190,14 @@ function nextCumle(){
   }
   const x=C.q[0];
   if(C.bu&&x.dv!==2){const my=C;ST().innerHTML=stripCumle()+'<div class="card done-card"><span class="ka-spin"></span><p class="mut">Sıradaki cümlelerin şıkları hazırlanıyor…</p></div>';buHarden(C.q.slice(0,5)).then(()=>{if(C!==my||mode!==5)return;if(x.dv!==2){C.q.shift();cMark(x.en);KA.toast('Bu cümlenin şıkları hazırlanamadı, atlandı.')}nextCumle()});return}
-  const o=C.bu?shuf([x.st,...x.d.slice(0,3)]):sentOpts(x);
-  if(!o){C.q.shift();cMark(x.en);return nextCumle()}
+  const o=C.bu?shuf([x.st,...x.d.slice(0,3)]):x.ws?shuf([x.st,...x.d.slice(0,2)]):easyOpts(x);
+  if(!o){C.q.shift();(x.ws||[x.en]).forEach(cMark);return nextCumle()}
   C.cur={x,ans:x.st,opts:o};C.locked=false;C.gs=C.gs&&C.gs.g===C.gi?C.gs:{g:C.gi,ok:0,bad:0};C.str=C.str||0;
-  const lab=C.bu?`<span lang="en">${esc(buTitle(x.t))}</span> · ¶${x.pi+1}`:`Mesaj ${C.G[C.gi].length-C.q.length+1} / ${C.G[C.gi].length}`;
-  const mk=sigMark(C.bu?markHits(x.s,x.hit):KA.tokens(x.s)),bars=Array.from({length:5},(_,k)=>`<i class="${k<Math.min(5,C.str)?'on':''}" style="height:${6+k*3}px"></i>`).join('');
+  const lab=C.bu?`<span lang="en">${esc(buTitle(x.t))}</span> · ¶${x.pi+1}`:`Mesaj ${Math.min(C.qn||1,(C.sd||0)+1)} / ${C.qn||1}`;
+  const mk=sigMark(C.bu?markHits(x.s,x.hit):markHits(x.s,x.ws||[x.en])),bars=Array.from({length:5},(_,k)=>`<i class="${k<Math.min(5,C.str)?'on':''}" style="height:${6+k*3}px"></i>`).join('');
   ST().innerHTML=stripCumle()+`<div class="card sigc"><div class="sig-top"><span class="led"></span><b>KANAL ${C.gi+1}</b><span class="freq">${(88.2+C.gi*1.6).toFixed(1)} MHz</span><span class="bars" title="Seri: ${C.str}" aria-label="Sinyal gücü ${Math.min(5,C.str)}/5">${bars}</span></div>
   <div class="sig-scr"><small>GELEN MESAJ · ${lab}</small><div class="qsent sigtext">${mk.html}</div>${mk.seen.length?`<div class="sig-leg">${mk.seen.map(k=>`<span class="sgl sg-${k}">${SIGN[k]}</span>`).join('')}</div>`:''}</div>
-  ${C.bu&&x.hit.length?`<div class="row" style="gap:6px;justify-content:flex-start;margin:10px 0 0">${x.hit.map(w=>`<span class="tag">★ Listendeki kelime: ${esc(w)}</span>`).join('')}</div>`:''}
+  ${C.bu&&x.hit.length?`<div class="row" style="gap:6px;justify-content:flex-start;margin:10px 0 0">${x.hit.map(w=>`<span class="tag">★ Listendeki kelime: ${esc(w)}</span>`).join('')}</div>`:''}${!C.bu?`<div class="sig-ws"><span>Bu mesajdaki kelimelerin</span>${(x.ws||[x.en]).map(w=>`<b>${esc(w)}</b>`).join('')}</div>`:''}
   <div class="row sig-act"><button class="btn btn-ghost btn-sm" data-say="${esc(x.s)}">${ic('sound')}Mesajı dinle</button>${C.bu?`<button class="btn btn-ghost btn-sm" data-a="ctx">${ic('book')}${C.ctx?'Paragrafı gizle':'Paragrafta gör'}</button>`:''}</div>${C.bu&&C.ctx?ctxHtml(x):''}</div>
   <p class="sig-q">Bu mesajın Türkçesi hangisi?</p><div class="opts sigopts">${o.map((v,i)=>`<button class="opt" data-o="${i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(v)}</span></button>`).join('')}</div><div id="fb"></div>`;
   const on=document.querySelector('.groups.scr .pill.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
@@ -1164,7 +1207,7 @@ function answerCumle(i){
   const ok=q.opts[i]===q.ans;
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});
   tally(ok);const sc=document.querySelector('.sigc');if(sc){sc.classList.remove('clear','noise');void sc.offsetWidth;sc.classList.add(ok?'clear':'noise')}
-  if(ok){C.q.shift();cMark(q.x.en);addXp(1);KA.sfx.ok();C.str=(C.str||0)+1;if(!q.x._m&&C.gs)C.gs.ok++}else{C.q.push(C.q.shift());KA.sfx.bad();C.str=0;q.x._m=1;if(C.gs)C.gs.bad++}
+  if(ok){C.q.shift();(q.x.ws||[q.x.en]).forEach(cMark);C.sd=(C.sd||0)+1;addXp(q.x.ws?q.x.ws.length:1);KA.sfx.ok();C.str=(C.str||0)+1;if(!q.x._m&&C.gs)C.gs.ok++}else{C.q.push(C.q.shift());KA.sfx.bad();C.str=0;q.x._m=1;if(C.gs)C.gs.bad++}
   save();prog(cDone().size,C.total);
   let ex='';if(!ok){const [mine,right]=wdiff(q.opts[i],q.ans);ex=`<div class="sigdiff"><div><small>Senin seçtiğin</small><p>${mine}</p></div><div><small>Doğru çeviri</small><p>${right}</p></div></div>`}
   feedback(ok,ok?'Mesaj alındı!':'Parazit var · bu mesaj tekrar gelecek',q.x.dn?'<b>Kilit nokta:</b> '+esc(q.x.dn):(ok?'':'Kırmızılar senin şıkkındaki farklı kelimeler, yeşiller doğru çevirideki karşılıkları.'),null,ex);
