@@ -978,3 +978,16 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
 [data-mode="dark"] .pen.pd.on{background:#134e4a;color:#ccfbf1}
 [data-mode="dark"] .sigdiff del{color:#fda4af}[data-mode="dark"] .sigdiff ins{color:#5eead4}
 [data-mode="dark"] .ftower .froof{fill:#2dd4bf}
+
+/* ===== Pusula: masaüstünde geniş düzen ===== */
+@media (min-width:900px){
+  .act:has(.psl){max-width:1080px}
+  #st:has(>.psl){display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:22px;align-items:start}
+  #st>.psl{flex-direction:column;text-align:center;gap:18px;margin:0;padding:30px 24px 26px;position:sticky;top:96px}
+  #st>.psl .pcomp{width:min(230px,100%)}
+  #st>.psl .pmean b{font-size:clamp(28px,2.6vw,38px);margin:8px 0 6px}
+  #st>.psl .pmean small{font-size:14px}
+  #st>.pgrid{gap:14px;align-content:start}
+  #st>.pgrid .ptile{min-height:104px;padding:18px 20px;border-radius:20px;font-size:clamp(18px,1.6vw,22px);gap:14px}
+  #st>.pgrid .ptile i{width:42px;height:42px;font-size:13px}
+}
