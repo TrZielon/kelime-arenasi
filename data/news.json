@@ -1,6 +1,444 @@
 {
-  "updated": "2026-11-29T06:20:21.775Z",
+  "updated": "2026-11-30T06:20:23.147Z",
   "items": [
+    {
+      "id": "mx2vpkmxxnq1",
+      "date": "2026-11-30",
+      "category": "World",
+      "title": "Spain's Far Right Eyeing Role in Power for First Time in 51 Years",
+      "src": "https://www.bbc.co.uk/news/videos/c65y190jx9gqo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/02ff/live/5516aa30-ec7a-11f1-a094-5fdc692f3e33.jpg",
+      "levels": {
+        "1": {
+          "text": "Spain may soon have a new government. Spain's People's Party and the far-right Vox party might work together. If they make an agreement, the two parties can form a coalition. Together, they are on track to hold a majority of seats in the government. This is a big change for the country. It would be the first time in 51 years that a far-right party has a role in power in Spain. Many people are watching these political events very closely.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "Spain is having a general election today.",
+                "Vox party won all the seats in Spain.",
+                "People's Party refused to work with Vox.",
+                "Two parties might join to hold a majority in Spain."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the word \"coalition\" mean in the text?",
+              "opts": [
+                "Two or more groups working together",
+                "A single political leader",
+                "An official vote",
+                "A rule against far-right parties"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "How many years has it been since a far-right party had a role in power in Spain?",
+              "opts": [
+                "15 years",
+                "51 years",
+                "50 years",
+                "5 years"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE according to the story?",
+              "opts": [
+                "Spain had a far-right government two years ago.",
+                "The People's Party has no seats.",
+                "Vox and the People's Party might form a coalition.",
+                "Vox already rules Spain alone."
+              ],
+              "ans": 2
+            }
+          ]
+        },
+        "2": {
+          "text": "Spain's political landscape could experience a major shift soon. The mainstream People's Party and the far-right Vox party are currently on track to hold a majority of seats in parliament. However, this will only happen if they agree to join forces. If the two parties make a coalition deal, Vox will take part in governing the country. This potential agreement is very significant for Spain. It would mark the first time in 51 years that a far-right political party holds a role in power. People across the nation are paying close attention to whether these two parties will reach a final agreement to rule together.",
+          "quiz": [
+            {
+              "q": "What is the main topic of this news report?",
+              "opts": [
+                "The defeat of the People's Party in Spain",
+                "The history of Spain's parliament over 50 years",
+                "A major disagreement between Spanish voters",
+                "The potential for Vox to enter power through a coalition"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does \"majority\" mean in this text?",
+              "opts": [
+                "A agreement made in secret",
+                "More than half of the total seats",
+                "A period of exactly 51 years",
+                "The smallest group of people"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "What must happen for the parties to hold power together?",
+              "opts": [
+                "They must wait another 51 years.",
+                "They must agree to form a coalition.",
+                "Vox must win all parliament seats alone.",
+                "They must elect a new president immediately."
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "Vox and the People's Party currently have no seats.",
+                "The People's Party refuses to share power.",
+                "Vox has been in power for the last 51 years.",
+                "It has been 51 years since a far-right party had a role in power in Spain."
+              ],
+              "ans": 3
+            }
+          ]
+        },
+        "3": {
+          "text": "Spain could be on the verge of a historic political shift as the center-right People's Party and the far-right Vox party move closer to potentially governing together. According to recent reports, the two political groups are currently on track to secure a majority of parliamentary seats, provided they can reach an agreement to form a coalition. If a deal is finalized, Vox would enter the national government, marking a momentous occasion in the country's modern political history. It would represent the first time in 51 years that a far-right party has secured a role in power in Spain. Observers are closely monitoring the negotiations between the People's Party and Vox to see if they will officially partner to take control of the government.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the passage?",
+              "opts": [
+                "Vox has officially rejected a partnership with the People's Party.",
+                "The People's Party and Vox are on track to form a coalition majority.",
+                "Spain's government has banned all far-right political groups.",
+                "Spain has voted to remove all parliamentary seats."
+              ],
+              "ans": 1
+            },
+            {
+              "q": "In this text, what does the word \"secured\" mean?",
+              "opts": [
+                "Lost completely",
+                "Fixed or repaired",
+                "Obtained or achieved",
+                "Kept secret"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Under what condition will the two parties hold a majority in power?",
+              "opts": [
+                "If they agree to form a coalition",
+                "If Vox disbands its political party",
+                "If 51 years pass without an election",
+                "If the People's Party wins all seats alone"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Which statement is TRUE according to the passage?",
+              "opts": [
+                "The People's Party has already formed a government without Vox.",
+                "Vox has held a majority of seats by itself for decades.",
+                "It has been 51 years since the far right held a role in power in Spain.",
+                "The two parties have already finished all their official negotiations."
+              ],
+              "ans": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx2vpmgbr2ed",
+      "date": "2026-11-30",
+      "category": "World",
+      "title": "North Korean barbecue boom points to cash influx",
+      "src": "https://www.bbc.co.uk/news/articles/c64gn0lkvzq9o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/de0c/live/e16a33d0-e711-11f1-8eab-2f1116919fa3.jpg",
+      "levels": {
+        "1": {
+          "text": "North Korea has many new barbecue restaurants. These places are very expensive. They show a new group of rich people in the country. This group is called a consumption class. They have money to buy nice things and eat good food. Experts think this money comes from two main places. The first place is the war. The second place is cyber-crime. These new restaurants are growing quickly. Many people see them as a big sign that more cash is coming into the country.",
+          "quiz": [
+            {
+              "q": "What is this story mainly about?",
+              "opts": [
+                "Why cyber-crime is stopping around the world",
+                "How to open a popular barbecue restaurant in Asia",
+                "A new war starting near North Korea",
+                "Expensive new barbecue restaurants showing a rich group in North Korea"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the word 'consumption' relate to in this story?",
+              "opts": [
+                "Working at a computer",
+                "Cooking food very slowly",
+                "Buying and using things",
+                "Traveling to other countries"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What kind of restaurants are opening in North Korea?",
+              "opts": [
+                "Expensive barbecue restaurants",
+                "Small fish markets",
+                "Cheap fast food places",
+                "Free soup kitchens"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "True or false: The new restaurants are very cheap.",
+              "opts": [
+                "Only on weekends",
+                "False",
+                "The story does not say",
+                "True"
+              ],
+              "ans": 1
+            }
+          ]
+        },
+        "2": {
+          "text": "A string of expensive new barbecue restaurants is opening in North Korea. People see these places as a clear sign of a burgeoning consumption class. This means a growing group of citizens now has extra money to spend on luxury items and dining out. According to reports, this sudden influx of cash comes from two major sources: the ongoing war and cyber-crime activities. The boom in these high-end dining spots shows that wealth is moving into certain parts of the country. As these costly restaurants become more popular, they highlight the rising economic power of this new group.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the passage?",
+              "opts": [
+                "North Korea is banning all luxury items",
+                "Expensive barbecue places show a growing rich class funded by war and cyber-crime",
+                "Barbecue is the only food available in North Korea",
+                "Cyber-crime is declining due to new restaurants"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "In the text, what does 'burgeoning' mean?",
+              "opts": [
+                "Becoming cheap",
+                "Disappearing slowly",
+                "Growing quickly",
+                "Failing completely"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which two sources are linked to the cash influx?",
+              "opts": [
+                "Selling technology and clothes",
+                "Farming and fishing",
+                "War and cyber-crime",
+                "Tourism and trading cars"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "True or False: The text says these new restaurants are inexpensive.",
+              "opts": [
+                "True",
+                "The text does not mention price",
+                "False",
+                "It is only true for some restaurants"
+              ],
+              "ans": 2
+            }
+          ]
+        },
+        "3": {
+          "text": "A string of expensive new barbecue restaurants in North Korea points to a notable economic shift inside the country. Observers view the emergence of these high-end dining establishments as a clear sign of a burgeoning consumption class. This newly enriched group of citizens has the financial means to indulge in costly meals and luxury services. Analysts suggest that this sudden influx of cash is driven primarily by revenues linked to war efforts and widespread cyber-crime activities. The rapid expansion of these pricey barbecue spots illustrates how specific sectors of the population are benefiting from these illegal and military revenue streams. Consequently, the visible boom in luxury dining offers a rare glimpse into the changing dynamics of wealth distribution and consumer behavior within the isolated nation.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the article?",
+              "opts": [
+                "How to start a business in North Korea",
+                "The history of traditional North Korean cooking",
+                "New barbecue restaurants indicating a growing wealthy class fueled by war and cyber-crime",
+                "A drop in North Korean cyber-crime activities"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What does the word 'influx' mean in this context?",
+              "opts": [
+                "A strong refusal to eat meat",
+                "A complete ban on foreign goods",
+                "A gradual loss of natural resources",
+                "A sudden arrival of a large amount of money"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What is identified as a primary cause for the new cash in the country?",
+              "opts": [
+                "Selling art and music",
+                "Foreign aid and farming",
+                "War efforts and cyber-crime activities",
+                "International tourism and sports"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "True or False: The new barbecue restaurants are described as cheap and simple.",
+              "opts": [
+                "Only the military visits them",
+                "True",
+                "False",
+                "The text says they are free"
+              ],
+              "ans": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx2vpkk8j81j",
+      "date": "2026-11-30",
+      "category": "World",
+      "title": "Kim Jong Un to Visit China, Says State Media",
+      "src": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7584/live/2b4ad270-ec62-11f1-9c48-bfd2486db13d.jpg",
+      "levels": {
+        "1": {
+          "text": "State media says Kim Jong Un will visit China. This trip will be his second meeting with Xi Jinping this year. The two leaders also met earlier. Xi visited Pyongyang in June. Now, Kim is traveling to China to meet Xi again. People are watching this new trip closely. It shows that the two countries are keeping close contact this year. Further details about the exact dates of the meeting were not given in the report. Both leaders are working on their relationship.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "Kim Jong Un is visiting China for the first time ever.",
+                "China and North Korea are ending their relationship.",
+                "Xi Jinping is moving to Pyongyang this month.",
+                "Kim Jong Un plans to visit China to meet Xi Jinping."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the word 'trip' mean in this text?",
+              "opts": [
+                "A travel from one place to another",
+                "A fall onto the ground",
+                "A type of food",
+                "A long sleep"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "When did Xi Jinping visit Pyongyang?",
+              "opts": [
+                "Last week",
+                "In June",
+                "In January",
+                "Yesterday"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "Kim visited China in June.",
+                "Xi refuses to meet with Kim.",
+                "Xi and Kim have not met this year.",
+                "This will be Kim's second meeting with Xi this year."
+              ],
+              "ans": 3
+            }
+          ]
+        },
+        "2": {
+          "text": "According to state media reports, North Korean leader Kim Jong Un will soon visit China. This upcoming trip will mark Kim's second meeting with Chinese President Xi Jinping this year. Their previous encounter took place in June, when Xi traveled to Pyongyang to meet with Kim. Now, Kim is preparing to make the journey to China for their next discussion. The report highlights the ongoing communication between the two leaders. While specific dates and topics for the upcoming visit were not fully detailed by the media, the event confirms that both countries continue to maintain active diplomatic ties following their earlier meeting in Pyongyang.",
+          "quiz": [
+            {
+              "q": "What is the main focus of this article?",
+              "opts": [
+                "The history of North Korean state media",
+                "Kim Jong Un's planned visit to China to meet Xi Jinping",
+                "Xi Jinping's decision to stay in Pyongyang",
+                "A trade deal between China and the US"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "In the text, what does the word 'encounter' mean?",
+              "opts": [
+                "A fast travel trip",
+                "A dangerous fight",
+                "A meeting between people",
+                "A quiet holiday"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Where did the two leaders meet in June?",
+              "opts": [
+                "In Beijing",
+                "In Tokyo",
+                "In Shanghai",
+                "In Pyongyang"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "Which statement is FALSE according to the text?",
+              "opts": [
+                "Xi Jinping visited Pyongyang in June.",
+                "Kim Jong Un has already finished his second trip to China this year.",
+                "State media reported on Kim's planned visit.",
+                "Kim Jong Un will meet Xi Jinping for the second time this year."
+              ],
+              "ans": 1
+            }
+          ]
+        },
+        "3": {
+          "text": "State media has reported that North Korean leader Kim Jong Un is set to pay an official visit to China. This upcoming journey will mark his second summit with Chinese President Xi Jinping within the current year. The previous diplomatic encounter between the two leaders occurred in June, when President Xi made a high-profile visit to Pyongyang. Kim's return visit to China underscores the persistent high-level engagement between the neighboring nations. Although the report did not provide exhaustive details regarding the precise itinerary or the specific agenda items for the talks, the planned meeting reflects a continuation of bilateral dialogue following their summer discussions. Observers note that this second meeting reinforces the diplomatic bond established during Xi's trip to the North Korean capital earlier in the year.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the news report?",
+              "opts": [
+                "The cancellation of a diplomatic trip",
+                "Xi Jinping's second trip to Pyongyang this year",
+                "Kim Jong Un's upcoming second meeting with Xi Jinping this year",
+                "Economic reforms inside North Korea"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What is the meaning of the word 'occurred' in the text?",
+              "opts": [
+                "Disappeared completely",
+                "Was planned for the future",
+                "Failed to start",
+                "Happened or took place"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "Who traveled to Pyongyang in June?",
+              "opts": [
+                "Foreign observers",
+                "State media reporters",
+                "Xi Jinping",
+                "Kim Jong Un"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE according to the passage?",
+              "opts": [
+                "This visit will be Kim's first meeting with Xi this year.",
+                "Kim's upcoming trip follows Xi's visit to Pyongyang in June.",
+                "Xi Jinping has visited Pyongyang twice this year.",
+                "The state media provided exact dates and full details of the trip."
+              ],
+              "ans": 1
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "mx1g9qpfgb0s",
       "date": "2026-11-29",
@@ -3938,444 +4376,6 @@
                 "Nvidia's former boss was proven to be a spy for the US."
               ],
               "ans": 0
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwhg3xpsdyiw",
-      "date": "2026-11-15",
-      "category": "World",
-      "title": "US Floats Donbas and NATO Idea",
-      "src": "https://www.bbc.co.uk/news/articles/cwvg2l312ylqo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/fc82/live/f8afbeb0-e087-11f1-b780-31cc9daf154a.jpg",
-      "levels": {
-        "1": {
-          "text": "The president of Ukraine, Volodymyr Zelensky, spoke about a new idea. He said the US discussed a trade with Ukraine. In this idea, Ukraine would give up the Donbas area. In return, Ukraine could join NATO. NATO is a group of countries that protect each other. A US official talked to the BBC about this news. The official did not confirm Zelensky's words. However, the official said that people are still discussing many ideas. The situation is not final yet. Many talks are still happening between these countries.",
-          "quiz": [
-            {
-              "q": "What is the main idea of this story?",
-              "opts": [
-                "The BBC made a new group",
-                "Donbas is now a part of the US",
-                "Ukraine joined NATO yesterday",
-                "The US floated an idea about Donbas and NATO"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does 'protect' mean in this text?",
-              "opts": [
-                "To give away",
-                "To keep safe",
-                "To make money",
-                "To talk fast"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Who talked to the BBC?",
-              "opts": [
-                "A NATO president",
-                "A news reader",
-                "A US official",
-                "A person from Donbas"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "Ukraine has already joined NATO",
-                "Zelensky said the US discussed trading Donbas for NATO membership",
-                "No ideas are being discussed now",
-                "The US official confirmed Zelensky's words"
-              ],
-              "ans": 1
-            }
-          ]
-        },
-        "2": {
-          "text": "Ukrainian President Volodymyr Zelensky stated that the United States has floated a specific proposal regarding the ongoing war. According to Zelensky, the suggestion involves Ukraine ceding the Donbas region in exchange for joining NATO. NATO membership would offer Ukraine strong protection from other allied nations. However, the United States government has not officially confirmed the Ukrainian president's comments. A US official spoke to the BBC about the situation. The official did not say if Zelensky's statement was true or false, but they noted that many different ideas continue to be discussed behind the scenes. This shows that international discussions are still active as leaders search for possible solutions.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the text?",
-              "opts": [
-                "A US proposal regarding Donbas and NATO membership mentioned by Zelensky",
-                "The history of the NATO alliance",
-                "The total loss of the Donbas region",
-                "A speech by a US official about the BBC"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What does 'ceding' mean in the context of the story?",
-              "opts": [
-                "Buying new property",
-                "Taking by force",
-                "Building a border",
-                "Giving up control of land"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Who did the US official speak to?",
-              "opts": [
-                "The Ukrainian army",
-                "The BBC",
-                "Volodymyr Zelensky",
-                "NATO leaders"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Which statement is TRUE based on the text?",
-              "opts": [
-                "A US official said many ideas are still being discussed",
-                "Ukraine has officially agreed to give up Donbas",
-                "The US confirmed Zelensky's comments immediately",
-                "Zelensky refused to talk about NATO"
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "3": {
-          "text": "Ukrainian President Volodymyr Zelensky revealed that the United States has floated the idea of Ukraine ceding the Donbas region in exchange for NATO membership. Securing a spot in NATO has long been a goal for Ukraine, as it provides collective defense commitments from member states. However, the US has not confirmed Zelensky's statement regarding this potential deal. When asked about the president's remarks, a US official informed the BBC that \"many ideas continue to be discussed.\" The official chose not to verify the specific details provided by Zelensky, reflecting the delicate nature of ongoing diplomatic conversations. For now, it remains unclear whether this specific trade-off will become an official part of future negotiations.",
-          "quiz": [
-            {
-              "q": "What is the main subject of the article?",
-              "opts": [
-                "The official US confirmation of a new peace treaty",
-                "A permanent end to all diplomatic discussions",
-                "The complete military victory of NATO forces",
-                "Zelensky's claims about a US idea involving Donbas and NATO"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does 'floated' mean as used in the article?",
-              "opts": [
-                "Signed an official contract",
-                "Rejected a plan completely",
-                "Suggested an idea for consideration",
-                "Stayed on top of water"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What did the US official tell the BBC?",
-              "opts": [
-                "The US completely denies the claims",
-                "Ukraine is already a NATO member",
-                "Many ideas continue to be discussed",
-                "Zelensky was not telling the truth"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "A US official verified all details of the potential deal",
-                "The US has not confirmed the Ukrainian president's comments",
-                "Ukraine has officially ceded the Donbas region",
-                "The US confirmed Zelensky's comments about Donbas"
-              ],
-              "ans": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwhg3wv1497h",
-      "date": "2026-11-15",
-      "category": "World",
-      "title": "US Investigates Copper Wire Problem That Stopped Flights",
-      "src": "https://www.bbc.co.uk/news/articles/c6wy9lynq4qno?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/ea11/live/3adfb390-e05f-11f1-9e26-b3b65586122f.jpg",
-      "levels": {
-        "1": {
-          "text": "A big problem stopped flights across the United States. The US transport secretary spoke about the issue. He said an upgrade to a copper wire caused the nationwide flight suspension. Now, the US government is working to find out more. Government officials are trying to find out whether the chaos was caused by incompetence or faulty equipment. People want to know what happened to the system.",
-          "quiz": [
-            {
-              "q": "What is the main idea of the story?",
-              "opts": [
-                "The US government is looking into a wire issue that stopped flights nationwide.",
-                "A transport secretary is leaving his job after a big flight.",
-                "Passengers are buying cheaper tickets for nationwide flights.",
-                "The US government is building new airplanes for passengers."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What does the word 'chaos' mean in this text?",
-              "opts": [
-                "A very fast copper wire",
-                "A new kind of airplane",
-                "A quiet and peaceful day",
-                "A state of complete confusion and disorder"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What specific item's upgrade caused the flight suspension?",
-              "opts": [
-                "A plastic pipe",
-                "A radio antenna",
-                "A copper wire",
-                "A computer screen"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "True or False: The US government already knows for sure if incompetence caused the problem.",
-              "opts": [
-                "True",
-                "False",
-                "The text says it was definitely faulty equipment.",
-                "The text says both reasons are completely proven."
-              ],
-              "ans": 1
-            }
-          ]
-        },
-        "2": {
-          "text": "Flights across the United States were recently suspended nationwide, causing major disruption for travelers. According to the US transport secretary, the problem started during an upgrade to a copper wire. This technical issue led to a complete stop of flight operations across the country. Following the incident, the US government started an investigation into the situation. Officials are currently trying to find out whether the chaos was caused by incompetence or faulty equipment. Authorities want to understand the exact reasons behind the failure to prevent future flight disruptions.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the news report?",
-              "opts": [
-                "An investigation into a nationwide flight suspension caused by a wire upgrade.",
-                "The total cost of replacing all copper wires in American airports.",
-                "A new law passed by the US government regarding flight delays.",
-                "A plan by the US transport secretary to train new pilots."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "In the text, what does 'suspended' mean?",
-              "opts": [
-                "Cleaned thoroughly",
-                "Temporarily stopped or stopped for a time",
-                "Sold to another country",
-                "Made much faster"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Who reported that a copper wire upgrade caused the flight stop?",
-              "opts": [
-                "A airport manager",
-                "A copper wire seller",
-                "An airline pilot",
-                "The US transport secretary"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Which statement is TRUE according to the text?",
-              "opts": [
-                "The copper wire was completely stolen from the airport.",
-                "The government is trying to determine if incompetence or faulty equipment caused the chaos.",
-                "The US transport secretary blamed international travelers for the chaos.",
-                "The flight suspension affected only one small city airport."
-              ],
-              "ans": 1
-            }
-          ]
-        },
-        "3": {
-          "text": "A nationwide flight suspension recently grounded air traffic across the United States, leading to widespread travel disruption. The US transport secretary announced that an upgrade involving a copper wire was the root cause of the system failure. In the wake of the incident, the US government has launched an effort to determine the exact circumstances behind the breakdown. Specifically, investigators are trying to find out whether the resulting chaos was caused by incompetence or faulty equipment. As the government continues its inquiry, officials aim to clarify how a single wire upgrade could trigger such a massive disruption to the nation's aviation network.",
-          "quiz": [
-            {
-              "q": "Which statement best summarizes the main focus of the article?",
-              "opts": [
-                "US authorities are investigating if incompetence or bad equipment caused a wire-related flight suspension.",
-                "US officials have concluded that severe weather caused the nationwide flight disruption.",
-                "The US transport secretary is replacing all copper components in the nation's airports.",
-                "Airlines are suing the US government over financial losses from flight delays."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What is the meaning of 'incompetence' as used in the context of the investigation?",
-              "opts": [
-                "High electrical conductivity",
-                "Excessive speed and efficiency",
-                "Extreme physical strength",
-                "Lack of ability, skill, or effectiveness"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What specific possibilities is the US government investigating regarding the cause of the chaos?",
-              "opts": [
-                "Whether it was caused by incompetence or faulty equipment",
-                "Whether it was caused by severe storms or power outages",
-                "Whether it was caused by high ticket prices or worker strikes",
-                "Whether it was caused by foreign hackers or bad software"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "True or False: The copper wire upgrade caused a localized issue that only affected one airline.",
-              "opts": [
-                "The text states no flights were actually stopped.",
-                "The text states it only affected international arrivals.",
-                "False",
-                "True"
-              ],
-              "ans": 2
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwhg3wg8kpks",
-      "date": "2026-11-15",
-      "category": "World",
-      "title": "Pope Leo speaks of community suffering on visit to remote Andes town",
-      "src": "https://www.bbc.co.uk/news/articles/cr4gnz0lv2vlo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/80df/live/ea970890-e09d-11f1-a298-b1f4784d44cc.jpg",
-      "levels": {
-        "1": {
-          "text": "Pope Leo visited a remote town in the Andes. The town is called Santa Cruz de Succhabamba. It is part of the Diocese of Chiclayo. Pope Leo served as a bishop in this diocese from 2015 to 2023. During his visit to the town, Pope Leo spoke about community suffering. Many local people came to see him. He remembered his time working in the region as a bishop. The people were glad to welcome him back to their quiet town in the mountains.",
-          "quiz": [
-            {
-              "q": "What is the main idea of this news story?",
-              "opts": [
-                "Pope Leo built a new church in the Andes mountains.",
-                "Pope Leo moved to the Andes to live in a small town.",
-                "Pope Leo visited Santa Cruz de Succhabamba and spoke about community suffering.",
-                "Pope Leo became a bishop in the Diocese of Chiclayo in 2023."
-              ],
-              "ans": 2
-            },
-            {
-              "q": "In this story, what does 'remote' mean?",
-              "opts": [
-                "Big and noisy",
-                "Warm and sunny",
-                "Very crowded",
-                "Far away from other places"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Where is Santa Cruz de Succhabamba located?",
-              "opts": [
-                "In the Andes",
-                "In Chiclayo city center",
-                "In a foreign country",
-                "Near the ocean"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is TRUE according to the story?",
-              "opts": [
-                "Santa Cruz de Succhabamba is a very large city.",
-                "Pope Leo never worked in the Diocese of Chiclayo before.",
-                "Pope Leo was a bishop in the Diocese of Chiclayo from 2015 to 2023.",
-                "Pope Leo visited the Andes in 2014."
-              ],
-              "ans": 2
-            }
-          ]
-        },
-        "2": {
-          "text": "Pope Leo has traveled to Santa Cruz de Succhabamba, a remote town located in the Andes. During his visit, the pope spoke about the suffering of the local community. The small town is part of the Diocese of Chiclayo. This region is very familiar to Pope Leo because he previously served there as a bishop from 2015 until 2023. His return to the area brought attention to the mountain town. The pope shared words with the people about the hardships faced by the community. His past years as bishop in the diocese made this visit very meaningful for both the pope and the local residents who gathered to hear him speak.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the article?",
-              "opts": [
-                "The election of a new bishop in the Diocese of Chiclayo",
-                "The history of mountain towns located in the Andes",
-                "Pope Leo's future travel plans for 2023",
-                "Pope Leo's visit to a remote Andes town where he addressed community suffering"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does the word 'diocese' refer to in the text?",
-              "opts": [
-                "A special community gathering",
-                "A Catholic church district under a bishop",
-                "A remote village in the Andes",
-                "A type of mountain peak"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "How long did Pope Leo serve as bishop in the Diocese of Chiclayo?",
-              "opts": [
-                "For just one year",
-                "For over twenty years",
-                "From 2010 to 2015",
-                "From 2015 to 2023"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Which of the following statements is FALSE based on the text?",
-              "opts": [
-                "Pope Leo served as bishop in Chiclayo until 2023.",
-                "Santa Cruz de Succhabamba is located in the Andes.",
-                "Santa Cruz de Succhabamba is a major city outside the Andes.",
-                "Pope Leo spoke about community suffering during his visit."
-              ],
-              "ans": 2
-            }
-          ]
-        },
-        "3": {
-          "text": "Pope Leo has made a notable visit to Santa Cruz de Succhabamba, a remote town situated high in the Andes mountains. While addressing the gathered residents, the pope spoke directly about the community's suffering and hardships. Santa Cruz de Succhabamba falls under the jurisdiction of the Diocese of Chiclayo, a region with which Pope Leo shares a deep personal history. Before his papacy, he served as the bishop of the Diocese of Chiclayo for eight years, from 2015 to 2023. Returning to his former diocese allowed the pope to reconnect with the local population in an area he knows well. His remarks highlighted the struggles of those living in the isolated mountain community, reflecting his enduring connection to the diocese he led for nearly a decade.",
-          "quiz": [
-            {
-              "q": "What is the primary focus of the report?",
-              "opts": [
-                "The history of the Catholic Church in Chiclayo from 2015 to 2023",
-                "The resignation of the current bishop of the Diocese of Chiclayo",
-                "Pope Leo's visit to a remote Andes town in his former diocese to address community suffering",
-                "Economic problems facing mountain communities in the Andes"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Which word in the text means 'far away from other communities or difficult to access'?",
-              "opts": [
-                "Notable",
-                "Remote",
-                "Enduring",
-                "Personal"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What connection does Pope Leo have to the Diocese of Chiclayo?",
-              "opts": [
-                "He visited the region for the first time in 2023.",
-                "He served as its bishop from 2015 to 2023.",
-                "He built the diocese in 2015.",
-                "He was born in Santa Cruz de Succhabamba."
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Which statement is TRUE according to the passage?",
-              "opts": [
-                "Pope Leo became the bishop of Chiclayo in 2023.",
-                "Pope Leo refused to talk about the community's problems during his visit.",
-                "Santa Cruz de Succhabamba is a bustling metropolis in the flatlands.",
-                "Santa Cruz de Succhabamba is part of the Diocese of Chiclayo."
-              ],
-              "ans": 3
             }
           ]
         }
