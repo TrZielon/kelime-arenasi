@@ -153,6 +153,7 @@ export default async function handler(req, res) {
   }
   // 2) Gemini (fotoğraflar ve Groq yedeği)
   let last = null, usedModel = '';
+  const errs = [];
   for (const model of models) {
     if (last && deadline - Date.now() < 8000) break;
     let { status, json } = await gemini(model, key, prompt, maxTokens, image, ocr, wantJson, false, deadline, scan, search);
@@ -164,6 +165,7 @@ export default async function handler(req, res) {
     }
     usedModel = model;
     last = { status, json };
+    if (status !== 200) errs.push(model + ' ' + status + ': ' + String(msg).slice(0, 90));
     if (status === 200) break;
     const modelProblem = status === 404 || (status === 400 && /model/i.test(msg));
     const busy = status === 429 || status >= 500; // kota dolduysa ya da model yoğunsa sıradaki modele geç
@@ -179,7 +181,7 @@ export default async function handler(req, res) {
   if (status === 504) return send(res, 503, { error: 'busy', detail: `${usedModel}: süre doldu` });
   if (status !== 200) {
     const emsg = String((json && json.error && json.error.message) || 'bilinmeyen hata').slice(0, 300);
-    return send(res, 502, { error: 'upstream', detail: `${usedModel} (${status}): ${emsg}` });
+    return send(res, 502, { error: 'upstream', detail: errs.length > 1 ? errs.join(' | ').slice(0, 600) : `${usedModel} (${status}): ${emsg}` });
   }
 
   const cand = json.candidates && json.candidates[0];
