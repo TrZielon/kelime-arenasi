@@ -1,6 +1,6 @@
 /* Pharos · çevrimdışı çalışma (service worker) */
-const V='ka-v51';
-const CORE=['./','index.html','haber.html','fetih.html','sinav.html','sozluk.html','dinle.html','oyunlar.html','atolye.html','dava.html','ari.html','ravenwood.html','deneme.html','kamp.html','konus.html','lab.html','gizlilik.html','offline.html','ortak.css?v=41','ortak.js?v=41','favicon.svg','favicon-96.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+const V='ka-v52';
+const CORE=['./','index.html','haber.html','fetih.html','sinav.html','sozluk.html','dinle.html','oyunlar.html','atolye.html','dava.html','ari.html','ravenwood.html','deneme.html','kamp.html','konus.html','lab.html','gizlilik.html','offline.html','ortak.css?v=42','ortak.js?v=42','favicon.svg','favicon-96.png','icon-192.png','icon-512.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
