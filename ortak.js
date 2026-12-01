@@ -328,7 +328,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=40" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=41" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -619,7 +619,7 @@ async function gemini(key,prompt,o,signal,paid){
       const msg=(j.error&&j.error.message)||'';
       if(r.ok){const c=j.candidates&&j.candidates[0];const t=c&&c.content&&Array.isArray(c.content.parts)?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join(''):'';if(t.trim()){if(srch)KA.grounding(c,o);return t}last='boş yanıt';break}
       if(r.status===400&&/api key|API_KEY/i.test(msg)||r.status===401||r.status===403)throw new KeyErr('Bağlantı kodun geçersiz ya da kapatılmış.');
-      if(r.status===400&&!plain&&!/model/i.test(msg))continue;
+      if((r.status===400||r.status===429&&srch)&&!plain&&!/model/i.test(msg))continue;// arama kotası yoksa aramasız dene
       if(r.status===404||r.status===400&&/model/i.test(msg)){last=m+' ('+r.status+')';break}
       last=m+' ('+r.status+'): '+msg.slice(0,120);
       if(r.status===429){await new Promise(x=>setTimeout(x,1500));break}

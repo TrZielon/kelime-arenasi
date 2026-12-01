@@ -12,7 +12,7 @@
 
 const MODEL_QUALITY = process.env.GEMINI_MODEL_QUALITY || 'gemini-3.5-flash-lite';
 const MODEL_FAST = process.env.GEMINI_MODEL_FAST || 'gemini-3.5-flash-lite';
-const FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 const MAX_PROMPT = 60000;
 const hits = new Map();
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
@@ -138,7 +138,7 @@ export default async function handler(req, res) {
   const maxTokens = scan ? 8192 : ocr ? 24000 : quick ? 4096 : long ? 16000 : 8192;
   const models = [...new Set(quick
     ? [MODEL_FAST, MODEL_QUALITY, ...FALLBACK_MODELS]
-    : quality ? [MODEL_QUALITY, 'gemini-2.5-flash', ...FALLBACK_MODELS, MODEL_FAST]
+    : quality ? [MODEL_QUALITY, ...FALLBACK_MODELS, MODEL_FAST]
     : [MODEL_QUALITY, MODEL_FAST, ...FALLBACK_MODELS])];
 
   const deadline = Date.now() + BUDGET_MS;
@@ -172,6 +172,12 @@ export default async function handler(req, res) {
     if (!modelProblem && !busy) break;
   }
 
+  let noSearch = false;
+  if (search && last && last.status !== 200 && deadline - Date.now() > 10000) {
+    // Google araması kotası yoksa ya da desteklenmiyorsa aramasız yaz (istemci bunu "genel bilgiyle" diye gösterir)
+    const r = await gemini(MODEL_QUALITY, key, prompt, maxTokens, null, false, wantJson, false, deadline, false, false);
+    if (r.status === 200) { last = r; noSearch = true; usedModel = MODEL_QUALITY; }
+  }
   if (quality && gk && last && last.status !== 200 && deadline - Date.now() > 8000) {
     const r = await groq(GROQ_MODEL, gk, prompt, maxTokens, wantJson, deadline);
     if (r.status === 200 && r.text.trim()) return send(res, 200, { text: r.text, truncated: r.trunc, via: 'groq' });
