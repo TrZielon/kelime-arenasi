@@ -22,7 +22,7 @@ const GROQ_MODEL_FAST = process.env.GROQ_MODEL_FAST || 'openai/gpt-oss-20b';
 async function groq(model, key, prompt, maxTokens, wantJson, deadline) {
   const left = deadline - Date.now();
   if (left < 4000) return { status: 504, text: '' };
-  const body = { model, messages: [{ role: 'user', content: prompt }], temperature: 0.7, max_completion_tokens: Math.min(maxTokens, 16000), reasoning_effort: 'low' };
+  const body = { model, messages: [{ role: 'user', content: prompt }], temperature: wantJson ? 0.4 : 0.7, max_completion_tokens: Math.min(maxTokens, 16000), reasoning_effort: 'low' };
   if (wantJson && /json/i.test(prompt)) body.response_format = { type: 'json_object' };
   const go = async b => {
     const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), Math.min(left - 1500, 30000));
@@ -60,7 +60,7 @@ function limited(ip) {
 // Bu yüzden toplam süreyi 50 sn'de tutuyoruz ve süre kalmadıysa yeni deneme başlatmıyoruz.
 const BUDGET_MS = 50000;
 async function gemini(model, key, prompt, maxTokens, image, ocr, wantJson, plain, deadline, scan) {
-  const gen = { temperature: ocr ? 0 : 0.7, maxOutputTokens: maxTokens };
+  const gen = { temperature: ocr ? 0 : wantJson ? 0.4 : 0.7, maxOutputTokens: maxTokens };
   const tb = process.env.GEMINI_THINKING_BUDGET;
   if (!plain) {
     // Düşünme süresini kısa tut: cümle ve paragraf üretimi çok daha hızlı biter
@@ -130,15 +130,18 @@ export default async function handler(req, res) {
   const ocr = body.mode === 'ocr' || scan;
   const wantJson = !!body.json;
   const long = body.tier === 'long';
+  // 'quality': Türkçe çeviri ve doğruluk gerektiren içerik. Önce Gemini (Türkçede daha güçlü), Groq yalnızca yedek.
+  const quality = body.tier === 'quality';
   const maxTokens = scan ? 8192 : ocr ? 24000 : quick ? 4096 : long ? 16000 : 8192;
   const models = [...new Set(quick
     ? [MODEL_FAST, MODEL_QUALITY, ...FALLBACK_MODELS]
+    : quality ? [MODEL_QUALITY, 'gemini-2.5-flash', ...FALLBACK_MODELS, MODEL_FAST]
     : [MODEL_QUALITY, MODEL_FAST, ...FALLBACK_MODELS])];
 
   const deadline = Date.now() + BUDGET_MS;
   // 1) Hızlı yol: Groq (fotoğraf yoksa)
   const gk = process.env.GROQ_API_KEY;
-  if (gk && !image) {
+  if (gk && !image && !quality) {
     for (const gm of [...new Set(quick ? [GROQ_MODEL_FAST, GROQ_MODEL] : [GROQ_MODEL, GROQ_MODEL_FAST])]) {
       const r = await groq(gm, gk, prompt, maxTokens, wantJson, deadline);
       if (r.status === 200 && r.text.trim()) return send(res, 200, { text: r.text, truncated: r.trunc, via: 'groq' });
@@ -164,6 +167,10 @@ export default async function handler(req, res) {
     if (!modelProblem && !busy) break;
   }
 
+  if (quality && gk && last && last.status !== 200 && deadline - Date.now() > 8000) {
+    const r = await groq(GROQ_MODEL, gk, prompt, maxTokens, wantJson, deadline);
+    if (r.status === 200 && r.text.trim()) return send(res, 200, { text: r.text, truncated: r.trunc, via: 'groq' });
+  }
   const { status, json } = last;
   if (status === 429) return send(res, 429, { error: 'rate' });
   if (status === 504) return send(res, 503, { error: 'busy', detail: `${usedModel}: süre doldu` });

@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=36">
+<link rel="stylesheet" href="ortak.css?v=37">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=36"></script><script src="ortak.js?v=36"></script>
+<script src="firebase-config.js?v=37"></script><script src="ortak.js?v=37"></script>
 <script>
 (function(){
 'use strict';
@@ -341,12 +341,12 @@ const MIC={
 };
 const mic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MIC[k]}</svg>`;
 const MODES=[
-  {k:'kart',n:'Liman',d:'Yolculuk burada başlar. Kelimeyi gör, ne kadar emin olduğunu söyle, kitap açılıp anlamı göstersin. Bilmediklerin geri döner.',x:15},
+  {k:'kart',n:'Liman',d:'Yolculuk burada başlar. Kelimeyi örnek cümlesiyle gör, ne kadar emin olduğunu söyle, fener anlamı aydınlatsın. Bilmediklerin geri döner.',x:15},
   {k:'esle',n:'Pusula',d:'Ortadaki anlamın kelimesini pusuladan seç. Altı yön yanınca pusula döner.',x:20},
   {k:'sec',n:'Dürbün',d:'Dört şık arasından doğru anlamı seç. Yanlış bildiğin kelime sona eklenir.',x:20},
   {k:'yaz',n:'Seyir Defteri',d:'Türkçesini gör, İngilizcesini deftere yaz. İlk hatada ipucu alırsın.',x:25},
-  {k:'boss',n:'Fırtına',d:'En zayıf kelimelerin fırtınanın bulutları. Hepsini dağıt; üç canın var, kaçırdığın bulut geri gelir.',x:40},
-  {k:'cumle',n:'Sinyal',d:'Akademik cümlenin sinyalini çöz, doğru Türkçe anlamını seç.',x:25},
+  {k:'boss',n:'Fırtına',d:'En zayıf kelimelerin fırtınanın dalgaları. Gemiyi limana ulaştır; üç canın var, seni sarsan dalga geri gelir.',x:40},
+  {k:'cumle',n:'Sinyal',d:'Kelimelerin birlikte geçtiği kısa mesajları çöz, doğru Türkçe anlamını seç.',x:25},
   {k:'para',n:'Fener',d:'Paragrafı oku, kabataslak özetini çıkar ve feneri yak. Rotanın son durağı.',x:35}
 ];
 const ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -451,7 +451,7 @@ async function smPass(p){
   const todo=(p&&p.items||[]).filter(x=>x.sm);if(!todo.length||SM_RUN.has(p.id))return 0;SM_RUN.add(p.id);let n=0;
   try{
     await pool(chunks(todo,30),async c=>{
-      const r=await KA.askJ(SPLIT_SYS,c.map((x,i)=>`${i+1}. ${x.en} | grup: ${x.grp||'-'} | grup anlamı: ${x.gtr||'-'}`).join('\n'),{tier:'quick',ms:60000});
+      const r=await KA.askJ(SPLIT_SYS,c.map((x,i)=>`${i+1}. ${x.en} | grup: ${x.grp||'-'} | grup anlamı: ${x.gtr||'-'}`).join('\n'),{tier:'quality',ms:60000});
       if(!r.json)return;
       (r.json.items||[]).forEach(o=>{const x=c[Number(o&&o.i)-1];if(!x)return;const tr=splitMeans(Array.isArray(o.tr)?o.tr.join(', '):o.tr).filter(v=>!/[a-z]{3,}/.test(v)||TRCH.test(v)||langOf(v)!=='en').slice(0,3).join(', ');if(!tr)return;
         x.tr=tr;x.syn=(Array.isArray(o.syn)?o.syn:[]).map(v=>String(v).toLowerCase().trim()).filter(v=>v&&v!==x.en.toLowerCase()&&/^[a-z' -]{2,28}$/.test(v)).slice(0,4);
@@ -462,6 +462,11 @@ async function smPass(p){
   if(n&&mode<0&&cur&&cur.id===p.id)renderHome();
   return n;
 }
+/* Anlam temizliği (yapay zekâsız): listedeki başka bir İngilizce kelime anlam olarak yazılmışsa çıkar, büyük harfle başlayan Türkçe anlamı küçült */
+function trTidy(p){if(!p||!p.items)return;const EN=new Set(p.items.map(x=>x.en.toLowerCase()));let ch=0;
+  p.items.forEach(x=>{if(!x.tr)return;const parts=splitMeans(x.tr),keep=parts.filter(v=>!EN.has(v.toLowerCase())||v.toLowerCase()===x.en.toLowerCase()&&false).map(v=>/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(v)&&(TRCH.test(v)||langOf(v)!=='en')?v.charAt(0).toLocaleLowerCase('tr')+v.slice(1):v);
+    const t=keep.join(', ');if(keep.length&&t!==x.tr){x.tr=t;ch=1}});
+  if(ch){p.words=p.items.map(x=>({en:x.en,tr:x.tr}));KA.savePack(p,true)}}
 function fixPack(p){
   if(p.fix===3)return p;
   const known=new Set(p.items.map(x=>String(x.en||'').toLowerCase()).filter(k=>langOf(k)!=='tr'));
@@ -487,7 +492,7 @@ const withTr=()=>cur.items.filter(x=>x.tr&&MEANT(x).length);
 const sentOf=()=>cur.items.filter(x=>x.tr&&x.s&&x.st);
 function addXp(n){cur.prog.xp=(cur.prog.xp||0)+n;KA.markDay();KA.logDay(n,'kelime');save();KA.refreshChips()}
 let COMBO=0;function comboFx(ok){COMBO=ok?COMBO+1:0;const c=$('#combo');if(!c)return;c.hidden=false;c.textContent='Seri ×'+COMBO;c.classList.remove('pop','brk');void c.offsetWidth;c.classList.add(ok?'pop':'brk')}
-function tally(ok){comboFx(ok);const m=KA.meta();m.tot=(m.tot||0)+1;if(ok)m.ok=(m.ok||0)+1;KA.saveMeta(m)}
+function tally(ok,words){ssNote(ok,words);comboFx(ok);const m=KA.meta();m.tot=(m.tot||0)+1;if(ok)m.ok=(m.ok||0)+1;KA.saveMeta(m)}
 function missing(p){const tr=p.items.filter(x=>!x.tr).length,s=p.items.filter(x=>x.tr&&!x.s).length,cov=new Set(p.groups.filter(g=>g.text).flatMap(g=>g.w));return {tr,s,g:p.items.filter(x=>x.tr&&!cov.has(x.en)).length}}
 function rankOf(xp){const R=[[0,'Yolcu'],[150,'Gözcü'],[400,'Dümenci'],[900,'Kaptan'],[1800,'Fener Ustası']];let r=R[0][1];R.forEach(([t,n])=>{if(xp>=t)r=n});return r}
 function nextMode(){const s=cur.prog.steps;const i=s.findIndex(v=>!v);return i<0?0:i}
@@ -527,7 +532,7 @@ function renderHome(){
     return;
   }
   const aid=KA.activeId();cur=packs.find(p=>p.id===aid)||packs[0];KA.activeId(cur.id);fixPack(cur);slashSplit(cur);if(cur.items.some(x=>x.sm))setTimeout(()=>smPass(cur),400);
-  if(!cur.aud&&!AUD_RUN.has(cur.id)&&cur.id!=='def'&&cur.id!=='unk')setTimeout(()=>runAudit(cur),300);
+  trTidy(cur);if((cur.aud||0)<2&&!AUD_RUN.has(cur.id)&&cur.id!=='def'&&cur.id!=='unk')setTimeout(()=>runAudit(cur),300);
   const styCard=(!AUD_RUN.has(cur.id)&&!BUSY&&cur.sty!==2&&cur.id!=='unk'&&cur.items.some(x=>x.s))?`<div class="card prep"><span style="color:var(--acc-tx)">${ic('spark')}</span><p><b>Yeni BUEPT üslubu hazır.</b> Bu listenin cümle ve paragraflarını yenileyelim mi? İlerlemen korunur.</p><div class="row" style="gap:6px"><button class="btn btn-acc btn-sm" data-a="styup">${ic('reset')}Yenile</button><button class="btn btn-ghost btn-sm" data-a="styno">Şimdilik kalsın</button></div></div>`:'';
   const audCard=AUD_RUN.has(cur.id)?`<div class="card prep"><span class="ka-spin"></span><p>Yapay zekâ kartlarını denetliyor: yer değiştirmiş, karışmış ya da yanlış anlamlı kartlar düzeltiliyor…</p></div>`:
     (cur.audLog&&cur.audLog.length&&!cur.audSeen)?`<div class="card prep"><span style="color:var(--acc-tx)">${ic('spark')}</span><p>Yapay zekâ listende <b>${cur.audLog.length} kartı</b> düzeltti (yer değiştirmiş dil, aynı satıra karışmış kelimeler, yanlış anlam).</p><div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" data-a="audlog">Neleri düzeltti?</button>${cur.bak?'<button class="btn btn-ghost btn-sm" data-a="audundo">Geri al</button>':''}<button class="btn btn-acc btn-sm" data-a="audok">Tamam</button></div></div>`:'';
@@ -604,11 +609,20 @@ function pwaHtml(){
 }
 
 /* ---------- Etkinlik çerçevesi ---------- */
+/* Oturum özeti: kapanış ekranının sayıları ve "seyir notu" */
+let SS=null;
+const SSKEY=()=>'ka_ss_'+(cur&&cur.id);
+function ssNew(i){SS={m:i,ok:0,bad:0,fq:0,sure:0,miss:{},last:null};ssPut()}
+function ssLoad(i){try{const o=JSON.parse(localStorage.getItem(SSKEY())||'null');if(o&&o.m===i){SS=o;return true}}catch(e){}return false}
+function ssPut(){try{localStorage.setItem(SSKEY(),JSON.stringify(SS))}catch(e){}}
+function ssNote(ok,words){if(!SS)return;words=(words||[]).filter(Boolean);
+  if(ok){SS.ok++;if(!words.some(w=>SS.miss[w]))SS.fq++}else{SS.bad++;words.forEach(w=>SS.miss[w]=(SS.miss[w]||0)+1)}ssPut()}
 function openMode(i,fresh){
   if(!cur)return;
   mode=i;COMBO=0;$('#home').hidden=true;const A=$('#act');A.hidden=false;KA.closeLookup();scrollTo(0,0);
   A.innerHTML=`<div class="actbar"><button class="ka-icon-btn" data-a="home" aria-label="Ana sayfaya dön">${ic('x')}</button><span class="t">${MODES[i].n}</span><div class="pbar"><i id="pb" style="width:0"></i></div><span class="combo" id="combo" hidden></span><span id="hearts" class="hearts" hidden></span><span id="cnt" class="mut" style="font-weight:800;font-size:13px"></span></div><div id="st"></div>`;
-  if(!fresh&&sessResume(i))return;
+  if(!fresh&&sessResume(i)){if(!ssLoad(i))ssNew(i);return}
+  ssNew(i);
   [startKart,startEsle,()=>startQuiz('sec'),()=>startQuiz('yaz'),startBoss,startCumle,startPara][i]();
 }
 
@@ -642,11 +656,50 @@ function restartMode(){if(mode<0)return;const i=mode;sessClear(i);openMode(i,tru
 function sessLabel(){if(!cur)return null;const o=sessAll();let best=null;Object.keys(o).forEach(k=>{const i=+k;if(i===6)return;const d=o[k];if(!d||!d.q||!d.q.length)return;if(!best||d.t>best.d.t)best={i,d}});if(!best)return null;const {i,d}=best,done=i===0?d.known:i===4?d.hits:d.solved;return {i,txt:`${MODES[i].n} · ${done}/${d.total}`}}
 const ST=()=>$('#st');
 const prog=(a,b)=>{setTimeout(sessSnap,0);const p=$('#pb');if(p)p.style.width=(b?Math.min(100,a/b*100):0)+'%';const c=$('#cnt');if(c)c.textContent=b?`${Math.min(a,b)}/${b}`:''};
-function finish(i,title,sub){
+/* ---------- Durak kapanışları: her durak kendi hikâyesiyle biter ---------- */
+const RN=['I','II','III','IV','V','VI','VII'];
+const END_NEXT=['Pusula: şimdi tersinden; Türkçe anlamı görüp İngilizcesini bulacaksın.','Dürbün: ufuktaki işaretleri teşhis edeceksin; dört anlam arasından doğrusunu seçmek.','Seyir Defteri: artık seçmek yok; kelimeyi kendin yazacaksın.','Fırtına: bütün bildiklerin karışık geliyor; üç canla limana ulaşman gerek.','Sinyal: kelimeler artık cümlelerin içinde; mesajları çözeceksin.','Fener: son durak. Kelimeler paragrafın içinde; ana fikri bulup özetleyeceksin.','Rota tamamlandı. Yeni bir liste yükleyebilir ya da Fırtına ile tekrar edebilirsin.'];
+const END_SKILL=['Kelimeyi gördüğünde anlamını hatırlamaya çalışmak: tanışmanın ilk ve en önemli adımı.','Türkçe anlamdan İngilizce kelimeye ulaşmak: kelimeyi sadece tanımak değil, aklından çağırabilmek.','Dört benzer anlam arasından doğrusunu ayırmak: sınavdaki kelime sorularının birebir becerisi.','Kelimeyi yazarak üretmek: tanımaktan bir adım ileri; yazmada ve konuşmada kullanabilmenin temeli.','Karışık soru tiplerinde, baskı altında doğru cevap vermek: sınav anının provası.','Kelimeyi bağlamında anlamak: okuma parçasında cümlenin anlamını bozmadan çevirebilmek.','Paragrafın ana fikrini ve destekleyen noktayı bulup özetlemek: BUEPT okuma bölümünün çekirdeği.'];
+const END_ART=[
+`<path class="s draw" style="--l:520" d="M0 150h320"/><path class="s2" d="M10 162h300"/><g class="bob"><path class="f draw" style="--l:420" d="M70 120h180l-22 26H92z"/><path class="s draw" style="--l:120;--d:.2s" d="M160 120V44"/><path class="f draw" style="--l:200;--d:.3s" d="M160 48l44 58h-44z"/><rect class="a pop" style="--d:.55s" x="96" y="98" width="26" height="22" rx="3"/><rect class="a pop" style="--d:.68s" x="124" y="98" width="26" height="22" rx="3"/><rect class="f pop" style="--d:.81s" x="96" y="76" width="26" height="22" rx="3"/><rect class="a pop" style="--d:.94s" x="210" y="98" width="26" height="22" rx="3"/></g><path class="s draw" style="--l:90;--d:.3s" d="M262 150V96h22v54"/><path class="s draw" style="--l:60;--d:.4s" d="M250 112h46"/><text class="tt fade" style="--d:1s" x="16" y="26">LİMAN · YÜKLEME TAMAM</text>`,
+`<circle class="f draw" style="--l:360" cx="110" cy="90" r="56"/><circle class="s draw" style="--l:300;--d:.2s" cx="110" cy="90" r="44"/>${[0,60,120,180,240,300].map((a,k)=>{const r=a*Math.PI/180;return `<circle class="a pop" style="--d:${.35+k*.1}s" cx="${(110+Math.sin(r)*44).toFixed(1)}" cy="${(90-Math.cos(r)*44).toFixed(1)}" r="6"/>`}).join('')}<path class="a pop" style="--d:1s" d="M110 56l8 34-8 6-8-6z"/><path class="f pop" style="--d:1s" d="M110 124l8-28h-16z"/><path class="s2 fade" style="--d:1.05s" d="M170 92C206 70 238 112 272 74"/><path class="s draw" style="--l:60;--d:1.2s" d="M276 82V40l20 8-20 8"/><text class="tt fade" style="--d:1.2s" x="226" y="128">DÜRBÜN →</text>`,
+`<defs><clipPath id="endlens"><circle cx="160" cy="88" r="62"/></clipPath></defs><g clip-path="url(#endlens)"><path class="s draw" style="--l:200" d="M96 108h128"/><path class="f draw" style="--l:160;--d:.25s" d="M120 108c8-18 22-26 38-26s26 12 34 26z"/><path class="s draw" style="--l:40;--d:.6s" d="M158 82V58"/><path class="a pop" style="--d:.8s" d="M158 58l18 6-18 6z"/></g><circle class="s draw" style="--l:400" cx="160" cy="88" r="62"/><path class="s2" d="M160 22v18M160 136v18M94 88h18M208 88h18"/><text class="tt fade" style="--d:1s" x="118" y="172">KARA GÖRÜNDÜ</text>`,
+null,
+`<path class="s draw" style="--l:500" d="M0 140c20-6 40-6 60 0s40 6 60 0 40-6 60 0 40 6 60 0 40-6 60 0 40 6 40 3"/><circle class="glow fade" style="--d:.8s" cx="262" cy="52" r="26"/><path class="f draw" style="--l:200;--d:.1s" d="M254 138l4-74h10l4 74z"/><rect class="a pop" style="--d:.6s" x="256" y="44" width="14" height="12" rx="2"/><path class="s draw" style="--l:40;--d:.6s" d="M254 44h18l-9-8z"/><path class="s draw" style="--l:120;--d:.3s" d="M196 126h40v14"/><g class="bob"><path class="f draw" style="--l:200;--d:.45s" d="M140 120h52l-8 12h-36z"/><path class="s draw" style="--l:40;--d:.55s" d="M166 120V90"/><path class="f draw" style="--l:90;--d:.6s" d="M166 92l18 24h-18z"/></g>`,
+`<rect class="f draw" style="--l:640" x="40" y="26" width="240" height="122" rx="14"/><circle class="a pop" style="--d:.3s" cx="62" cy="46" r="5"/><text class="tt fade" style="--d:.3s" x="74" y="50">BÜTÜN KANALLAR · ÇÖZÜLDÜ</text>${[0,1,2,3,4].map(k=>`<rect class="pop" style="--d:${.4+k*.08}s" x="${236+k*8}" y="${50-k*3}" width="5" height="${6+k*3}" rx="1.5" fill="#14b8a6"/>`).join('')}<path class="s draw" style="--l:200;--d:.5s" d="M60 80h170"/><path class="s draw" style="--l:200;--d:.65s" d="M60 98h196"/><path class="s draw" style="--l:200;--d:.8s" d="M60 116h120"/><rect class="a pop" style="--d:1s" x="190" y="110" width="66" height="14" rx="7"/><text class="at fade" style="--d:1.05s" x="200" y="121">mesaj alındı</text>`,
+`<path class="s2" d="M24 140C70 140 70 100 116 100s46 36 92 36 30-60 60-60"/>${[[24,140],[62,128],[96,104],[136,104],[176,132],[214,128]].map((q,k)=>`<circle class="a pop" style="--d:${.15+k*.1}s" cx="${q[0]}" cy="${q[1]}" r="6"/>`).join('')}<path class="glow fade" style="--d:.9s" d="M268 52L40 10v90z" opacity=".35"/><path class="f draw" style="--l:220;--d:.2s" d="M262 140l4-82h10l4 82z"/><rect class="a pop" style="--d:.85s" x="264" y="42" width="14" height="12" rx="2"/><path class="s draw" style="--l:40;--d:.8s" d="M262 42h18l-9-8z"/><path class="s" d="M250 140h44"/>`];
+function endArt(i,d){
+  if(i===3){const w=(d.words||[]).slice(0,4);return `<path class="f draw" style="--l:400" d="M60 34h100v126H60zM160 34h100v126H160z"/><path class="s" d="M160 34v126"/>${w.map((t,k)=>`<text class="hand fade" style="--d:${.3+k*.18}s" x="${k<3?74:176}" y="${k<3?66+k*32:66}">${esc(t.length>13?t.slice(0,12)+'…':t)}</text><path class="s2" d="M${k<3?74:176} ${k<3?72+k*32:72}h70"/>`).join('')}<g class="stamp" style="--d:1s"><circle cx="212" cy="122" r="26" fill="none" stroke="#c2410c" stroke-width="2.4"/><circle cx="212" cy="122" r="20" fill="none" stroke="#c2410c" stroke-width="1.2"/><text x="212" y="119" text-anchor="middle" fill="#c2410c" style="font:800 7.5px 'Plus Jakarta Sans';letter-spacing:.08em">KAPTAN</text><text x="212" y="130" text-anchor="middle" fill="#c2410c" style="font:800 7.5px 'Plus Jakarta Sans';letter-spacing:.08em">ONAYI</text></g>`}
+  if(i===4){const L=d.lives||0;return END_ART[4]+`<g class="fade" style="--d:1s">${[0,1,2].map(k=>`<rect x="${18+k*16}" y="20" width="12" height="16" rx="2" fill="${k<L?'#fbbf24':'var(--line)'}" stroke="${k<L?'#d97706':'var(--line2)'}"/>`).join('')}</g><text class="tt fade" style="--d:1s" x="18" y="52">KALAN CAN</text>`}
+  return END_ART[i];
+}
+function endData(i){
+  const S=SS&&SS.m===i?SS:{ok:0,bad:0,fq:0,sure:0,miss:{}},miss=Object.keys(S.miss||{}),pct=(a,b)=>b?Math.round(a/b*100):0;
+  if(i===0){const n=K?K.total:0,weak=miss.length;return {t:'Yükler gemide',story:`Listendeki <b>${n} kelimenin</b> hepsiyle tek tek tanıştın ve gemiye yükledin. <b>${n-weak}</b> tanesi ambarda sağlam bağlı; <b>${weak}</b> tanesi güvertede, yolculuk boyunca yeniden kontrol edilecek.`,st:[[n,'kelime',''],[n-weak,'sağlam yük','g'],[weak,'yeniden bakılacak','a']]}}
+  if(i===1){return {t:'Rota çizildi',story:`Pusulanın bütün yönlerini yaktın: her anlamın karşısındaki kelimeyi buldun. Artık hangi kelimenin nereye götürdüğünü biliyorsun; rota açık denize çizildi.`,st:[[S.ok,'eşleşme','g'],[S.bad,'sapma','a'],[miss.length,'zorlanılan','']]}}
+  if(i===2){const n=Q?Q.total:S.ok;return {t:'Kara göründü',story:`Dürbünle ufku taradın: <b>${n} işaretin ${S.fq} tanesini</b> ilk bakışta doğru teşhis ettin. Kaçırdıkların listenin sonuna döndü ve onları da yakaladın; ufukta yanlış tanınan hiçbir şey kalmadı.`,st:[['%'+pct(S.fq,n),'isabet','g'],[S.fq,'ilk bakışta',''],[Math.max(0,n-S.fq),'ikinci bakışta','a']]}}
+  if(i===3){const n=Q?Q.total:S.ok,ws=(Q&&Q.all||[]).map(x=>x.en);return {t:'Defter mühürlendi',story:`Bugünkü seyri deftere <b>kendi elinle</b> yazdın: ${n} kelimenin <b>${S.fq} tanesini</b> hiç ipucu almadan doğru yazdın. Kaptan defteri okudu ve mühürledi.`,st:[[S.fq,'ipucusuz','g'],[Math.max(0,n-S.fq),'sonradan doğru',''],[S.bad,'yanlış yazım','a']],words:ws.length?shuf(ws).slice(0,4):(miss.length?miss:shuf(cur.items.map(x=>x.en))).slice(0,4)}}
+  if(i===4){const T=B?B.total:12,L=B?B.lives:0,h=B?B.miss.length:S.bad;return {t:'Limana sağ salim',story:`Fırtına <b>${T} dalgayla</b> üstüne geldi. ${h?`${h} dalga gemiyi sarstı, ${LIVES-L} lamba söndü; ama hepsini geçtin ve <b>${L===1?'son lambanla':L+' lambayla'}</b> limana girdin. Seni sarsan kelimeler hasar raporuna yazıldı ve tamir için Liman'a gönderildi.`:'Hiçbir dalga gemiyi sarsamadı: <b>kusursuz geçiş</b>. Bütün lambaların yanarken limana girdin.'}`,st:[[`${T}/${T}`,'dalga geçildi','g'],[L,'can kaldı','a'],[h,'hasar','']],lives:L}}
+  if(i===5){const ch=C&&C.G?C.G.length:0;return {t:'Mesajlar çözüldü',story:`<b>${ch} kanalı</b> dinledin ve <b>${S.ok} mesajı</b> çözdün; her mesajda kelimelerin cümlenin içinde ne iş yaptığını gördün.${S.last?' Çözdüğün son mesaj:':''}`,quote:S.last,st:[[S.ok,'mesaj',''],[S.fq,'ilk denemede','g'],[S.bad,'parazit','a']]}}
+  const G=cur.groups.filter(g=>g.text),ok=G.filter(g=>g.ok),avg=ok.length?Math.round(ok.reduce((a,g)=>a+(g.last&&g.last.sc||0),0)/ok.length):0;
+  return {t:'Fener yandı',story:`<b>Yedi durağın hepsini</b> geçtin ve son durakta <b>${ok.length} paragrafın</b> ana fikrini kendi cümlelerinle özetledin. Fener artık senin rotanı aydınlatıyor: bu listedeki kelimeler, BUEPT okumasında karşına çıktığında yerini bulacak.`,st:[[`${ok.length}/${G.length}`,'paragraf','g'],['%'+avg,'ort. puan',''],[`${cur.prog.steps.filter(Boolean).length}/7`,'durak','a']]};
+}
+function finish(i){
   sessClear(i);const first=!cur.prog.steps[i];cur.prog.steps[i]=1;addXp(MODES[i].x);save(true);KA.sfx.win();
-  const nx=cur.prog.steps.findIndex(v=>!v);
-  ST().innerHTML=`<div class="card done-card"><div class="bigic">${ic('check')}</div><h2>${title}</h2><p class="mut">${sub} · +${MODES[i].x} XP${first?' · Durak tamamlandı':''}</p><div class="endb"><div class="eb" style="--r:-8deg;--dl:.45s"><b>+${MODES[i].x}</b><span>XP</span></div><div class="eb" style="--r:5deg;--dl:.62s"><b>${cur.prog.steps.filter(Boolean).length}/7</b><span>durak</span></div><div class="eb" style="--r:-3deg;--dl:.79s"><b>${KA.streak(KA.meta())}</b><span>gün seri</span></div></div><div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-ghost" data-m="${i}">${ic('reset')}Tekrar oyna</button>${nx>=0?`<button class="btn btn-p" data-m="${nx}">${MODES[nx].n} ringine geç${ic('arrow')}</button>`:`<button class="btn btn-p" data-a="home">Ana sayfa</button>`}</div></div>`;
-  prog(1,1);
+  const d=endData(i),S=SS&&SS.m===i?SS:null,miss=S?Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).slice(0,6):[];
+  const W=miss.map(en=>cur.items.find(x=>x.en===en)).filter(Boolean);
+  const steps=cur.prog.steps,fin=i===6;
+  const rl=RN.map((r,k)=>`<b class="${k===i?'now':steps[k]?'on':''}">${r}</b>${k<6?`<i class="${steps[k]&&steps[k+1]?'on':''}"></i>`:''}`).join('');
+  const q=d.quote?`<div class="end-quote"><p lang="en">${KA.tokens(d.quote.s).replace(/<span class="tk" data-w="([^"]+)">/g,(m,w)=>d.quote.ws.some(e=>wordAt(e,w).at===0)?`<span class="tk end-hl" data-w="${w}">`:m)}</p><p class="tr">${esc(d.quote.st)}</p></div>`:'';
+  ST().innerHTML=`<div class="end" role="region" aria-label="${esc(MODES[i].n)} kapanışı"><div class="end-hero"><svg viewBox="0 0 320 178" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${endArt(i,d)}</svg></div>
+  <div class="end-body"><div class="end-eb"><i>${RN[i]}</i>${esc(MODES[i].n)} · durak tamamlandı<span class="end-xp">+${MODES[i].x} XP</span></div>
+  <h2 class="end-ttl">${d.t}</h2><p class="end-story">${d.story}</p>${q}
+  <div class="end-skill">${ic('spark')}<p><small>Gerçekte kazandığın</small>${END_SKILL[i]}</p></div>
+  <div class="end-stats">${d.st.map(v=>`<div class="${v[2]}"><b>${v[0]}</b><span>${v[1]}</span></div>`).join('')}</div>
+  ${W.length?`<div class="end-watch"><h3>Seyir notu · gözünü dikmen gerekenler</h3><div class="end-chips">${W.map(x=>`<button data-say="${esc(x.en)}">${esc(x.en)}<em>${esc(String(x.tr).split(',')[0])}</em></button>`).join('')}</div><p class="end-mut">Bunlar bir sonraki Liman turunda önce gelecek.</p></div>`:''}
+  <div class="end-route"><div class="end-rl">${rl}</div><p>${END_NEXT[i]}</p><div class="end-btns"><button class="btn btn-ghost btn-lg" data-a="home">Ana sayfa</button>${fin?`<button class="btn btn-p btn-lg" data-m="4">Fırtına ile tekrar${ic('arrow')}</button>`:`<button class="btn btn-p btn-lg" data-m="${i+1}">Sıradaki: ${esc(MODES[i+1].n)}${ic('arrow')}</button>`}</div>
+  <button class="linkbtn" data-m="${i}" style="margin-top:8px">${ic('reset')}${esc(MODES[i].n)} durağını tekrar oyna</button></div></div></div>`;
+  prog(1,1);scrollTo(0,0);if(SS&&SS.m===i){try{localStorage.removeItem(SSKEY())}catch(e){}}
 }
 const emptyMsg=(t,act)=>{ST().innerHTML=`<div class="card done-card"><div class="bigic bad">${ic('spark')}</div><h2 style="font-size:24px">${t}</h2>${act?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-acc" data-a="prep">${ic('spark')}Hazırla</button><button class="btn btn-ghost" data-a="home">Ana sayfa</button></div>`:''}</div>`};
 function lookupOn(el,ctx,mo){KA.lookup(el.dataset.w,{anchor:el,context:ctx,mo:mo&&mo[el.dataset.w.toLowerCase()],onQuiz:quizWord})}
@@ -685,7 +738,7 @@ function drawKart(){
     :`<span class="slab">${cx?'Bağlamda düşün':'Anlamını aklından geçir'}</span>`;
   const scene=`<div class="lmc ${open?'lit':ajar?'dim':''} ${cx?'':'nocx'}"><div class="lmt-tw"><span class="bm"></span>${lhSvg(kat)}</div><div class="lmt">${top}${cx?`<p class="ctx" lang="en">${cx.html}</p>`:''}</div></div>`;
   const full=x.s?`<div class="sentbox" data-stop><div class="row" style="justify-content:space-between;gap:8px;margin-bottom:4px"><span class="slab">${cx&&cx.cut?'Cümlenin tamamı':'Örnek cümle'}</span><button class="ka-icon-btn" data-say="${esc(x.s)}" aria-label="Cümleyi dinle">${ic('sound')}</button></div>${cx&&!cx.cut?'':`<div class="stx">${KA.tokens(x.s)}</div>`}${x.st?`<details class="st"><summary>Türkçesini göster</summary>${esc(x.st)}</details>`:''}</div>`:'';
-  const extra=open?`${x.syn&&x.syn.length?`<div class="syns"><span class="slab">Eş anlamlılar</span>${x.syn.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}${full}`:'';
+  const extra=open?`${x.syn&&x.syn.length?`<div class="syns"><span class="slab">Eş anlamlılar</span>${x.syn.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>`:''}${full}<button class="linkbtn" data-a="editk">${ic('flag')}Anlam yanlış mı? Düzelt</button>`:'';
   ST().innerHTML=`<div class="card qcard gk ${open?'open':'ask'}" id="gk"><span class="hint">${open?(cf===2?'Emindin':cf===1?'Tahmin ettin':'Bilmiyordun')+' · fener yandı':(ajar?'Kısık ışık: ipucu yetti mi?':'Ne kadar eminsin?')}</span><div class="qword">${esc(x.en)}</div><div class="row" style="justify-content:center;gap:8px"><span class="tag" id="gkat">Kat ${kat}</span><button class="btn btn-ghost btn-sm" data-say="${esc(x.en)}">${ic('sound')}Dinle</button></div>
     ${scene}${extra}</div>
   <div class="cardbtns gkb">${ajar?`<button class="btn btn-ok btn-lg" data-conf="1" data-go="1" style="grid-column:span 2">Hatırladım, aç</button><button class="btn btn-ghost btn-lg" data-conf="0">Yine de bilmiyorum</button>`:!open?`<button class="btn btn-ok btn-lg" data-conf="2">Eminim</button><button class="btn btn-acc btn-lg" data-conf="1">Sanırım</button><button class="btn btn-ghost btn-lg" data-conf="0">Bilmiyorum</button>`
@@ -693,7 +746,7 @@ function drawKart(){
     :`<button class="btn btn-bad btn-lg" data-k="0">Yanılmışım</button><button class="btn btn-ok btn-lg" data-k="1" style="grid-column:span 2">Doğru bildim</button>`}</div>`;
 }
 function answerKart(ok){
-  if(K.busy)return;const cf=K.conf,x=K.q.shift(),k0=bx(x);
+  if(K.busy)return;const cf=K.conf,x=K.q.shift(),k0=bx(x);ssNote(ok,[x.en]);if(ok&&cf===2&&SS){SS.sure++;ssPut()}
   if(ok){cur.prog.box[x.en]=Math.min(5,k0+(cf===2?2:1));K.known++;addXp(cf===2?2:1)}
   else{cur.prog.box[x.en]=1;const p=cf===2?2+((Math.random()*2)|0):4+((Math.random()*3)|0);K.q.splice(Math.min(K.q.length,p),0,x)}
   K.flip=false;K.stage='ask';K.conf=null;save();
@@ -731,9 +784,9 @@ function drawEsle(){
 }
 function pickEsle(i,el){
   if(M.lock||M.ok.has(i))return;const t=M.order[M.pi];
-  if(i===t){M.ok.add(i);M.last=i;KA.speak(M.r[i].en);KA.sfx.ok();tally(true);addXp(1);cur.prog.mdone=[...new Set([...(cur.prog.mdone||[]),M.r[i].en])];cur.prog.box[M.r[i].en]=Math.max(2,bx(M.r[i]));save();M.pi++;
+  if(i===t){M.ok.add(i);M.last=i;KA.speak(M.r[i].en);KA.sfx.ok();tally(true,[M.r[i].en]);addXp(1);cur.prog.mdone=[...new Set([...(cur.prog.mdone||[]),M.r[i].en])];cur.prog.box[M.r[i].en]=Math.max(2,bx(M.r[i]));save();M.pi++;
     drawEsle();if(M.ok.size===M.r.length){M.lock=true;setTimeout(()=>{if(mode===1)roundEsle()},1100)}}
-  else{tally(false);KA.sfx.bad();el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
+  else{tally(false,M.r[t]?[M.r[t].en]:[]);KA.sfx.bad();el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
 }
 
 /* ---------- 3-4. Seç ve Yaz (bütün kelimeler) ---------- */
@@ -757,7 +810,7 @@ Kurallar: Her çeldirici doğru çeviriyle aynı konuyu, büyük ölçüde aynı
 YALNIZCA geçerli JSON döndür: {"items":[{"i":1,"d":["çeldirici 1","çeldirici 2","çeldirici 3"],"dn":"doğru çeviriyi ayıran kilit noktayı anlatan kısa Türkçe ipucu"}]}`;
 async function hardenSet(list){
   const need=list.filter(x=>x.s&&x.st&&x.dv!==2);if(!need.length)return;
-  await pool(chunks(need,5),async c=>{const r=await KA.askJ(HARD,c.map((x,i)=>`${i+1}. EN: ${x.s}\n   TR: ${x.st}`).join('\n'),{tier:'quick',ms:50000});
+  await pool(chunks(need,5),async c=>{const r=await KA.askJ(HARD,c.map((x,i)=>`${i+1}. EN: ${x.s}\n   TR: ${x.st}`).join('\n'),{tier:'quality',ms:50000});
     if(!r.json)return;(r.json.items||[]).forEach(o=>{const x=c[Number(o&&o.i)-1];if(!x||!Array.isArray(o.d))return;const d=o.d.map(v=>String(v).trim()).filter(v=>v&&v!==x.st);if(d.length>=3){x.d=d.slice(0,3);x.dv=2;x.dn=String(o.dn||'')}})},3);
   save();
 }
@@ -773,7 +826,7 @@ function sentOpts(x){
 function startQuiz(m){
   const pool=m==='yaz'?withTr().filter(x=>!/(^|[-\s])x($|[-\s])/i.test(x.en)):withTr();
   if(pool.length<4)return emptyMsg('Bu durak için en az 4 anlamlı kelime gerekli.',true);
-  Q={m,q:shuf(pool),total:pool.length,solved:0,cur:null,tries:0,locked:false};nextQ();
+  Q={m,q:shuf(pool),all:pool,total:pool.length,solved:0,cur:null,tries:0,locked:false};nextQ();
 }
 function quizWord(k){
   const it=withTr().find(x=>forms(x.en).includes(String(k).toLowerCase()));if(!it)return;
@@ -808,7 +861,7 @@ function answerMC(i){
   const q=Q.cur;if(!q||Q.locked||!q.opts)return;Q.locked=true;
   const ok=q.opts[i]===q.ans;
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});
-  tally(ok);const sc=$('#scope');if(sc)sc.classList.add(ok?'hit':'fog');
+  tally(ok,[q.x.en]);const sc=$('#scope');if(sc)sc.classList.add(ok?'hit':'fog');
   if(ok){Q.q.shift();Q.solved++;addXp(1);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1)}
   else{Q.q.push(Q.q.shift());KA.sfx.bad();cur.prog.box[q.x.en]=1}
   save();prog(Q.solved,Q.total);
@@ -873,11 +926,11 @@ async function yazCheck(skip){
   if(Q.cur!==q)return;
   const all=esc(q.x.en)+' = '+esc(MEAN(q.x).join(', '));
   const lbk=$('#lb');
-  if(res.ok){if(lbk)lbk.classList.add('stamped');Q.locked=true;Q.q.shift();Q.solved++;tally(true);addXp(2);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1);save();prog(Q.solved,Q.total);inp.disabled=true;
+  if(res.ok){if(lbk)lbk.classList.add('stamped');Q.locked=true;Q.q.shift();Q.solved++;tally(true,[q.x.en]);addXp(2);KA.sfx.ok();cur.prog.box[q.x.en]=Math.min(5,bx(q.x)+1);save();prog(Q.solved,Q.total);inp.disabled=true;
     return feedback(true,HOW[res.how],res.how==='exact'?all:`Listendeki kelime: <b>${esc(q.x.en)}</b>${res.not?' · '+esc(res.not):''}`)}
   if(lbk){lbk.classList.remove('blot');void lbk.offsetWidth;lbk.classList.add('blot')}
   if(!skip&&Q.tries===0){Q.tries=1;Q.last=raw;KA.sfx.bad();const t=forms(q.x.en)[0],hint=t.length>2?t[0]+' '+'_ '.repeat(t.length-2)+t[t.length-1]:t[0]+' _';inp.select();$('#fb').innerHTML=`<div class="fbar no" style="justify-content:center"><div class="msg" style="text-align:center"><b style="color:var(--warn)">Bir hakkın daha var</b><span>İpucu: <code style="font-size:16px;letter-spacing:.06em">${esc(hint)}</code> (${t.length} harf)</span>${res.not?`<span class="ainote">✦ ${esc(res.not)}</span>`:''}</div></div>`;return}
-  Q.locked=true;Q.undo={x:q.x,box:bx(q.x),ans:raw};Q.q.push(Q.q.shift());tally(false);KA.sfx.bad();cur.prog.box[q.x.en]=1;save();if(inp)inp.disabled=true;
+  Q.locked=true;Q.undo={x:q.x,box:bx(q.x),ans:raw};Q.q.push(Q.q.shift());tally(false,[q.x.en]);KA.sfx.bad();cur.prog.box[q.x.en]=1;save();if(inp)inp.disabled=true;
   const alts=cur.items.filter(o=>o!==q.x&&sharesM(o,q.m)).map(o=>o.en);
   feedback(false,'Doğru cevap: '+esc(q.x.en),`${esc(q.m)}${alts.length?' · bunlar da doğru: '+esc(alts.join(', ')):''}${res.dogru&&res.dogru.toLowerCase()!==q.x.en.toLowerCase()&&!alts.map(a=>a.toLowerCase()).includes(res.dogru.toLowerCase())?' · '+esc(res.dogru)+' de olur':''} · bu kelime tekrar gelecek${res.not?`<span class="ainote">✦ ${esc(res.not)}</span>`:''}`,null,
    `${raw?`<button class="btn btn-ghost" data-a="override">${ic('check')}Aslında doğruydum</button>`:''}<button class="btn btn-ghost" data-a="editcard">${ic('pen')}Kartta hata var</button>`);
@@ -900,7 +953,7 @@ function editCard(x){
   <div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn btn-ghost" id="ecai">${ic('spark')}Yapay zekâ düzeltsin</button><div class="row"><button class="btn btn-ghost" data-close>Vazgeç</button><button class="btn btn-p" id="ecok">${ic('check')}Kaydet</button></div></div>`);
   el.querySelector('[data-close]').onclick=close;
   el.querySelector('#ecai').onclick=async()=>{const m=el.querySelector('#ecmsg');m.innerHTML='<span class="ka-spin"></span> Bakılıyor…';
-    const r=await KA.askJ(AUDIT,`1. ${el.querySelector('#ecen').value} ⇒ ${el.querySelector('#ectr').value}`,{tier:'quick',ms:25000});
+    const r=await KA.askJ(AUDIT,`1. ${el.querySelector('#ecen').value} ⇒ ${el.querySelector('#ectr').value}`,{tier:'quality',ms:25000});
     const f=r.json&&Array.isArray(r.json.fix)&&r.json.fix[0];
     if(!r.json){m.textContent='Yanıt alınamadı: '+(r.err||'');return}
     if(!f||!Array.isArray(f.items)||!f.items.length){m.textContent='Kart doğru görünüyor.';return}
@@ -913,7 +966,7 @@ function editCard(x){
     more.forEach(o=>{if(o&&o.en&&!cur.items.some(y=>y.en.toLowerCase()===String(o.en).toLowerCase()))cur.items.push(KA.normPack({items:[{en:String(o.en).trim(),tr:splitMeans(o.tr).join(', ')}]}).items[0])});
     cur.words=cur.items.map(y=>({en:y.en,tr:y.tr}));save(true);close();
     if(Q&&Q.undo&&Q.undo.x===x){const i=Q.q.lastIndexOf(x);if(i>=0)Q.q.splice(i,1);Q.q.push(x);Q.undo=null}
-    KA.toast('Kart düzeltildi'+(more.length?' · '+more.length+' yeni kart eklendi':''));
+    KA.toast('Kart düzeltildi'+(more.length?' · '+more.length+' yeni kart eklendi':''));if(mode===0&&K&&K.q.length)drawKart();
   };
 }
 
@@ -925,20 +978,22 @@ Hata türleri:
 3) Türkçe taraf çeviri değil: başlık, kategori, kullanım notu ("ekonomik krizden bahsederken") ya da yanlış çeviri. Kelimenin doğru, yaygın Türkçe karşılığını yaz.
 4) İngilizce kelimede OCR ya da yazım hatası: düzelt.
 5) Satır öğrenilecek bir kelime değil (başlık, sayı, anlamsız): "items":[] ver.
+6) Türkçe tarafta İngilizce kelime var ya da anlamlardan biri yanlış, başka kelimeye ait veya zıt ("content ⇒ upset, memnun"): İngilizce ve yanlış olanı çıkar, doğru anlamları koru. Kelimenin gerçekten birden fazla anlamı varsa (content: içerik; memnun) ikisini de yazabilirsin.
+7) Türkçe anlamda yazım, ek ya da büyük harf hatası: düzelt (anlamlar küçük harfle).
 Doğru satırları döndürme. Öğrencinin yazdığı doğru Türkçe anlamları silme; gerekirse eksik ana anlamı ekle. Türkçe anlamlar kısa olsun (1-4 kelime), birden fazlaysa virgülle ayır, en fazla 3 anlam. Fiilleri -mek/-mak ile yaz.
 YALNIZCA geçerli JSON: {"fix":[{"i":3,"items":[{"en":"recession","tr":"durgunluk, resesyon"}],"neden":"kısa Türkçe neden"}]}`;
 const AUD_RUN=new Map(),AUD_TRIED=new Set();
 function runAudit(p,force){
   if(!p||!p.items.length)return Promise.resolve(0);
   if(AUD_RUN.has(p.id))return AUD_RUN.get(p.id);
-  if((p.aud||AUD_TRIED.has(p.id))&&!force)return Promise.resolve(0);AUD_TRIED.add(p.id);
+  if(((p.aud||0)>=2||AUD_TRIED.has(p.id))&&!force)return Promise.resolve(0);AUD_TRIED.add(p.id);
   const pr=auditPack(p).finally(()=>{AUD_RUN.delete(p.id);if(mode<0&&cur&&cur.id===p.id)renderHome()});
   AUD_RUN.set(p.id,pr);if(mode<0&&cur&&cur.id===p.id)setTimeout(renderHome,0);return pr;
 }
 async function auditPack(p){
   const before=JSON.parse(JSON.stringify(p.items)),fixes=new Map();let fail=0;const idx=p.items.map((x,i)=>i);
   await pool(chunks(idx,40),async c=>{
-    const r=await KA.askJ(AUDIT,c.map((k,i)=>`${i+1}. ${p.items[k].en} ⇒ ${p.items[k].tr||'(boş)'}`).join('\n'),{tier:'quick',ms:60000});
+    const r=await KA.askJ(AUDIT,c.map((k,i)=>`${i+1}. ${p.items[k].en} ⇒ ${p.items[k].tr||'(boş)'}`).join('\n'),{tier:'quality',ms:60000});
     if(!r.json){fail++;return}
     (r.json.fix||[]).forEach(f=>{const k=c[Number(f&&f.i)-1];if(k==null||!Array.isArray(f.items))return;
       const its=f.items.map(o=>({en:String(o&&o.en||'').trim(),tr:splitMeans(Array.isArray(o&&o.tr)?o.tr.join(', '):o&&o.tr).slice(0,4).join(', ')})).filter(o=>o.en&&/[a-z]/i.test(o.en)&&!TRCH.test(o.en)&&o.en.length<=80);
@@ -957,7 +1012,7 @@ async function auditPack(p){
       else y=KA.normPack({items:[{en:o.en,tr:o.tr}]}).items[0];
       seen.set(key,y);out.push(y)});
   });
-  p.aud=1;
+  p.aud=2;
   if(log.length){p.bak={items:before,at:Date.now()};p.items=out;p.words=out.map(x=>({en:x.en,tr:x.tr}));p.audLog=log.slice(0,80);p.audSeen=0}
   KA.savePack(p,true);
   return log.length;
@@ -1035,7 +1090,7 @@ function nextBoss(){
 }
 function drawMCInto(q,lab,body){$('#mc').innerHTML=`<div class="card qcard"><div class="qlab">${lab}</div>${body}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div id="fb"></div>`}
 function bossResolve(ok,shown){
-  B.locked=true;tally(ok);const m=B.q.shift(),x=m.x;
+  B.locked=true;tally(ok,[B.q[0].x.en]);const m=B.q.shift(),x=m.x;
   if(ok){B.fell=B.hits;B.hits++;KA.sfx.hit();addXp(2);cur.prog.box[x.en]=Math.min(5,bx(x)+1)}
   else{B.lives=Math.max(0,B.lives-1);B.hurt=true;KA.sfx.bad();drawHearts();cur.prog.box[x.en]=1;if(!B.miss.includes(x))B.miss.push(x);m.again=1;if(m.t==='yaz'&&!m.key)m.t='ters';B.q.splice(Math.min(B.q.length,2),0,m)}
   save();prog(B.hits,B.total);
@@ -1048,7 +1103,7 @@ async function bossYaz(){const q=B.cur;if(!q||B.locked||B.busy)return;const inp=
 function bossEnd(won){
   sessClear(4);$('#hearts').hidden=true;
   const rev=B.miss.length?`<div class="brev"><span class="eyebrow">Fırtınada zorlandığın kelimeler</span>${B.miss.map(x=>`<div><button class="ka-icon-btn" data-say="${esc(x.en)}" aria-label="Dinle">${ic('sound')}</button><b>${esc(x.en)}</b><span>${esc(x.tr)}</span></div>`).join('')}</div>`:'';
-  if(won){finish(4,'Fırtınayı atlattın, limana vardın',`${B.total} dalga · ${B.lives} can kaldı${B.miss.length?'':' · kusursuz geçiş'}`);if(rev)ST().querySelector('.done-card').insertAdjacentHTML('beforeend',rev);return}
+  if(won){finish(4,'Fırtınayı atlattın, limana vardın',`${B.total} dalga · ${B.lives} can kaldı${B.miss.length?'':' · kusursuz geçiş'}`);return}
   KA.sfx.bad();prog(B.hits,B.total);
   ST().innerHTML=`<div class="card done-card"><div class="bigic bad">${mic('boss')}</div><h2>Fırtına bu sefer güçlü çıktı</h2><p class="mut">${B.hits}/${B.total} dalgayı geçtin. Aşağıdaki kelimelere bir bak, sonra tekrar dene.</p>${rev}<div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-p btn-lg" data-m="4">${ic('reset')}Tekrar dene</button><button class="btn btn-ghost" data-m="0">Liman ile tekrar et</button></div></div>`;
 }
@@ -1073,7 +1128,7 @@ YALNIZCA geçerli JSON: {"items":[{"i":1,"st":"...","d":["...","...","..."],"dn"
 async function buHarden(list){
   const need=list.filter(x=>!(x.st&&x.d&&x.d.length>=3));if(!need.length)return;
   const o=buSt();
-  await pool(chunks(need,5),async c=>{const r=await KA.askJ(TRSYS,c.map((x,i)=>`${i+1}. ${x.s}`).join('\n'),{tier:'quick',ms:55000});
+  await pool(chunks(need,5),async c=>{const r=await KA.askJ(TRSYS,c.map((x,i)=>`${i+1}. ${x.s}`).join('\n'),{tier:'quality',ms:55000});
     if(!r.json)return;(r.json.items||[]).forEach(v=>{const x=c[Number(v&&v.i)-1];if(!x||!v.st||!Array.isArray(v.d))return;const d=v.d.map(String).map(t=>t.trim()).filter(t=>t&&t!==v.st);if(d.length<3)return;
       Object.assign(x,{st:String(v.st).trim(),d:d.slice(0,3),dv:2,dn:String(v.dn||'')});o.x[x.en]={st:x.st,d:x.d,dn:x.dn,dv:2}})},3);
   buPut(o);
@@ -1114,28 +1169,66 @@ Kurallar:
 - Her cümle listeden 2 ya da 3 kelimeyi doğal biçimde kullansın; listedeki HER kelime en az bir cümlede geçsin. Kelimeyi girdide verilen Türkçe anlamıyla kullan.
 - Cümleler 10-18 kelime, B1-B2 düzeyi: akademik konu ama sade yapı; en fazla bir yan cümle.
 - "st": cümlenin doğal, akıcı Türkçe çevirisi.
-- "d": 2 yanlış Türkçe şık. Doğru çeviriyle aynı uzunlukta ve aynı yapıda olsun ama TEK ve fark edilebilir bir noktada yanlış olsun: ya listedeki kelimelerden birinin anlamı yanlış çevrilsin ya da cümlenin yönü ters dönsün (olumlu/olumsuz, artış/azalış, neden/sonuç). İki yanlış şık farklı noktalarda yanlış olsun. Çok ince, neredeyse aynı anlam farkları kullanma.
+- "st" kurallı, akıcı, doğal Türkçe olmalı: aynı kelime tekrarı, yarım ek, kalıp çeviri olmasın. Bir Türk'ün yazdığı gibi dursun.
+- "d": 2 yanlış Türkçe şık. Doğru çeviriyle aynı yapıda olsun ama TEK bir noktada AÇIKÇA yanlış olsun: o noktadaki anlamı ZIT ya da tamamen ilgisiz bir anlama çevir (uymak → ihlal etmek, sinirlendi → sevindi, arttı → azaldı, çünkü → rağmen). Değiştirdiğin kelimenin EŞ ANLAMLISINI ya da yakın anlamlısını ASLA kullanma (taraflılık/önyargı, oldukça/epey gibi): öyle bir şık da doğru sayılır ve öğrenciyi haksız yere yanlış gösterir. İki yanlış şık farklı noktalarda yanlış olsun. Yanlış şıklar da dil bilgisi açısından kusursuz olsun.
 - "w": cümlede geçen liste kelimeleri, girdideki yazımla.
-- "dn": Doğru şıkkı ayıran noktayı anlatan kısa Türkçe ipucu (en fazla 15 kelime).
+- "dn": Doğru şıkkı ayıran noktayı anlatan kısa ve DOĞRU Türkçe ipucu; İngilizce kelimeyi ve doğru anlamını an (en fazla 15 kelime). Örnek: "annoyed = sinirlenmiş; bir şık sevinç diyor".
 YALNIZCA geçerli JSON: {"items":[{"s":"","st":"","d":["",""],"w":["",""],"dn":""}]}`;
-const sigKey=g=>g.map(x=>x.en).join('|');
+const sigKey=g=>'v2|'+g.map(x=>x.en).join('|');
 const sigCached=g=>cur&&cur.sig&&cur.sig[sigKey(g)]||null;
 const SIGRUN=new Map();
 function sigGen(g){
   const key=sigKey(g);if(SIGRUN.has(key))return SIGRUN.get(key);
-  const pr=(async()=>{
-    const n=Math.max(2,Math.ceil(g.length/2.5));
-    const r=await KA.askJ(SIG_SYS.replace('{N}',n),g.map((x,i)=>`${i+1}. ${x.en} = ${x.tr}`).join('\n'),{tier:'quick',ms:70000});
+  const once=async ws=>{
+    const n=Math.max(1,Math.ceil(ws.length/2.5));
+    const r=await KA.askJ(SIG_SYS.replace('{N}',n),ws.map((x,i)=>`${i+1}. ${x.en} = ${x.tr}`).join('\n'),{tier:'quality',ms:70000});
     const ok=[];
     ((r.json&&r.json.items)||[]).forEach(o=>{
       if(!o||typeof o.s!=='string'||typeof o.st!=='string'||!Array.isArray(o.d))return;
       const st=o.st.trim(),d=[...new Set(o.d.map(v=>String(v).trim()).filter(v=>v&&v!==st))].slice(0,2);if(d.length<2||!o.s.trim())return;
-      const ws=g.filter(x=>wordAt(x.en,o.s).at>=0).map(x=>x.en);if(!ws.length)return;
-      ok.push({s:o.s.trim(),st,d,ws,dn:String(o.dn||'').slice(0,160)})});
-    if(!ok.length)throw new Error('Kanal hazırlanamadı');
-    cur.sig=cur.sig||{};cur.sig[key]=ok;save();return ok;
+      const w=g.filter(x=>wordAt(x.en,o.s).at>=0).map(x=>x.en);if(!w.length)return;
+      ok.push({s:o.s.trim(),st,d,ws:w,dn:String(o.dn||'').slice(0,160)})});
+    return sigVerify(ok.filter(o=>trClean(o.st)&&o.d.every(trClean)));
+  };
+  const pr=(async()=>{
+    let good=await once(g);
+    // kontrolden geçemeyen mesajlardaki kelimeler için bir kez daha yaz
+    const cov=new Set(good.flatMap(o=>o.ws)),left=g.filter(x=>!cov.has(x.en));
+    if(left.length&&good.length)good=good.concat(await once(left).catch(()=>[]));
+    if(!good.length)throw new Error('Kanal hazırlanamadı');
+    cur.sig=cur.sig||{};Object.keys(cur.sig).forEach(k=>{if(!k.startsWith('v2|'))delete cur.sig[k]});cur.sig[key]=good;save();return good;
   })();
   SIGRUN.set(key,pr);pr.finally(()=>SIGRUN.delete(key));return pr;
+}
+/* Türkçe cümlede bariz bozukluk: art arda aynı kelime ya da aynı kökten iki kelime ("kalmak kalması") */
+function trClean(t){const w=String(t||'').toLocaleLowerCase('tr').match(/[a-zçğıöşüâîû]+/g)||[];if(w.length<3)return false;
+  for(let i=1;i<w.length;i++){const a=w[i-1],b=w[i];if(a===b)return false;if(a.length>=4&&b.length>=4&&a.slice(0,4)===b.slice(0,4)&&!/^(daha|bir)/.test(a))return false}
+  return !/\s{2,}|\(\)|\?\?/.test(t)}
+const SIG_CHECK=`Sen titiz bir İngilizce-Türkçe çeviri editörüsün. Her maddede bir İngilizce cümle, onun doğru kabul edilen Türkçe çevirisi (DOĞRU) ve iki yanlış şık (Y1, Y2) var. Bu bir öğrenci sorusu: öğrenci DOĞRU'yu seçmeli, Y1 ve Y2 kesin yanlış olmalı.
+Her madde için kontrol et:
+1. DOĞRU, İngilizce cümleyi eksiksiz ve doğru anlatıyor mu, Türkçesi kurallı ve doğal mı? Değilse "st" alanına düzeltilmiş çeviriyi yaz.
+2. Y1 ya da Y2 İngilizce cümlenin GEÇERLİ bir çevirisi sayılabilir mi (eş anlamlı kelime, yakın anlam, başka doğru ifade)? Sayılabiliyorsa o şıkkın numarasını (1 ya da 2) "bad" listesine yaz. Dil bilgisi bozuksa da "bad" listesine yaz.
+3. İpucu (NOT) doğru mu? Yanlış ya da anlamsızsa "dn" alanına doğru, kısa bir Türkçe ipucu yaz.
+Emin olmadığın şıkkı da "bad" listesine yaz: öğrenciyi haksız yere yanlış göstermektense soruyu atmak daha iyi.
+YALNIZCA geçerli JSON: {"items":[{"i":1,"st":"","bad":[],"dn":""}]} (düzeltme gerekmeyen alanları boş bırak)`;
+async function sigVerify(L){
+  if(!L.length)return L;
+  const r=await KA.askJ(SIG_CHECK,L.map((o,i)=>`${i+1}. EN: ${o.s}\n   DOĞRU: ${o.st}\n   Y1: ${o.d[0]}\n   Y2: ${o.d[1]}\n   NOT: ${o.dn||'-'}`).join('\n'),{tier:'quality',ms:60000});
+  if(!r.json||!Array.isArray(r.json.items))return [];// doğrulanamayan mesaj gösterilmez; kelimeler kendi örnek cümleleriyle gelir
+  const out=[];
+  L.forEach((o,k)=>{const v=r.json.items.find(z=>Number(z&&z.i)===k+1);if(!v)return;
+    if((Array.isArray(v.bad)?v.bad:[]).length)return;
+    const st=typeof v.st==='string'&&v.st.trim()?v.st.trim():o.st;if(!trClean(st)||o.d.includes(st))return;
+    out.push(Object.assign({},o,{st,dn:typeof v.dn==='string'&&v.dn.trim()?v.dn.trim().slice(0,160):o.dn}))});
+  return out;
+}
+function sigBad(){
+  const q=C&&C.cur;if(!q||!q.x.ws)return;const x=q.x,key=sigKey(C.G[C.gi]);
+  if(cur.sig&&cur.sig[key])cur.sig[key]=cur.sig[key].filter(o=>o.s!==x.s);
+  C.q=C.q.filter(o=>o!==x);const done=cDone();
+  x.ws.forEach(en=>{if(done.has(en))return;const it=cur.items.find(y=>y.en===en);if(it&&it.s&&it.st&&!C.q.includes(it))C.q.push(it);else cMark(en)});
+  if(q.x._m&&C.gs)C.gs.bad=Math.max(0,C.gs.bad-1);
+  save();KA.toast('Soru kaldırıldı. Bildirdiğin için teşekkürler; bu kelimeler ayrı sorulacak.');nextCumle();
 }
 function sigQueue(g,L,done){
   const q=[],cov=new Set();
@@ -1151,7 +1244,8 @@ async function groupCumle(){
   if(!C.q.length){return nextGroup()}
   if(C.bu){const first=C.q.slice(0,6);if(first.some(x=>x.dv!==2)){const my=C;ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">Şıklar hazırlanıyor…</h2><p class="mut">Bu metnin cümleleri için doğru çeviri ve BUEPT tarzı çeldiriciler yazılıyor. Yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`;await buHarden(first);if(C!==my)return}}
   else{const my=C,g2=g;const have=sigCached(g2);if(!have){ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic">${ic('spark')}</div><h2 style="font-size:24px">Kanal ${C.gi+1} hazırlanıyor…</h2><p class="mut">Bu kanaldaki ${g2.length} kelime, her biri 2-3 kelime içeren kısa mesajlara yerleştiriliyor. Yalnızca ilk seferde birkaç saniye sürer.</p><span class="ka-spin"></span></div>`}
-    const L=have||await sigGen(g2).catch(()=>null);if(C!==my||mode!==5)return;
+    let gerr='';const L=have||await sigGen(g2).catch(e=>{gerr=e&&e.message||'';return null});if(C!==my||mode!==5)return;
+    if(!L&&!g2.some(x=>x.s&&x.st&&!done.has(x.en))){ST().innerHTML=stripCumle()+`<div class="card done-card"><div class="bigic bad">${ic('spark')}</div><h2 style="font-size:22px">Kanal ${C.gi+1} şu an hazırlanamadı</h2><p class="mut">Mesajlar yazıldı ama doğruluk kontrolünden geçemedi ya da bağlantı kesildi. Hatalı soru göstermek yerine durdum.${gerr?' ('+esc(gerr)+')':''}</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-p" data-cg="${C.gi}">${ic('reset')}Tekrar dene</button><button class="btn btn-ghost" data-a="home">Ana sayfa</button></div></div>`;return}
     C.q=sigQueue(g2,L,done);if(!C.q.length)return nextGroup();
     const nx=C.G[C.gi+1];if(nx&&!sigCached(nx))sigGen(nx).catch(()=>{});
   }
@@ -1198,7 +1292,7 @@ function nextCumle(){
   ST().innerHTML=stripCumle()+`<div class="card sigc"><div class="sig-top"><span class="led"></span><b>KANAL ${C.gi+1}</b><span class="freq">${(88.2+C.gi*1.6).toFixed(1)} MHz</span><span class="bars" title="Seri: ${C.str}" aria-label="Sinyal gücü ${Math.min(5,C.str)}/5">${bars}</span></div>
   <div class="sig-scr"><small>GELEN MESAJ · ${lab}</small><div class="qsent sigtext">${mk.html}</div>${mk.seen.length?`<div class="sig-leg">${mk.seen.map(k=>`<span class="sgl sg-${k}">${SIGN[k]}</span>`).join('')}</div>`:''}</div>
   ${C.bu&&x.hit.length?`<div class="row" style="gap:6px;justify-content:flex-start;margin:10px 0 0">${x.hit.map(w=>`<span class="tag">★ Listendeki kelime: ${esc(w)}</span>`).join('')}</div>`:''}${!C.bu?`<div class="sig-ws"><span>Bu mesajdaki kelimelerin</span>${(x.ws||[x.en]).map(w=>`<b>${esc(w)}</b>`).join('')}</div>`:''}
-  <div class="row sig-act"><button class="btn btn-ghost btn-sm" data-say="${esc(x.s)}">${ic('sound')}Mesajı dinle</button>${C.bu?`<button class="btn btn-ghost btn-sm" data-a="ctx">${ic('book')}${C.ctx?'Paragrafı gizle':'Paragrafta gör'}</button>`:''}</div>${C.bu&&C.ctx?ctxHtml(x):''}</div>
+  <div class="row sig-act"><button class="btn btn-ghost btn-sm" data-say="${esc(x.s)}">${ic('sound')}Mesajı dinle</button>${x.ws?`<button class="btn btn-ghost btn-sm" data-a="sigbad" title="Çeviri ya da şıklarda hata varsa bildir">${ic('flag')}Hatalı soru</button>`:''}${C.bu?`<button class="btn btn-ghost btn-sm" data-a="ctx">${ic('book')}${C.ctx?'Paragrafı gizle':'Paragrafta gör'}</button>`:''}</div>${C.bu&&C.ctx?ctxHtml(x):''}</div>
   <p class="sig-q">Bu mesajın Türkçesi hangisi?</p><div class="opts sigopts">${o.map((v,i)=>`<button class="opt" data-o="${i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(v)}</span></button>`).join('')}</div><div id="fb"></div>`;
   const on=document.querySelector('.groups.scr .pill.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
 }
@@ -1206,7 +1300,7 @@ function answerCumle(i){
   const q=C.cur;if(!q||C.locked)return;C.locked=true;
   const ok=q.opts[i]===q.ans;
   document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('ok');else if(k===i)b.classList.add('no')});
-  tally(ok);const sc=document.querySelector('.sigc');if(sc){sc.classList.remove('clear','noise');void sc.offsetWidth;sc.classList.add(ok?'clear':'noise')}
+  tally(ok,q.x.ws||[q.x.en]);if(ok&&SS)SS.last={s:q.x.s,st:q.x.st,ws:q.x.ws||[q.x.en]};const sc=document.querySelector('.sigc');if(sc){sc.classList.remove('clear','noise');void sc.offsetWidth;sc.classList.add(ok?'clear':'noise')}
   if(ok){C.q.shift();(q.x.ws||[q.x.en]).forEach(cMark);C.sd=(C.sd||0)+1;addXp(q.x.ws?q.x.ws.length:1);KA.sfx.ok();C.str=(C.str||0)+1;if(!q.x._m&&C.gs)C.gs.ok++}else{C.q.push(C.q.shift());KA.sfx.bad();C.str=0;q.x._m=1;if(C.gs)C.gs.bad++}
   save();prog(cDone().size,C.total);
   let ex='';if(!ok){const [mine,right]=wdiff(q.opts[i],q.ans);ex=`<div class="sigdiff"><div><small>Senin seçtiğin</small><p>${mine}</p></div><div><small>Doğru çeviri</small><p>${right}</p></div></div>`}
@@ -1298,10 +1392,10 @@ async function grade(){
     let A=a,N=n,D=d;if(sc<a+n+d&&a+n+d>0){const f=sc/(a+n+d);A=Math.round(a*f);N=Math.round(n*f);D=sc-A-N}
     g.last={sc,a:A,n:N,d:D,why,yorum:String(j.yorum||''),eksik:String(j.eksik||''),ornek:String(j.ornek||g.ana||'')};
     if(pass&&!g.ok){g.ok=true;addXp(15)}
-    if(!P.bu&&cur.groups.filter(x=>x.text).every(x=>x.ok))cur.prog.steps[6]=1;
-    if(P.bu&&pass)cur.prog.steps[6]=1;
+    const allP=!P.bu&&cur.groups.filter(x=>x.text).every(x=>x.ok),was6=!!cur.prog.steps[6];
+    if(allP||(P.bu&&pass))cur.prog.steps[6]=1;
     pSave(true);save(true);pass?KA.sfx.win():KA.sfx.bad();
-    out(resultHtml(g.last));
+    out(resultHtml(g.last)+(allP&&pass?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn btn-acc btn-lg" data-a="fenerend">${ic('spark')}Bütün paragraflar geçildi · rotayı kapat${ic('arrow')}</button></div>`:''));
     prog(PL().filter(x=>x.ok).length,PL().filter(x=>x.text).length);
   }finally{const b=document.querySelector('[data-a="grade"]');if(b)b.disabled=false}
 }
@@ -1350,9 +1444,9 @@ async function prepare(){
   document.querySelectorAll('[data-a="prep"]').forEach(b=>b.disabled=true);
   try{
     let todo=p.items.filter(x=>!x.tr),done=0;
-    await pool(chunks(todo,40),async c=>{const r=await KA.askJ(TR_SYS,c.map((x,i)=>`${i+1}. ${x.en}`).join('\n'),{tier:'quick'});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(o=>{const x=c[Number(o&&o.i)-1];const tv=Array.isArray(o&&o.tr)?o.tr.map(String).join(', '):String(o&&o.tr||'');if(x&&!x.tr&&tv&&tv.toLowerCase()!==x.en.toLowerCase())x.tr=splitMeans(tv).slice(0,3).join(', ')});done+=c.length;prepMsg(`Anlamlar hazırlanıyor · ${done}/${todo.length}`);KA.savePack(p)},2);
+    await pool(chunks(todo,40),async c=>{const r=await KA.askJ(TR_SYS,c.map((x,i)=>`${i+1}. ${x.en}`).join('\n'),{tier:'quality'});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(o=>{const x=c[Number(o&&o.i)-1];const tv=Array.isArray(o&&o.tr)?o.tr.map(String).join(', '):String(o&&o.tr||'');if(x&&!x.tr&&tv&&tv.toLowerCase()!==x.en.toLowerCase())x.tr=splitMeans(tv).slice(0,3).join(', ')});done+=c.length;prepMsg(`Anlamlar hazırlanıyor · ${done}/${todo.length}`);KA.savePack(p)},2);
     todo=p.items.filter(x=>x.tr&&!x.s);done=0;
-    const sentOne=async c=>{const r=await KA.askJ(BATCH,c.map(w=>w.en+' - '+w.tr).join('\n'),{tier:'quick',ms:65000});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(g=>{const it=c.find(x=>x.en.toLowerCase()===String(g&&g.en).toLowerCase());if(it&&g.s)Object.assign(it,{s:String(g.s),st:String(g.st||''),d:Array.isArray(g.d)?g.d.map(String):[],dv:Array.isArray(g.d)&&g.d.length>=3?2:0,dn:String(g.dn||''),gl:lowerKeys(g.gl),mo:g.mo&&typeof g.mo==='object'?g.mo:{},syn:(Array.isArray(g.syn)?g.syn:[]).map(v=>String(v).toLowerCase()).slice(0,4)})});done+=c.length;prepMsg(`Örnek cümleler hazırlanıyor · ${Math.min(done,todo.length)}/${todo.length}`);KA.savePack(p)};
+    const sentOne=async c=>{const r=await KA.askJ(BATCH,c.map(w=>w.en+' - '+w.tr).join('\n'),{tier:'quality',ms:65000});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(g=>{const it=c.find(x=>x.en.toLowerCase()===String(g&&g.en).toLowerCase());if(it&&g.s)Object.assign(it,{s:String(g.s),st:String(g.st||''),d:Array.isArray(g.d)?g.d.map(String):[],dv:Array.isArray(g.d)&&g.d.length>=3?2:0,dn:String(g.dn||''),gl:lowerKeys(g.gl),mo:g.mo&&typeof g.mo==='object'?g.mo:{},syn:(Array.isArray(g.syn)?g.syn:[]).map(v=>String(v).toLowerCase()).slice(0,4)})});done+=c.length;prepMsg(`Örnek cümleler hazırlanıyor · ${Math.min(done,todo.length)}/${todo.length}`);KA.savePack(p)};
     await pool(chunks(todo,4),sentOne,2);
     {const again=p.items.filter(x=>x.tr&&!x.s);if(again.length){prepMsg('Eksik kalan cümleler yeniden deneniyor…');await pool(chunks(again,3),sentOne,2)}}
     const have=new Set(p.groups.flatMap(g=>g.w)),left=p.items.filter(x=>x.tr&&!have.has(x.en)).map(x=>x.en);
@@ -1529,7 +1623,7 @@ document.addEventListener('click',e=>{
     next:()=>{if(mode===4)nextBoss();else if(mode===5)nextCumle();else nextQ()},
     ctx:()=>{C.ctx=!C.ctx;const x=C.cur&&C.cur.x;if(!x)return;const fb=$('#fb').innerHTML,lk=C.locked;nextCumle();if(lk){document.querySelectorAll('.opt').forEach(b=>{b.disabled=true});$('#fb').innerHTML=fb;C.locked=true}},
     prand:()=>{const G=PL(),c=G.map((x,i)=>i).filter(i=>i!==P.gi&&!G[i].ok);P.gi=c.length?c[Math.floor(Math.random()*c.length)]:0;drawPara();scrollTo({top:0,behavior:'smooth'})},
-    ycheck:()=>yazCheck(false),yskip:()=>yazCheck(true),bcheck:bossYaz,cnext:nextGroup,override:overrideYaz,editcard:()=>Q&&Q.cur&&editCard(Q.cur.x),
+    ycheck:()=>yazCheck(false),yskip:()=>yazCheck(true),bcheck:bossYaz,cnext:nextGroup,fenerend:()=>finish(6),editk:()=>K&&K.q[0]&&editCard(K.q[0]),sigbad:sigBad,override:overrideYaz,editcard:()=>Q&&Q.cur&&editCard(Q.cur.x),
     pwax:()=>{try{localStorage.setItem('ka_pwa_x','1')}catch(e){}const c=document.querySelector('.card.pwa');if(c)c.remove()},
     styup:()=>{if(BUSY)return;cur.items.forEach(x=>{x.s='';x.st='';x.d=[];x.dv=0;x.dn=''});cur.groups.forEach(g=>{g.text='';g.ana='';g.gl={};g.last=null;g.draft=''});cur.prog.cdone=[];cur.sty=2;save(true);prepare()},
     styno:()=>{cur.sty=2;save(true);renderHome()},
@@ -1549,7 +1643,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- Başlat ---------- */
-KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B,K,C,P,cur,save});
+KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B,K,C,P,cur,save,openMode,finish,ssNote});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ap'&&mode===6){const g=PL()[P.gi],f=$('#fchk');if(f&&g)f.innerHTML=fChecks(e.target.value,g.text)}});
 (function legacyQueue(){const q=KA.store.get('ka_news_added_words',null);if(Array.isArray(q)&&q.length){q.forEach(w=>{if(w&&w.en&&w.tr)KA.addUnknown(w.en,w.tr)});KA.store.del('ka_news_added_words')}})();
 renderHome();
