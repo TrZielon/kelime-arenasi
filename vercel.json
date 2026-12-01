@@ -11,6 +11,9 @@
     },
     "api/define.js": {
       "maxDuration": 20
+    },
+    "api/relay.js": {
+      "maxDuration": 60
     }
   },
   "crons": [

@@ -1145,3 +1145,33 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
 [data-mode="dark"] .end-xp{color:#fbbf24}[data-mode="dark"] .end-stats .a b{color:#fbbf24}
 @media (prefers-reduced-motion:reduce){.end .draw{animation:none;stroke-dashoffset:0}.end .pop,.end .fade,.end .stamp{animation:none;opacity:1}.end .stamp{transform:rotate(-8deg)}.end .bob{animation:none}}
 .end-btns .btn{white-space:normal;line-height:1.2}
+
+/* ===== Yapay zekâ bağlama v2: yol → servis → kod ===== */
+.aiw-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px}
+.aiw-path{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.aiw-path:hover{border-color:var(--p);transform:translateY(-2px)}
+.aiw-path.paid{border-color:color-mix(in srgb,var(--acc2) 45%,var(--line))}
+.aiw-path.paid:hover{border-color:var(--acc2)}
+.aiw-pt{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--p-soft);color:var(--p)}
+.aiw-path.paid .aiw-pt{background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--acc-tx)}
+.aiw-path b{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.1}
+.aiw-path p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.aiw-pl{font-size:12px;font-weight:700;color:var(--mut);line-height:1.5}
+.aiw-hint{font-size:13px;color:var(--mut);line-height:1.5;margin:10px 0 0}
+.aiw-hint b{color:var(--ink)}
+.aiw-back{border:0;background:none;font:inherit;font-weight:800;font-size:13.5px;color:var(--p);padding:6px 0;margin:10px 0 4px;cursor:pointer}
+.aiw-list{display:grid;gap:8px}
+.aiw-card,.aiw-sel{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.aiw-card{cursor:pointer;transition:border-color .15s,background .15s}
+.aiw-card:hover{border-color:var(--p);background:var(--p-soft)}
+.aiw-ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.aiw-ch b{font-size:16px}
+.aiw-ch span{display:flex;flex-wrap:wrap;gap:4px}
+.aiw-card p,.aiw-sel p{margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.aiw-card small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.aiw-tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.aiw-tag.rec{background:var(--p);color:#fff}
+.aiw-tag.cost{background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--acc-tx)}
+.aiw-sel{margin:4px 0 6px;background:var(--p-soft);border-color:transparent}
+.aiw-steps.simple{margin-top:10px}
+@media (max-width:520px){.aiw-paths{grid-template-columns:1fr}}

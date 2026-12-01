@@ -318,7 +318,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=37" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=38" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -534,13 +534,68 @@ const conf=()=>{const c=rd(K);return c&&c.key?c:null};
 KA.aiConf=conf;
 KA.aiLeft=()=>Math.max(0,LIM-quota().n);
 KA.aiLimit=LIM;
-const detect=k=>{k=String(k||'').trim();if(/^AIza[0-9A-Za-z_\-]{30,}$/.test(k)||/^AQ\.[0-9A-Za-z_\-.]{20,}$/.test(k))return 'gemini';if(/^gsk_[0-9A-Za-z]{20,}$/.test(k))return 'groq';return null};
+/* ---------- Sağlayıcılar: ücretsiz ve ücretli yapay zekâ servisleri ----------
+   kind: 'gemini' (Google'ın kendi API'si), 'anthropic' (Claude), yoksa OpenAI uyumlu (/chat/completions).
+   cors:0 olan servisler tarayıcıdan doğrudan bağlantıya izin vermez; istek sitenin sunucusundan (api/relay) iletilir, kod saklanmaz.
+   Model adları sık değiştiği için bağlanırken servisin kendi model listesi çekilir ve pref sırasına göre seçilir. */
+const PROV={
+ gemini:{n:'Google Gemini',g:'free',kind:'gemini',img:1,url:'https://aistudio.google.com/apikey',ph:'AQ.… ya da AIza…',re:/^(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-.]{20,})$/,
+  good:'En dengeli ücretsiz seçenek: Türkçesi iyi ve fotoğraftaki listeyi okuyabilir.',tags:['Önerilen','Fotoğraf okur'],
+  how:'Google hesabınla giriş yap, "Create API key" düğmesine bas ve kodu kopyala.',note:'Ücretsiz planda istekler Google ürünlerini geliştirmek için kullanılabilir.'},
+ groq:{n:'Groq',g:'free',base:'https://api.groq.com/openai/v1',url:'https://console.groq.com/keys',ph:'gsk_…',re:/^gsk_[0-9A-Za-z]{20,}$/,
+  good:'En hızlısı: cevaplar neredeyse anında gelir.',tags:['Çok hızlı'],
+  how:'Google ile giriş yap, "Create API Key" düğmesine bas, "gsk_" ile başlayan kodu kopyala.',note:'Fotoğraftan okuma yapmaz.',
+  pref:{f:['gpt-oss-20b','llama-3\\.1-8b','qwen'],q:['gpt-oss-120b','llama-3\\.3-70b','kimi','qwen']}},
+ openrouter:{n:'OpenRouter',g:'free',base:'https://openrouter.ai/api/v1',rid:'openrouter',url:'https://openrouter.ai/settings/keys',ph:'sk-or-…',re:/^sk-or-[0-9A-Za-z\-_]{20,}$/,
+  good:'Tek kodla onlarca ücretsiz modele ulaşırsın; günde 50 istekle sınırlı.',tags:['Çok model'],
+  how:'Giriş yap, "Create Key" düğmesine bas, "sk-or-" ile başlayan kodu kopyala.',fixed:{f:'openrouter/free',q:'openrouter/free'}},
+ mistral:{n:'Mistral',g:'free',base:'https://api.mistral.ai/v1',url:'https://console.mistral.ai/api-keys',ph:'Mistral kodu',
+  good:'Avrupa yapımı dengeli modeller; uzun Türkçe metinlerde tutarlı.',tags:['Telefon doğrulaması'],
+  how:'Hesap aç, ücretsiz "Experiment" planını seç, "API Keys" bölümünden kod oluştur.',note:'Ücretsiz planda istekler modeli eğitmek için kullanılabilir.',
+  pref:{f:['mistral-small-latest','small'],q:['mistral-medium-latest','mistral-large-latest','medium','large']}},
+ cohere:{n:'Cohere',g:'free',base:'https://api.cohere.ai/compatibility/v1',cors:0,url:'https://dashboard.cohere.com/api-keys',ph:'Cohere deneme kodu',
+  good:'Metni anlama ve özetlemede güçlü; deneme kodu kişisel kullanım içindir.',tags:['Deneme kodu'],
+  how:'Kayıt ol; "Trial key" hazır gelir, onu kopyala.',pref:{f:['command-r7b','command-a'],q:['command-a','command-r-plus','command']}},
+ sambanova:{n:'SambaNova',g:'free',base:'https://api.sambanova.ai/v1',cors:0,url:'https://cloud.sambanova.ai/apis',ph:'SambaNova kodu',
+  good:'Büyük açık modelleri hızlı çalıştırır; ücretsiz kotası sınırlı.',tags:['Hızlı'],
+  how:'Giriş yap, "API Keys" bölümünden yeni kod oluştur ve kopyala.',pref:{f:['llama-3\\.1-8b','gpt-oss-120b','llama'],q:['deepseek-v','llama-3\\.3-70b','llama-4','gpt-oss-120b','qwen']}},
+ nvidia:{n:'NVIDIA',g:'free',base:'https://integrate.api.nvidia.com/v1',cors:0,url:'https://build.nvidia.com/settings/api-keys',ph:'nvapi-…',re:/^nvapi-[0-9A-Za-z\-_]{20,}$/,
+  good:'Yüzlerce açık modeli dener; ücretsiz kullanım kredisiyle sınırlı.',tags:['Çok model'],
+  how:'NVIDIA hesabıyla giriş yap, "Generate API Key" düğmesine bas, "nvapi-" ile başlayan kodu kopyala.',
+  pref:{f:['llama-3\\.1-8b-instruct','gpt-oss-20b','nemotron-nano'],q:['llama-3\\.3-70b-instruct','gpt-oss-120b','deepseek-v','nemotron']}},
+ anthropic:{n:'Anthropic Claude',g:'paid',kind:'anthropic',img:1,rid:'anthropic',url:'https://console.anthropic.com/settings/keys',ph:'sk-ant-…',re:/^sk-ant-[0-9A-Za-z\-_]{20,}$/,
+  good:'Uzun metinleri anlamada ve özet değerlendirmede en titiz seçeneklerden.',tags:['$$$','Fotoğraf okur'],
+  how:'Hesap aç, "Billing" bölümünden bakiye yükle, "Create Key" düğmesine bas, "sk-ant-" ile başlayan kodu kopyala.',pref:{f:['haiku'],q:['sonnet','opus']}},
+ openai:{n:'OpenAI GPT',g:'paid',base:'https://api.openai.com/v1',cors:0,img:1,url:'https://platform.openai.com/api-keys',ph:'sk-…',re:/^sk-(proj-|svcacct-)?[0-9A-Za-z\-_]{20,}$/,
+  good:'Her işte güçlü ve tutarlı; fotoğraftaki listeyi okuyabilir.',tags:['$$$','Fotoğraf okur'],
+  how:'Hesap aç, "Billing" bölümünden bakiye yükle, "Create new secret key" düğmesine bas, kodu kopyala.',
+  ex:/(pro|codex|deep-research|chat-latest|-search|nano|oss|audio|realtime)/i,pref:{f:['^gpt-5[.\\d]*-mini','mini'],q:['^gpt-5\\.\\d+$','^gpt-5\\.\\d+-\\d{4}','^gpt-5']}},
+ geminipaid:{n:'Google Gemini · ücretli plan',g:'paid',kind:'gemini',img:1,paidGemini:1,url:'https://aistudio.google.com/apikey',ph:'AQ.… ya da AIza…',re:/^(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-.]{20,})$/,
+  good:'Ücretsiz Gemini kodunun aynısı; faturalandırmayı açınca daha güçlü model ve yüksek limit gelir.',tags:['$','Fotoğraf okur'],
+  how:'AI Studio\'da kod oluştur, ardından projen için "Set up billing" ile faturalandırmayı aç.'},
+ deepseek:{n:'DeepSeek',g:'paid',base:'https://api.deepseek.com/v1',cors:0,url:'https://platform.deepseek.com/api_keys',ph:'sk-…',
+  good:'En ucuz güçlü seçenek: çok düşük maliyetle iyi sonuç verir.',tags:['$','En ucuz'],
+  how:'Hesap aç, "Top up" ile küçük bir bakiye yükle, "Create new API key" düğmesine bas.',note:'Fotoğraftan okuma yapmaz.',
+  pref:{f:['flash','chat'],q:['flash','chat','pro']}},
+ xai:{n:'xAI Grok',g:'paid',base:'https://api.x.ai/v1',cors:0,url:'https://console.x.ai',ph:'xai-…',re:/^xai-[0-9A-Za-z]{20,}$/,
+  good:'Hızlı ve uzun metinlerle rahat çalışan güncel modeller.',tags:['$$'],
+  how:'Hesap aç, kredi yükle, "API Keys" bölümünden kod oluştur.',ex:/(image|vision|imagine|video|voice|build)/i,pref:{f:['fast','mini'],q:['^grok-\\d']}},
+ openrouterpaid:{n:'OpenRouter · bakiyeli',g:'paid',base:'https://openrouter.ai/api/v1',rid:'openrouter',img:1,url:'https://openrouter.ai/settings/keys',ph:'sk-or-…',re:/^sk-or-[0-9A-Za-z\-_]{20,}$/,
+  good:'Tek hesapla Claude, GPT ve Gemini dahil yüzlerce modeli kullanırsın.',tags:['$–$$$','Çok model'],
+  how:'Giriş yap, "Credits" bölümünden bakiye yükle, "Create Key" düğmesine bas.',fixed:{f:'openrouter/auto',q:'openrouter/auto'}},
+ cerebras:{n:'Cerebras',g:'paid',base:'https://api.cerebras.ai/v1',cors:0,url:'https://cloud.cerebras.ai',ph:'csk-…',re:/^csk-[0-9A-Za-z\-_]{20,}$/,
+  good:'Dünyanın en hızlılarından; başlangıçta 5 dolar kredi verir.',tags:['$','Çok hızlı'],
+  how:'Hesap aç, ödeme yöntemi ekle, "API Keys" bölümünden kod oluştur.',pref:{f:['gpt-oss-120b','qwen'],q:['gpt-oss-120b','qwen']}}
+};
+KA.aiProviders=PROV;
+const detect=k=>{k=String(k||'').trim();for(const [id,P] of Object.entries(PROV))if(P.re&&P.re.test(k)&&!/paid$/.test(id)&&id!=='openai')return id;return null};// 'sk-' OpenAI ve DeepSeek'te ortak olduğu için ayırt edici sayılmaz
 KA.aiDetect=detect;
 class KeyErr extends Error{}
+const aiErr=(st,msg)=>st===401||st===403?new KeyErr('Bağlantı kodun geçersiz ya da kapatılmış.'):st===402?new Error('Hesabındaki bakiye bitmiş. Sağlayıcının sayfasından bakiye yükle.'):st===429?new Error('Kendi yapay zekânın kotası doldu; biraz bekleyip tekrar dene.'):new Error('Yapay zekâ yanıt vermedi. ['+st+(msg?': '+String(msg).slice(0,120):'')+']');
 /* Gemini, doğrudan tarayıcıdan */
-async function gemini(key,prompt,o,signal){
+async function gemini(key,prompt,o,signal,paid){
   const quick=o.tier==='quick',scan=o.mode==='scan',ocr=o.mode==='ocr'||scan;
-  const models=quick?['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-flash-lite','gemini-2.5-flash']:['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];
+  const models=quick?['gemini-flash-lite-latest','gemini-flash-latest','gemini-2.5-flash-lite','gemini-2.5-flash']:paid&&!ocr?['gemini-pro-latest','gemini-flash-latest','gemini-2.5-flash']:['gemini-flash-latest','gemini-flash-lite-latest','gemini-2.5-flash','gemini-2.5-flash-lite'];
   const parts=o.image?[{inline_data:{mime_type:o.image.mime,data:o.image.data}},{text:prompt}]:[{text:prompt}];
   let last='';
   for(const m of models){
@@ -554,6 +609,7 @@ async function gemini(key,prompt,o,signal){
       if(r.ok){const c=j.candidates&&j.candidates[0];const t=c&&c.content&&Array.isArray(c.content.parts)?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join(''):'';if(t.trim())return t;last='boş yanıt';break}
       if(r.status===400&&/api key|API_KEY/i.test(msg)||r.status===401||r.status===403)throw new KeyErr('Bağlantı kodun geçersiz ya da kapatılmış.');
       if(r.status===400&&!plain&&!/model/i.test(msg))continue;
+      if(r.status===404||r.status===400&&/model/i.test(msg)){last=m+' ('+r.status+')';break}
       last=m+' ('+r.status+'): '+msg.slice(0,120);
       if(r.status===429){await new Promise(x=>setTimeout(x,1500));break}
       break;
@@ -562,42 +618,89 @@ async function gemini(key,prompt,o,signal){
   if(/429/.test(last))throw new Error('Kendi yapay zekânın dakikalık kotası doldu; birkaç saniye bekleyip tekrar dene.');
   throw new Error('Yapay zekâ yanıt vermedi. '+(last?'['+last+']':''));
 }
-/* Groq, doğrudan tarayıcıdan */
-async function groq(key,prompt,o,signal){
-  const models=o.tier==='quick'?['openai/gpt-oss-20b','openai/gpt-oss-120b','llama-3.3-70b-versatile']:['openai/gpt-oss-120b','openai/gpt-oss-20b','llama-3.3-70b-versatile'];
-  let last='';
-  for(const m of models){
-    const body={model:m,messages:[{role:'user',content:prompt}],temperature:o.json?0.4:0.7,max_completion_tokens:o.tier==='quick'?4096:o.tier==='long'?16000:8192};
-    if(/gpt-oss/.test(m))body.reasoning_effort='low';
-    if(o.json&&/json/i.test(prompt))body.response_format={type:'json_object'};
-    for(let k=0;k<2;k++){
-      let r,j={};
-      try{r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify(body),signal});j=await r.json().catch(()=>({}))}
-      catch(e){if(e.name==='AbortError')throw e;throw new Error('Bağlantı koptu. İnternetini kontrol edip tekrar dene.')}
-      if(r.ok){const t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'';if(t.trim())return t;last='boş yanıt';break}
-      if(r.status===401||r.status===403)throw new KeyErr('Bağlantı kodun geçersiz ya da kapatılmış.');
-      last=m+' ('+r.status+'): '+((j.error&&j.error.message)||'').slice(0,120);
-      if(r.status===400&&k===0){delete body.response_format;delete body.reasoning_effort;continue}
-      break;
-    }
+/* OpenAI uyumlu servisler: önce doğrudan, CORS engeli varsa sitenin aktarıcısı üzerinden */
+async function oaFetch(P,c,path,payload,signal){
+  const auth={'content-type':'application/json',authorization:'Bearer '+c.key};
+  if(P.rid==='openrouter'){auth['HTTP-Referer']=location.origin;auth['X-Title']='Pharos'}
+  if(P.cors!==0&&!c.relay){
+    try{const r=await fetch(P.base+path,{method:payload?'POST':'GET',headers:auth,body:payload?JSON.stringify(payload):undefined,signal});return {st:r.status,j:await r.json().catch(()=>({}))}}
+    catch(e){if(e.name==='AbortError')throw e;c.relay=1}
   }
-  if(/429/.test(last))throw new Error('Kendi yapay zekânın dakikalık kotası doldu; birkaç saniye bekleyip tekrar dene.');
-  throw new Error('Yapay zekâ yanıt vermedi. '+(last?'['+last+']':''));
+  let r;try{r=await fetch('api/relay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prov:P.rid||c.prov,key:c.key,path,payload}),signal})}
+  catch(e){if(e.name==='AbortError')throw e;throw new Error('Bağlantı koptu. İnternetini kontrol edip tekrar dene.')}
+  return {st:r.status,j:await r.json().catch(()=>({}))};
+}
+async function oaChat(P,c,prompt,o,signal){
+  const model=(o.tier==='quick'?c.models&&c.models.f:c.models&&c.models.q)||(c.models&&(c.models.q||c.models.f));
+  if(!model)throw new Error('Model seçilemedi; bağlantıyı yeniden kur.');
+  const content=o.image?[{type:'text',text:prompt},{type:'image_url',image_url:{url:`data:${o.image.mime};base64,${o.image.data}`}}]:prompt;
+  const body={model,messages:[{role:'user',content}],temperature:o.json?0.4:0.7};
+  body[P===PROV.openai?'max_completion_tokens':'max_tokens']=o.tier==='quick'?4096:o.tier==='long'?16000:8192;
+  if(o.json&&/json/i.test(prompt))body.response_format={type:'json_object'};
+  if(/gpt-oss/.test(model))body.reasoning_effort='low';
+  let last='';
+  for(let k=0;k<3;k++){
+    const {st,j}=await oaFetch(P,c,'/chat/completions',body,signal);
+    if(st===200){const m=j.choices&&j.choices[0]&&j.choices[0].message;const t=m&&(typeof m.content==='string'?m.content:Array.isArray(m.content)?m.content.map(x=>x.text||'').join(''):'')||'';if(t.trim())return t;last='boş yanıt';break}
+    const msg=(j.error&&(j.error.message||j.error))||j.message||'';
+    if(st===400&&k<2){if(body.response_format||body.reasoning_effort){delete body.response_format;delete body.reasoning_effort;continue}if('temperature' in body){delete body.temperature;continue}}
+    if(st===429&&k<2){await new Promise(x=>setTimeout(x,1500));continue}
+    throw aiErr(st,msg);
+  }
+  throw aiErr(0,last);
+}
+/* Claude: Anthropic'in tarayıcı izni başlığıyla doğrudan; olmazsa aktarıcı */
+async function claude(P,c,prompt,o,signal){
+  const model=(o.tier==='quick'?c.models&&c.models.f:c.models&&c.models.q)||'claude-haiku-5-5';
+  const content=o.image?[{type:'image',source:{type:'base64',media_type:o.image.mime,data:o.image.data}},{type:'text',text:prompt}]:prompt;
+  const payload={model,max_tokens:o.tier==='quick'?4096:o.tier==='long'?16000:8192,temperature:o.json?0.4:0.7,messages:[{role:'user',content}]};
+  const {st,j}=await anFetch(c,'/messages',payload,signal);
+  if(st===200){const t=(j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('');if(t.trim())return t;throw aiErr(0,'boş yanıt')}
+  throw aiErr(st,j.error&&j.error.message);
+}
+async function anFetch(c,path,payload,signal){
+  if(!c.relay){try{const r=await fetch('https://api.anthropic.com/v1'+path,{method:payload?'POST':'GET',headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:payload?JSON.stringify(payload):undefined,signal});return {st:r.status,j:await r.json().catch(()=>({}))}}catch(e){if(e.name==='AbortError')throw e;c.relay=1}}
+  const r=await fetch('api/relay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prov:'anthropic',key:c.key,path,payload}),signal});
+  return {st:r.status,j:await r.json().catch(()=>({}))};
+}
+/* Bağlanırken servisin güncel model listesinden en uygununu seç */
+function pickModel(ids,prefs,ex){
+  const bad=/(embed|whisper|tts|audio|realtime|transcri|moderation|guard|rerank|image|dall|sora|vision-preview|ocr|codestral|devstral|coder|-code|safety|reward|embedding)/i;
+  const ok=ids.filter(i=>!bad.test(i)&&!(ex&&ex.test(i)));
+  for(const p of prefs||[]){const re=new RegExp(p,'i');const m=ok.filter(i=>re.test(i)).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));if(m.length)return m[0]}
+  return null;
+}
+async function discover(prov,c,signal){
+  const P=PROV[prov];if(P.kind==='gemini')return null;if(P.fixed)return Object.assign({},P.fixed);
+  let ids=[];
+  if(P.kind==='anthropic'){const {st,j}=await anFetch(c,'/models',null,signal);if(st===401||st===403)throw aiErr(st);ids=(j.data||[]).map(x=>x.id)}
+  else{const {st,j}=await oaFetch(P,c,'/models',null,signal);if(st===401||st===403)throw aiErr(st);ids=(j.data||j.models||[]).map(x=>x.id||x.name).filter(Boolean)}
+  const exF=P.ex&&prov==='openai'?/(pro|codex|deep-research|chat-latest|-search|oss|audio|realtime)/i:P.ex;
+  const q=pickModel(ids,P.pref&&P.pref.q,P.ex),f=pickModel(ids,P.pref&&P.pref.f,exF)||q;
+  if(!q&&!f)throw new Error('Bu hesapta kullanılabilir bir sohbet modeli bulunamadı.');
+  return {q:q||f,f:f||q};
 }
 const slots={n:0,q:[]};
 const take=()=>slots.n<4?(slots.n++,Promise.resolve()):new Promise(r=>slots.q.push(r));
 const give=()=>{const r=slots.q.shift();if(r)r();else slots.n--};
 async function direct(c,p,o){
   await take();const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),o.ms||90000);
-  try{return c.prov==='groq'?await groq(c.key,p,o,ac.signal):await gemini(c.key,p,o,ac.signal)}
+  const P=PROV[c.prov]||PROV.gemini;
+  try{return P.kind==='gemini'?await gemini(c.key,p,o,ac.signal,P.paidGemini):P.kind==='anthropic'?await claude(P,c,p,o,ac.signal):await oaChat(P,c,p,o,ac.signal)}
   catch(e){if(e.name==='AbortError')throw new Error('Zaman aşımı, tekrar dene.');throw e}
   finally{clearTimeout(tm);give()}
 }
-KA.aiTest=async(prov,key)=>{const c={prov,key};const t=await direct(c,'Reply with exactly one word: OK',{tier:'quick',ms:25000});return /ok/i.test(t)};
+KA.aiTest=async(prov,key)=>{
+  const c={prov,key},ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+  try{c.models=await discover(prov,c,ac.signal)}catch(e){clearTimeout(tm);if(e.name==='AbortError')throw new Error('Zaman aşımı, tekrar dene.');throw e}
+  clearTimeout(tm);
+  const t=await direct(c,'Reply with exactly one word: OK',{tier:'quick',ms:30000});
+  return {ok:/ok/i.test(t),models:c.models,relay:c.relay||0};
+};
 const base=KA.ai;
 KA.ai=async(p,o={})=>{
   const c=conf();
-  if(c&&(!o.image||c.prov==='gemini')){
+  if(c&&(!o.image||(PROV[c.prov]||{}).img)){
     try{return await direct(c,p,o)}
     catch(e){if(e instanceof KeyErr){KA.aiWizard('bad');throw new Error(e.message+' Yeni bir kod ekle.')}throw e}
   }
@@ -633,75 +736,80 @@ function banner(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aiban]');if(!b)return;const d=document.querySelector('.aiw-ban');if(b.dataset.aiban==='go'){d&&d.remove();KA.aiWizard('')}else{wr('ka_aiban',{until:Date.now()+7*864e5});d&&d.remove()}});
 const boot=()=>{chip();if(/^#(yz|yapay-zeka)$/i.test(location.hash))KA.aiWizard('');else setTimeout(banner,1800)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
-/* ---------- bağlama sihirbazı ---------- */
-const MOCK={
- g1:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>aistudio.google.com/apikey</span></div><div class="mk-body"><div class="mk-g"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></div><div class="mk-line">Oturum açın</div><div class="mk-in">ornek@gmail.com</div><div class="mk-btn">İleri</div></div></div>`,
- g2:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Google AI Studio</span></div><div class="mk-body"><div class="mk-line" style="font-weight:800">API Keys</div><div class="mk-row"><span>Henüz anahtar yok</span><span class="mk-btn hot">Create API key</span></div><div class="mk-hand">☝</div></div></div>`,
- g3:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Google AI Studio</span></div><div class="mk-body"><div class="mk-row key"><code>AQ.Ab8R•••••••••••••••x4k</code><span class="mk-copy hot">⧉ Copy</span></div><div class="mk-hand">☝</div></div></div>`,
- r1:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>console.groq.com/keys</span></div><div class="mk-body"><div class="mk-line" style="font-weight:800">groq</div><div class="mk-btn" style="background:#fff;color:#111;border:1px solid #ddd">Continue with Google</div></div></div>`,
- r2:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>GroqCloud · API Keys</span></div><div class="mk-body"><div class="mk-row"><span>API Keys</span><span class="mk-btn hot" style="background:#f55036">Create API Key</span></div><div class="mk-hand">☝</div></div></div>`,
- r3:`<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>GroqCloud</span></div><div class="mk-body"><div class="mk-row key"><code>gsk_8Fq•••••••••••••••2mZ</code><span class="mk-copy hot">⧉ Copy</span></div><div class="mk-hand">☝</div></div></div>`
-};
-const STEPS={
- gemini:{n:'Google Gemini',tag:'Önerilen',url:'https://aistudio.google.com/apikey',steps:[
-  ['Google sayfasını aç','Aşağıdaki düğmeye bas. Sayfa yeni sekmede açılır; bu sekme açık kalır.','g1','Google hesabınla giriş yap. İlk seferde şartları onaylamanı isterse kutucukları işaretleyip devam et.'],
-  ['"Create API key" düğmesine bas','Sayfadaki mavi düğme. Proje sorarsa varsayılanı bırak ve oluştur.','g2',''],
-  ['Kodu kopyala','"AQ." (eski hesaplarda "AIza") ile başlayan uzun kodun yanındaki kopyala simgesine bas, sonra bu sekmeye geri dön.','g3','']]},
- groq:{n:'Groq',tag:'Çok hızlı',url:'https://console.groq.com/keys',steps:[
-  ['Groq sayfasını aç','Aşağıdaki düğmeye bas ve "Continue with Google" ile giriş yap.','r1',''],
-  ['"Create API Key" düğmesine bas','Bir isim ister: "kelime" yazman yeterli, sonra "Submit".','r2',''],
-  ['Kodu kopyala','"gsk_" ile başlayan kodu kopyala; bu kod bir daha gösterilmez. Sonra bu sekmeye dön.','r3','Groq fotoğraftan okuma yapmaz; fotoğraf istekleri deneme hakkından kullanılır.']]}
-};
+/* ---------- bağlama sihirbazı: önce yol (ücretsiz / ücretli), sonra servis, sonra kod ---------- */
 let W=null;
 KA.aiWizard=(reason)=>{
   if(document.querySelector('.aiw'))return;
   const c=conf();
-  W={prov:(c&&c.prov)||'gemini',reason,st:'idle',msg:''};
+  W={reason,st:'idle',msg:'',step:'path',grp:null,prov:null};
   const el=document.createElement('div');el.className='aiw';el.innerHTML='<div class="aiw-in" role="dialog" aria-modal="true" aria-label="Kendi yapay zekânı bağla"></div>';
   document.body.appendChild(el);drawW();
-  setTimeout(()=>{const i=document.getElementById('aiwKey');i&&!matchMedia('(pointer:coarse)').matches&&i.focus()},200);
 };
+const tagHtml=t=>`<span class="aiw-tag ${/^\$/.test(t)?'cost':t==='Önerilen'?'rec':''}">${KA.esc(t)}</span>`;
 function drawW(){
   const box=document.querySelector('.aiw-in');if(!box)return;
-  const c=conf(),S=STEPS[W.prov],l=KA.aiLeft();
-  const why=W.reason==='limit'?`<div class="aiw-why">Bugünkü ${LIM} ücretsiz deneme hakkın bitti. Oyunlar ve kayıtlı içerikler çalışmaya devam ediyor; yapay zekâ özellikleri için kendi bağlantını ekle.</div>`:W.reason==='bad'?`<div class="aiw-why">Kayıtlı bağlantı kodun artık çalışmıyor. Yeni bir kod alıp buraya yapıştır.</div>`:'';
-  box.innerHTML=`<button class="aiw-x" data-aiw="close" aria-label="Kapat">×</button>
-   <div class="aiw-hd"><span class="aiw-ic">✦</span><div><h2>Kendi yapay zekânı bağla</h2><p>Ücretsiz · kart bilgisi istemez · yaklaşık 1 dakika</p></div></div>
-   ${why}
-   ${c&&W.st!=='ok'?`<div class="aiw-done"><b>Şu an bağlı: ${STEPS[c.prov].n}</b><span>Kod: ${KA.esc(c.key.slice(0,6))}••••${KA.esc(c.key.slice(-4))}</span><button class="btn btn-ghost btn-sm" data-aiw="remove">Bağlantıyı kaldır</button></div>`:''}
-   ${W.st==='ok'?`<div class="aiw-ok"><div class="big">✓</div><h3>Bağlandı!</h3><p>Artık yapay zekâ isteklerin kendi ${STEPS[W.prov].n} hesabından ve sınırsız çalışıyor. Bağlantı kodun sadece bu cihazda, bu tarayıcıda saklanıyor.</p><button class="btn btn-p" data-aiw="close">Harika, devam et</button></div>`:`
-   <div class="aiw-tabs">${Object.entries(STEPS).map(([k,v])=>`<button class="${W.prov===k?'on':''}" data-aiw-prov="${k}"><b>${v.n}</b><small>${v.tag}</small></button>`).join('')}</div>
-   <ol class="aiw-steps">${S.steps.map(([t,d,mk,note],i)=>`<li><div class="aiw-n">${i+1}</div><div class="aiw-st"><b>${t}</b><p>${d}</p>${i===0?`<a class="btn btn-p" href="${S.url}" target="_blank" rel="noopener">${S.n} sayfasını aç ↗</a>`:''}${MOCK[mk]}${note?`<p class="aiw-note">${note}</p>`:''}</div></li>`).join('')}
-    <li><div class="aiw-n">4</div><div class="aiw-st"><b>Kodu buraya yapıştır</b><p>Kodu yapıştırdığın an otomatik olarak denenir.</p>
-     <div class="aiw-paste"><input id="aiwKey" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${W.prov==='groq'?'gsk_…':'AQ.… ya da AIza…'}"><button class="btn btn-ghost btn-sm" data-aiw="clip">Panodan yapıştır</button></div>
-     <div class="aiw-msg ${W.st}">${W.st==='test'?'<span class="spin"></span> Deneniyor…':esc(W.msg)}</div>
-     <button class="btn btn-p" data-aiw="save" ${W.st==='test'?'disabled':''}>Bağla ve dene</button></div></li></ol>
-   <div class="aiw-trust"><div><b>Neden?</b>Herkes kendi ücretsiz kotasını kullanınca site daha hızlı çalışır ve bekleme olmaz.</div><div><b>Güvenli mi?</b>Kod sadece senin cihazında saklanır, sunucumuza gönderilmez. İstediğin an Google'dan silebilirsin.</div><div><b>Ücretli mi?</b>Hayır. Kart bilgisi girmezsen hiçbir ücret çıkmaz.</div></div>
-   ${c?'':`<p class="aiw-left">Şimdilik bugün ${l} / ${LIM} ücretsiz deneme hakkın var.${l?' <a href="#" data-aiw="close">Sonra bağlarım</a>':''}</p>`}`}`;
+  const c=conf(),l=KA.aiLeft(),P=W.prov&&PROV[W.prov];
+  const why=W.reason==='limit'?`<div class="aiw-why">Bugünkü ${LIM} ücretsiz deneme hakkın bitti. Oyunlar ve kayıtlı içerikler çalışmaya devam ediyor; yapay zekâ özellikleri için kendi bağlantını ekle.</div>`:W.reason==='bad'?`<div class="aiw-why">Kayıtlı bağlantı kodun artık çalışmıyor. Yeni bir kod alıp yapıştır.</div>`:'';
+  const cur=c&&W.st!=='ok'&&W.step==='path'?`<div class="aiw-done"><b>Şu an bağlı: ${KA.esc((PROV[c.prov]||PROV.gemini).n)}</b><span>Kod: ${KA.esc(c.key.slice(0,6))}••••${KA.esc(c.key.slice(-4))}${c.models&&c.models.q?' · model: '+KA.esc(c.models.q):''}</span><button class="btn btn-ghost btn-sm" data-aiw="remove">Bağlantıyı kaldır</button></div>`:'';
+  const hd=`<button class="aiw-x" data-aiw="close" aria-label="Kapat">×</button><div class="aiw-hd"><span class="aiw-ic">✦</span><div><h2>Kendi yapay zekânı bağla</h2><p>${W.step==='path'?'Önce yolunu seç: ücretsiz mi, ücretli mi?':W.step==='list'?(W.grp==='free'?'Ücretsiz servisler · kart istemez':'Ücretli servisler · bakiye gerekir'):KA.esc(P.n)}</p></div></div>`;
+  let body='';
+  if(W.st==='ok'){
+    body=`<div class="aiw-ok"><div class="big">✓</div><h3>Bağlandı!</h3><p>Artık yapay zekâ isteklerin kendi ${KA.esc(P.n)} hesabından çalışıyor${W.model?` (model: <b>${KA.esc(W.model)}</b>)`:''}. Bağlantı kodun sadece bu cihazda, bu tarayıcıda saklanıyor.</p><button class="btn btn-p" data-aiw="close">Harika, devam et</button></div>`;
+  }else if(W.step==='path'){
+    body=`<div class="aiw-paths">
+     <button class="aiw-path" data-aiw-grp="free"><span class="aiw-pt">Ücretsiz</span><b>İdare eder</b><p>Kart istemez. Günlük sınırları var; çoğu iş için yeterli ama bazen yavaşlayabilir ya da hata yapabilir.</p><span class="aiw-pl">${Object.values(PROV).filter(x=>x.g==='free').map(x=>x.n).join(' · ')}</span></button>
+     <button class="aiw-path paid" data-aiw-grp="paid"><span class="aiw-pt">Ücretli</span><b>Daha iyi</b><p>Kart ve küçük bir bakiye gerekir. Daha doğru Türkçe, daha az hata, sınırsıza yakın kullanım.</p><span class="aiw-pl">${Object.values(PROV).filter(x=>x.g==='paid').map(x=>x.n.replace(' · ücretli plan','').replace(' · bakiyeli','')).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')}</span></button></div>
+     <p class="aiw-hint">Kararsızsan <b>ücretsiz · Google Gemini</b> ile başla; sonra istediğin an değiştirebilirsin.</p>`;
+  }else if(W.step==='list'){
+    const L=Object.entries(PROV).filter(([k,v])=>v.g===W.grp);
+    body=`<button class="aiw-back" data-aiw="back">← Geri</button><div class="aiw-list">${L.map(([k,v])=>`<button class="aiw-card" data-aiw-prov="${k}"><div class="aiw-ch"><b>${KA.esc(v.n)}</b><span>${v.tags.map(tagHtml).join('')}</span></div><p>${KA.esc(v.good)}</p>${v.note?`<small>${KA.esc(v.note)}</small>`:''}</button>`).join('')}</div>
+     ${W.grp==='paid'?`<p class="aiw-hint"><b>$</b> ucuz · <b>$$</b> orta · <b>$$$</b> pahalı (yaklaşık maliyet düzeyi). Ücretli servislerde sağlayıcının sayfasından aylık harcama sınırı koymayı unutma.</p>`:`<p class="aiw-hint">Ücretsiz servislerin kotaları sağlayıcılar tarafından zaman zaman değiştirilir.</p>`}`;
+  }else{
+    body=`<button class="aiw-back" data-aiw="back">← Servislere dön</button>
+    <div class="aiw-sel"><div class="aiw-ch"><b>${KA.esc(P.n)}</b><span>${P.tags.map(tagHtml).join('')}</span></div><p>${KA.esc(P.good)}</p></div>
+    <ol class="aiw-steps simple">
+     <li><div class="aiw-n">1</div><div class="aiw-st"><b>Sayfayı aç</b><p>Yeni sekmede açılır; bu sekme açık kalır.</p><a class="btn btn-p" href="${P.url}" target="_blank" rel="noopener">${KA.esc(P.n.split(' · ')[0])} sayfasını aç ↗</a></div></li>
+     <li><div class="aiw-n">2</div><div class="aiw-st"><b>Kodu oluştur ve kopyala</b><p>${KA.esc(P.how)}</p>${P.note?`<p class="aiw-note">${KA.esc(P.note)}</p>`:''}</div></li>
+     <li><div class="aiw-n">3</div><div class="aiw-st"><b>Kodu buraya yapıştır</b><p>Yapıştırdığın an otomatik denenir.</p>
+      <div class="aiw-paste"><input id="aiwKey" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${KA.esc(P.ph)}"><button class="btn btn-ghost btn-sm" data-aiw="clip">Panodan yapıştır</button></div>
+      <div class="aiw-msg ${W.st}">${W.st==='test'?'<span class="spin"></span> Deneniyor…':KA.esc(W.msg)}</div>
+      <button class="btn btn-p" data-aiw="save" ${W.st==='test'?'disabled':''}>Bağla ve dene</button></div></li></ol>
+    ${P.cors===0?`<p class="aiw-hint">Bu servis tarayıcıdan doğrudan bağlantıya izin vermediği için istekler sitenin sunucusu üzerinden iletilir; kodun orada saklanmaz ve kaydedilmez.</p>`:''}`;
+  }
+  box.innerHTML=hd+why+cur+body+(W.st!=='ok'?`<div class="aiw-trust"><div><b>Neden?</b>Kendi hesabınla çalışınca sınır sende olur, site daha hızlı yanıt verir.</div><div><b>Güvenli mi?</b>Kod sadece senin cihazında saklanır. İstediğin an sağlayıcının sayfasından silebilirsin.</div><div><b>Ücret?</b>Ücretsiz yolda kart istenmez. Ücretli yolda sadece kullandığın kadar ödersin.</div></div>${c?'':`<p class="aiw-left">Şimdilik bugün ${l} / ${LIM} ücretsiz deneme hakkın var.${l?' <a href="#" data-aiw="close">Sonra bağlarım</a>':''}</p>`}`:'');
+  if(W.step==='key'&&W.st!=='ok')setTimeout(()=>{const i=document.getElementById('aiwKey');if(i&&W.kv)i.value=W.kv;i&&!matchMedia('(pointer:coarse)').matches&&!W.kv&&i.focus()},60);
 }
 async function trySave(v){
-  v=String(v||'').trim().replace(/\s+/g,'');
-  const p=detect(v);
+  v=String(v||'').trim().replace(/\s+/g,'');W.kv=v;
+  let p=W.prov;const P=PROV[p];
   if(!v){W.st='err';W.msg='Önce kodu yapıştır.';return drawW()}
-  if(!p){W.st='err';W.msg=/^AIza|^AQ\.|^gsk_/.test(v)?'Kod eksik görünüyor; tamamını kopyaladığından emin ol.':'Bu bir bağlantı kodu gibi görünmüyor. Gemini kodları "AQ." ya da "AIza", Groq kodları "gsk_" ile başlar.';return drawW()}
-  W.prov=p;W.st='test';drawW();const i=document.getElementById('aiwKey');if(i)i.value=v;
-  try{const ok=await KA.aiTest(p,v);if(!ok)throw new Error('Beklenmedik bir yanıt geldi; yine de kaydedildi.');wr(K,{prov:p,key:v,at:Date.now()});W.st='ok';drawW();chip();KA.sfx&&KA.sfx.ok&&KA.sfx.ok();const b=document.querySelector('.aiw-ok .big');if(b&&KA.confetti){const r=b.getBoundingClientRect();KA.confetti(r.left+r.width/2,r.top+r.height/2,30,Math.PI)}}
-  catch(e){W.st='err';W.msg=e.message||'Denenemedi.';drawW();const j=document.getElementById('aiwKey');if(j)j.value=v}
+  const d=detect(v);
+  if(d&&PROV[d].n.split(' ')[0]!==P.n.split(' ')[0]&&!(P.re&&P.re.test(v))){W.st='err';W.msg=`Bu kod ${PROV[d].n} koduna benziyor. Doğru servisi seçtiğinden emin ol ya da o servise geç.`;return drawW()}
+  if(v.length<20){W.st='err';W.msg='Kod eksik görünüyor; tamamını kopyaladığından emin ol.';return drawW()}
+  W.st='test';drawW();
+  try{
+    const r=await KA.aiTest(p,v);
+    if(!r.ok)throw new Error('Beklenmedik bir yanıt geldi. Kodu kontrol edip tekrar dene.');
+    wr(K,{prov:p,key:v,models:r.models||null,at:Date.now()});W.model=r.models&&r.models.q;W.st='ok';drawW();chip();
+    KA.sfx&&KA.sfx.ok&&KA.sfx.ok();const b=document.querySelector('.aiw-ok .big');if(b&&KA.confetti){const q=b.getBoundingClientRect();KA.confetti(q.left+q.width/2,q.top+q.height/2,30,Math.PI)}
+  }catch(e){W.st='err';W.msg=e.message||'Denenemedi.';drawW()}
 }
 document.addEventListener('click',async e=>{
   const t=e.target;
   if(t.closest('#kaAi')){KA.aiWizard('');return}
-  const a=t.closest('[data-aiw]');const pv=t.closest('[data-aiw-prov]');
-  if(pv){W.prov=pv.dataset.aiwProv;W.st='idle';W.msg='';drawW();return}
+  if(!W)return;
+  const g=t.closest('[data-aiw-grp]');if(g){W.grp=g.dataset.aiwGrp;W.step='list';W.st='idle';W.msg='';drawW();return}
+  const pv=t.closest('[data-aiw-prov]');if(pv){W.prov=pv.dataset.aiwProv;W.step='key';W.st='idle';W.msg='';W.kv='';drawW();return}
   if(t.classList&&t.classList.contains('aiw')){document.querySelector('.aiw')?.remove();return}
-  if(!a)return;
+  const a=t.closest('[data-aiw]');if(!a)return;
   const k=a.dataset.aiw;if(a.tagName==='A')e.preventDefault();
   if(k==='close'){document.querySelector('.aiw')?.remove();return}
-  if(k==='remove'){wr(K,null);chip();W.st='idle';W.msg='Bağlantı kaldırıldı.';drawW();return}
-  if(k==='clip'){try{const v=await navigator.clipboard.readText();const i=document.getElementById('aiwKey');if(i)i.value=v;trySave(v)}catch(err){W.st='err';W.msg='Pano okunamadı. Kutuya uzun basıp "Yapıştır"ı seç.';drawW()}return}
+  if(k==='back'){W.step=W.step==='key'?'list':'path';W.st='idle';W.msg='';drawW();return}
+  if(k==='remove'){wr(K,null);chip();W.st='idle';W.msg='';drawW();KA.toast&&KA.toast('Bağlantı kaldırıldı.');return}
+  if(k==='clip'){try{const v=await navigator.clipboard.readText();trySave(v)}catch(err){W.st='err';W.msg='Pano okunamadı. Kutuya uzun basıp "Yapıştır"ı seç.';drawW()}return}
   if(k==='save'){trySave((document.getElementById('aiwKey')||{}).value);return}
 });
-document.addEventListener('input',e=>{if(e.target.id==='aiwKey'){const v=e.target.value.trim();if(detect(v)&&W.st!=='test')trySave(v)}});
+document.addEventListener('input',e=>{if(e.target.id==='aiwKey'&&W&&W.st!=='test'){const v=e.target.value.trim();W.kv=v;const P=PROV[W.prov];if(P&&P.re&&P.re.test(v))trySave(v)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.aiw')?.remove()});
 })();
 
