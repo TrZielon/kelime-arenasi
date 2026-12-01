@@ -130,9 +130,6 @@ img{max-width:100%}
 .ka-lex-mo span{font-size:12px;background:var(--soft);border-radius:8px;padding:3px 8px;color:var(--ink2)}
 .ka-lex-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .ka-lex-act .btn{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:10px}
-.ka-lex-links{margin-top:10px;display:flex;gap:12px;font-size:12.5px;font-weight:700}
-.ka-lex-links a{color:var(--mut);text-decoration:none}
-.ka-lex-links a:hover{color:var(--p)}
 .ka-lex .ka-icon-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px}
 @media (max-width:640px){.ka-lex{left:0!important;right:0;top:auto!important;bottom:0;width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
 

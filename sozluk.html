@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sözlük · Pharos</title>
-<meta name="description" content="İngilizce-Türkçe bağlam sözlüğü ve Cambridge İngilizce açıklamaları: anlamlar, cümle içinde örnekler, eş anlamlılar, kalıplar ve kelime ailesi.">
+<meta name="description" content="İngilizce-Türkçe bağlam sözlüğü ve sade İngilizce açıklamalar: anlamlar, cümle içinde örnekler, eş anlamlılar, kalıplar ve kelime ailesi.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=39">
+<link rel="stylesheet" href="ortak.css?v=40">
 <style>
 .dhead{padding:26px 28px 22px;background:linear-gradient(150deg,var(--card),var(--card2))}
 .dhead h1{font-size:clamp(28px,4vw,40px);margin:6px 0 4px}
@@ -100,23 +100,23 @@
 </head>
 <body>
 <main class="ka-wrap" id="main">
-  <section class="card dhead"><span class="eyebrow">Sözlük</span><h1>Kelimeyi bağlamıyla öğren</h1><p>İngilizce ya da Türkçe bir kelime veya kalıp yaz: Türkçe anlamları, Cambridge'in İngilizce açıklamalarını, gerçek cümlelerde nasıl kullanıldığını, eş anlamlılarını ve kalıplarını gör.</p>
+  <section class="card dhead"><span class="eyebrow">Sözlük</span><h1>Kelimeyi bağlamıyla öğren</h1><p>İngilizce ya da Türkçe bir kelime veya kalıp yaz: Türkçe anlamları, sade İngilizce açıklamalarını, gerçek cümlelerde nasıl kullanıldığını, eş anlamlılarını ve kalıplarını gör.</p>
     <form class="sbar" id="sf" autocomplete="off"><label class="sbox"><span id="sic"></span><input id="q" placeholder="Örnek: undermine, take into account, gözetim" autocapitalize="off" spellcheck="false" aria-label="Aranacak kelime"></label>
       <div class="dir" role="group" aria-label="Yön"><button type="button" data-dir="auto" class="on">Otomatik</button><button type="button" data-dir="en">EN → TR</button><button type="button" data-dir="tr">TR → EN</button></div>
       <button class="btn btn-p btn-lg" id="go">Ara</button></form>
     <div class="recent" id="rec"></div></section>
   <div id="out"></div>
 </main>
-<script src="firebase-config.js?v=39"></script><script src="ortak.js?v=39"></script>
+<script src="firebase-config.js?v=40"></script><script src="ortak.js?v=40"></script>
 <script>
 (function(){
 'use strict';
 const {$,esc}=KA;const ic=KA.ic;
-let DIR='auto',SEQ=0,LAST=null,LANG=KA.store.raw('ka_dict_lang','tr')==='en'?'en':'tr',DEFW='';
+let DIR='auto',SEQ=0,LAST=null,LANG=KA.store.raw('ka_dict_lang','tr')==='en'?'en':'tr',DEFW='',DEFPEND='';
 const CACHE=KA.store.get('ka_dict',{})||{};
 const saveCache=()=>{const k=Object.keys(CACHE);if(k.length>300)k.sort((a,b)=>CACHE[a].t-CACHE[b].t).slice(0,k.length-250).forEach(x=>delete CACHE[x]);KA.store.set('ka_dict',CACHE)};
 let REC=KA.store.get('ka_dict_rec',[])||[];
-const SYS=`Sen Reverso ve Cambridge tarzında çalışan, BUEPT düzeyindeki öğrenciler için İngilizce-Türkçe bağlam sözlüğü yazarısın. Girdide bir kelime ya da kalıp ve arama yönü var. Doğru, güncel ve doğal dil kullan; uydurma anlam ya da örnek yazma.
+const SYS=`Sen BUEPT düzeyindeki öğrenciler için İngilizce-Türkçe bağlam sözlüğü yazarısın. Girdide bir kelime ya da kalıp ve arama yönü var. Doğru, güncel ve doğal dil kullan; uydurma anlam ya da örnek yazma.
 YALNIZCA geçerli JSON döndür:
 {"yon":"en-tr" ya da "tr-en","kelime":"aranan ifadenin sözlük biçimi","ipa":"İngilizce kelimenin IPA okunuşu (TR→EN aramada en yaygın karşılığın okunuşu)","tur":"isim / fiil / sıfat / zarf / kalıp","anlamlar":[{"karsilik":"hedef dildeki karşılık","tur":"kelime türü","not":"hangi bağlamda kullanıldığını anlatan kısa Türkçe açıklama"}],"ornekler":[{"en":"İngilizce cümle","tr":"doğal Türkçe çevirisi","en_vurgu":"İngilizce cümlede kelimenin geçtiği biçim, birebir","tr_vurgu":"Türkçe cümlede karşılığın geçtiği biçim, birebir"}],"es":["İngilizce eş anlamlılar"],"zit":["İngilizce zıt anlamlılar"],"kaliplar":[{"en":"sık kullanılan İngilizce kalıp ya da eşdizimlilik","tr":"Türkçesi"}],"aile":[{"en":"aynı kökten kelime","tur":"tür","tr":"Türkçesi"}]}
 Sayılar: anlamlar 2-6 (en yaygından aza), ornekler 7 (farklı anlamları ve akademik, haber ve günlük kullanımı kapsasın, 10-24 kelime), es en fazla 6, zit en fazla 4, kaliplar 3-6, aile en fazla 5. Yoksa boş dizi. Arama yanlış yazılmışsa doğru biçimini "kelime" alanına yaz.`;
@@ -136,19 +136,17 @@ async function search(raw,dirOverride){
   const r=await KA.askJ(SYS,`ARAMA: ${q}\nYÖN: ${dir==='tr'?'Türkçe → İngilizce':'İngilizce → Türkçe'}`,{tier:'quick',ms:45000});
   if(my!==SEQ)return;
   const d=r.json;
-  if(!d||!Array.isArray(d.anlamlar)||!d.anlamlar.length){$('#out').innerHTML=`<div class="card empty"><h2 style="margin:0 0 6px">Sonuç getirilemedi</h2><p class="mut">${esc(r.err||'Bu ifade için anlam bulunamadı.')}</p><div class="row" style="justify-content:center"><button class="btn btn-p" data-retry="${esc(q)}">${ic('reset')}Tekrar dene</button><a class="btn btn-ghost" target="_blank" rel="noopener" href="${rev(q,dir)}">Reverso Context'te ara</a></div></div>`;return}
+  if(!d||!Array.isArray(d.anlamlar)||!d.anlamlar.length){$('#out').innerHTML=`<div class="card empty"><h2 style="margin:0 0 6px">Sonuç getirilemedi</h2><p class="mut">${esc(r.err||'Bu ifade için anlam bulunamadı.')}</p><div class="row" style="justify-content:center"><button class="btn btn-p" data-retry="${esc(q)}">${ic('reset')}Tekrar dene</button></div></div>`;return}
   d.yon=d.yon||(dir==='tr'?'tr-en':'en-tr');
   CACHE[key]={d,t:Date.now()};saveCache();render(d,q);
 }
-const enc=s=>encodeURIComponent(String(s).trim().toLowerCase());
-const rev=(q,dir)=>`https://context.reverso.net/ceviri/${dir==='tr'?'turkce-ingilizce':'ingilizce-turkce'}/${enc(q)}`;
 function render(d,q){
   LAST=d;const en=d.yon!=='tr-en',head=d.kelime||q,enWord=en?head:((d.anlamlar[0]||{}).karsilik||'');
   const L=(a,n)=>(Array.isArray(a)?a:[]).filter(Boolean).slice(0,n);
   $('#out').innerHTML=`<div class="res"><section class="card wcard">
     <div class="wtop"><div><h2>${esc(head)}</h2><div class="wmeta">${d.ipa?`<span class="ipa">/${esc(String(d.ipa).replace(/^\/|\/$/g,''))}/</span>`:''}${d.tur?`<span class="tag">${esc(d.tur)}</span>`:''}<span>${en?'İngilizce → Türkçe':'Türkçe → İngilizce'}</span></div></div>
       <div class="acts"><button class="btn btn-ghost btn-sm" data-say="${esc(enWord)}">${ic('sound')}Dinle</button>${enWord?`<button class="btn btn-ghost btn-sm" data-add>${ic('plus')}Listeme ekle</button>`:''}</div></div>
-    ${enWord?`<div class="lang" role="tablist" aria-label="Açıklama dili"><button type="button" role="tab" data-lang="tr" class="${LANG==='tr'?'on':''}">Türkçe anlamlar</button><button type="button" role="tab" data-lang="en" class="${LANG==='en'?'on':''}">İngilizce açıklama <small>· Cambridge</small></button></div>`:''}
+    ${enWord?`<div class="lang" role="tablist" aria-label="Açıklama dili"><button type="button" role="tab" data-lang="tr" class="${LANG==='tr'?'on':''}">Türkçe anlamlar</button><button type="button" role="tab" data-lang="en" class="${LANG==='en'?'on':''}">İngilizce açıklama</button></div>`:''}
     <div id="defs" class="defs" ${LANG==='en'&&enWord?'':'hidden'}></div>
     <div class="senses" id="trs" ${LANG==='en'&&enWord?'hidden':''}>${L(d.anlamlar,6).map((s,i)=>`<div class="sense"><span class="n">${i+1}</span><div><b>${esc(s.karsilik||'')}</b>${s.tur?`<span class="tg">${esc(s.tur)}</span>`:''}${s.not?`<span class="nt">${esc(s.not)}</span>`:''}</div>${!en&&s.karsilik?`<button class="ka-icon-btn" data-say="${esc(s.karsilik)}" aria-label="Dinle" style="margin-left:auto;width:32px;height:32px">${ic('sound')}</button>`:''}</div>`).join('')}</div>
     ${L(d.ornekler,8).length?`<div class="sec"><h3>Bağlam içinde örnekler</h3>${L(d.ornekler,8).map(o=>`<div class="ex"><div>${mark(o.en,o.en_vurgu)}<button class="say" data-say="${esc(o.en)}" aria-label="Cümleyi dinle">${ic('sound')}</button></div><div>${mark(o.tr,o.tr_vurgu)}</div></div>`).join('')}</div>`:''}
@@ -157,29 +155,26 @@ function render(d,q){
     ${L(d.es,6).length||L(d.zit,4).length?`<div class="card">${L(d.es,6).length?`<h3 class="eyebrow" style="margin:0 0 8px">Eş anlamlılar</h3><div class="chips">${L(d.es,6).map(w=>`<button data-q="${esc(w)}" data-d="en">${esc(w)}</button>`).join('')}</div>`:''}${L(d.zit,4).length?`<h3 class="eyebrow" style="margin:14px 0 8px">Zıt anlamlılar</h3><div class="chips">${L(d.zit,4).map(w=>`<button data-q="${esc(w)}" data-d="en">${esc(w)}</button>`).join('')}</div>`:''}</div>`:''}
     ${L(d.kaliplar,6).length?`<div class="card"><h3 class="eyebrow" style="margin:0 0 4px">Kalıplar ve eşdizimler</h3>${L(d.kaliplar,6).map(k=>`<div class="kal"><b>${esc(k.en)}</b><span>${esc(k.tr)}</span></div>`).join('')}</div>`:''}
     ${L(d.aile,5).length?`<div class="card"><h3 class="eyebrow" style="margin:0 0 4px">Kelime ailesi</h3>${L(d.aile,5).map(k=>`<div class="kal"><b><a href="#" data-q="${esc(k.en)}" data-d="en" style="color:inherit">${esc(k.en)}</a> <span class="mut" style="font-weight:600;font-size:12.5px">${esc(k.tur||'')}</span></b><span>${esc(k.tr||'')}</span></div>`).join('')}</div>`:''}
-    <div class="card"><h3 class="eyebrow" style="margin:0 0 10px">Başka sözlüklerde aç</h3><div class="ext"><a target="_blank" rel="noopener" href="${rev(head,en?'en':'tr')}">Reverso Context ${ic('arrow')}</a>${en?`<a target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-turkish/${enc(head).replace(/%20/g,'-')}">Cambridge Dictionary ${ic('arrow')}</a><a target="_blank" rel="noopener" href="https://www.oxfordlearnersdictionaries.com/search/english/?q=${enc(head)}">Oxford Learner's ${ic('arrow')}</a>`:''}</div></div>
   </aside></div>`;
-  if(enWord)loadDefs(enWord);
+  DEFPEND=enWord||'';if(enWord&&LANG==='en')loadDefs(enWord);
 }
-const DEFSYS=`Sen Cambridge Learner's Dictionary tarzında İngilizce tanım yazan bir sözlük yazarısın. Verilen İngilizce kelime ya da kalıp için öğrencinin anlayacağı sade İngilizceyle tanımlar yaz. Her anlam için CEFR düzeyi ve 1-2 doğal örnek cümle ver. Uydurma anlam yazma.
+const DEFSYS=`Sen öğrenci sözlükleri için sade İngilizce tanımlar yazan bir sözlük yazarısın. Tanımları kendi cümlelerinle yaz; hiçbir sözlükten alıntı yapma. Verilen İngilizce kelime ya da kalıp için öğrencinin anlayacağı sade İngilizceyle tanımlar yaz. Her anlam için CEFR düzeyi ve 1-2 doğal örnek cümle ver. Uydurma anlam yazma.
 YALNIZCA geçerli JSON döndür: {"entries":[{"hw":"kelime","pos":"noun / verb / adjective / adverb / phrasal verb / idiom","ipa":"IPA","senses":[{"gw":"KISA ANLAM BAŞLIĞI (büyük harf, İngilizce)","lvl":"A1-C2","def":"English definition","ex":["example sentence"]}]}]}
 Anlam sayısı 2-6, en yaygından aza.`;
 async function loadDefs(w){
   const box=$('#defs');if(!box)return;
-  const k='def:'+w.toLowerCase().trim();DEFW=w;
+  const k='def2:'+w.toLowerCase().trim();DEFW=w;
   if(CACHE[k])return drawDefs(CACHE[k].d,w);
-  box.innerHTML=`<div class="mut"><span class="ka-spin"></span> Cambridge açıklamaları getiriliyor…</div>${'<div class="skel"></div>'.repeat(3)}`;
+  box.innerHTML=`<div class="mut"><span class="ka-spin"></span> İngilizce açıklamalar yazılıyor…</div>${'<div class="skel"></div>'.repeat(3)}`;
   let d=null;
-  if(/^[a-z][a-z' -]*$/i.test(w.trim())&&location.protocol!=='file:'){try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);const r=await fetch('api/define?w='+encodeURIComponent(w.trim()),{signal:ac.signal});clearTimeout(tm);if(r.ok){const j=await r.json();if(j&&Array.isArray(j.entries)&&j.entries.length)d=j}}catch(e){}}
   if(!d){const r=await KA.askJ(DEFSYS,'KELİME: '+w,{tier:'quick',ms:30000});if(r.json&&Array.isArray(r.json.entries)&&r.json.entries.length)d={src:'ai',entries:r.json.entries}}
   if(DEFW!==w||!$('#defs'))return;
-  if(!d){$('#defs').innerHTML=`<div class="mut">İngilizce açıklama getirilemedi. <a target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${enc(w).replace(/%20/g,'-')}">Cambridge'te aç</a></div>`;return}
+  if(!d){$('#defs').innerHTML=`<div class="mut">İngilizce açıklama şu an yazılamadı. <a href="#" data-defre="${esc(w)}">Tekrar dene</a></div>`;return}
   CACHE[k]={d,t:Date.now()};saveCache();drawDefs(d,w);
 }
 function drawDefs(d,w){
   const box=$('#defs');if(!box)return;
-  const camUrl=`https://dictionary.cambridge.org/dictionary/english/${enc(w).replace(/%20/g,'-')}`;
-  const src=d.src==='cambridge'?`Kaynak: <a target="_blank" rel="noopener" href="${esc(d.url||camUrl)}">Cambridge Dictionary</a>`:d.src==='wiktionary'?`Cambridge'e şu an ulaşılamadı · Kaynak: <a target="_blank" rel="noopener" href="${esc(d.url||'')}">Wiktionary</a> · <a target="_blank" rel="noopener" href="${camUrl}">Cambridge'te aç</a>`:`Cambridge'e şu an ulaşılamadı, açıklamalar yapay zekâyla yazıldı · <a target="_blank" rel="noopener" href="${camUrl}">Cambridge'te aç</a>`;
+  const src='Açıklamalar yapay zekâ tarafından yazıldı; nadiren hata olabilir.';
   let n=0;
   box.innerHTML=(d.entries||[]).slice(0,5).map(e=>`<div class="dent"><h4><b>${esc(e.hw||w)}</b>${e.pos?`<i>${esc(e.pos)}</i>`:''}${e.ipa?`<span class="ipa">/${esc(String(e.ipa).replace(/^\/|\/$/g,''))}/</span>`:''}</h4>${(e.senses||[]).slice(0,10).map(s=>`<div class="dsn"><span class="n">${++n}</span><div class="df">${s.lvl?`<span class="lv">${esc(s.lvl)}</span>`:''}${s.gw?`<span class="gw">${esc(String(s.gw).toUpperCase())}</span>`:''}${KA.tokens(s.def||'')}</div>${(s.ex||[]).length?`<ul>${s.ex.slice(0,3).map(x=>`<li>${KA.tokens(x)}<button class="say" data-say="${esc(x)}" aria-label="Örneği dinle">${ic('sound')}</button></li>`).join('')}</ul>`:''}</div>`).join('')}</div>`).join('')+`<div class="dsrc">${src}</div><p class="mut" style="font-size:12.5px;margin:0">Açıklamadaki bir kelimeye dokunarak onu da arayabilirsin.</p>`;
 }
@@ -187,7 +182,8 @@ $('#sic').innerHTML=ic('search');
 $('#sf').onsubmit=e=>{e.preventDefault();search($('#q').value)};
 document.addEventListener('click',e=>{
   const t=e.target;
-  const lg=t.closest('[data-lang]');if(lg){LANG=lg.dataset.lang;KA.store.set('ka_dict_lang',LANG);document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b===lg));const a=$('#defs'),b=$('#trs');if(a)a.hidden=LANG!=='en';if(b)b.hidden=LANG==='en';return}
+  const lg=t.closest('[data-lang]');if(lg){LANG=lg.dataset.lang;KA.store.set('ka_dict_lang',LANG);document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b===lg));const a=$('#defs'),b=$('#trs');if(a)a.hidden=LANG!=='en';if(b)b.hidden=LANG==='en';if(LANG==='en'&&DEFPEND&&DEFW!==DEFPEND)loadDefs(DEFPEND);return}
+  const dr0=t.closest('[data-defre]');if(dr0){e.preventDefault();DEFW='';loadDefs(dr0.dataset.defre);return}
   const tk=t.closest('#defs .tk');if(tk){search(tk.dataset.w,'en');scrollTo({top:0,behavior:'smooth'});return}
   const dr=t.closest('[data-dir]');if(dr){DIR=dr.dataset.dir;document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('on',b===dr));return}
   const q=t.closest('[data-q]');if(q){e.preventDefault();search(q.dataset.q,q.dataset.d);scrollTo({top:0,behavior:'smooth'});return}

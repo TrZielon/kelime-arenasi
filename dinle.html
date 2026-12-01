@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=39">
+<link rel="stylesheet" href="ortak.css?v=40">
 <style>
 .dhero{padding:26px 28px 24px;background:linear-gradient(150deg,var(--card),var(--card2))}
 .dhero h1{font-size:clamp(28px,4vw,40px);margin:6px 0 4px}
@@ -165,36 +165,16 @@ body[data-long="1"] .side{position:sticky;top:84px}
 .ra .good{color:var(--ok)}.ra .no{color:var(--bad)}
 .rq blockquote{margin:8px 0 0 38px;padding:8px 12px;border-left:3px solid var(--line2);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;color:var(--ink2);font-style:italic;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rq blockquote .btn{font-style:normal}
-.tstamp{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:800;font-size:12.5px;color:var(--p);background:var(--card);border-radius:8px;padding:2px 8px}
-.tstamp svg{width:12px;height:12px}
 .sh{font-family:inherit;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
 .vchips{display:flex;gap:6px;flex-wrap:wrap}
 .vchips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 11px;font-size:13.5px;color:var(--ink2)}
 .vchips button span svg{width:14px;height:14px;color:var(--p)}
 .vchips button.done{border-color:var(--ok);color:var(--ok)}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.talk{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;padding:0;color:var(--ink);transition:transform .15s,border-color .15s}
-.talk:hover{transform:translateY(-2px);border-color:var(--line2)}
-.tth{height:84px;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;color:#fff}
-.tth b{background:#e62b1e;padding:2px 7px;border-radius:5px;font-size:12px;letter-spacing:.04em}
-.tth i{font-style:normal;font-size:12px;font-weight:800;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
-.t0{background:linear-gradient(135deg,#0f766e,#14b8a6)}.t1{background:linear-gradient(135deg,#7c3aed,#c084fc)}.t2{background:linear-gradient(135deg,#b45309,#f59e0b)}.t3{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}.t4{background:linear-gradient(135deg,#be123c,#fb7185)}.t5{background:linear-gradient(135deg,#334155,#64748b)}
-.ttb{padding:10px 12px 12px;display:grid;gap:3px}
-.ttb b{font-size:14.5px;line-height:1.3}
-.ttb>span{font-size:13px;color:var(--mut);font-weight:600}
-.tmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
-.tmeta em{font-style:normal;font-size:12px;font-weight:800;background:var(--soft);color:var(--ink2);padding:2px 7px;border-radius:6px}
-.tmeta em.sc{background:var(--ok-soft);color:var(--ok)}
-.sbar2{display:flex;gap:8px}.sbar2 input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);padding:0 12px;font-size:14.5px;outline:0}
-.video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111;margin-top:14px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:20px;background:radial-gradient(circle at 30% 20%,#3b3b3b,#111)}
-.vph b{background:#e62b1e;padding:4px 10px;border-radius:6px;font-size:20px;letter-spacing:.05em}.vph span{font-size:20px;font-weight:800}.vph i{font-size:13px;opacity:.75}
-.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-.tst{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink2)}.tst.ok{color:var(--ok)}.tst.bad{color:var(--bad)}.tst svg{width:18px;height:18px}
 @media (max-width:900px){body[data-long="1"] .lay{grid-template-columns:1fr}body[data-long="1"] .side{position:static}.notes{min-height:200px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}.mode .nw{display:block;margin:4px auto 0;width:max-content}}
 @media (max-width:600px){.player{gap:12px;padding:12px}.player .bigplay{width:64px;height:64px;flex-basis:64px}.qq{padding:12px;gap:10px}.ra,.rq blockquote{padding-left:0;margin-left:0}.rtop h2{font-size:34px}.tgrid{grid-template-columns:1fr 1fr}.tth{height:64px}.ttb b{font-size:13.5px}}
 @media (max-width:600px){.modes{display:flex!important;overflow-x:auto;gap:8px;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:none}.modes::-webkit-scrollbar{display:none}.mode{flex:0 0 96px;scroll-snap-align:start;padding:10px 8px!important;font-size:13px}.mode b{font-size:12.5px;line-height:1.25}.mode .nw{font-size:11px}}
+.spk{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--p)}
+.spk.b{color:var(--acc-tx)}
 </style>
 </head>
 <body>
@@ -211,7 +191,7 @@ body[data-long="1"] .side{position:sticky;top:84px}
     <aside class="card side" id="side"></aside>
   </div>
 </main>
-<script src="firebase-config.js?v=39"></script><script src="ortak.js?v=39"></script>
+<script src="firebase-config.js?v=40"></script><script src="ortak.js?v=40"></script>
 <script>
 (function(){
 'use strict';
@@ -237,7 +217,7 @@ const PAIRS=[
 ].map(([a,b,ipa,tip])=>({a,b,ipa,tip}));
 
 /* ---------- Durum ---------- */
-const CFG=Object.assign({mode:'dict',unit:'word',src:'',rate:1},KA.store.get('ka_dinle',{})||{});if(!['dict','speak','pairs','nums','lec','ted'].includes(CFG.mode))CFG.mode='dict';
+const CFG=Object.assign({mode:'dict',unit:'word',src:'',rate:1},KA.store.get('ka_dinle',{})||{});if(CFG.mode==='ted')CFG.mode='conv';if(!['dict','speak','pairs','nums','lec','conv'].includes(CFG.mode))CFG.mode='dict';
 const save=()=>KA.store.set('ka_dinle',CFG);
 const ROUND=10;
 let SES=null,REC=null,MR=null,ownUrl='';
@@ -253,7 +233,7 @@ function srcItems(){
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function newSession(again){
   let list;
-  if(CFG.mode==='lec'||CFG.mode==='ted'){SES=null;return draw()}
+  if(CFG.mode==='lec'||CFG.mode==='conv'){SES=null;return draw()}
   stopPlayer();
   if(CFG.mode==='nums')list=Array.from({length:ROUND},(_,i)=>NUMGEN[(i+Math.floor(Math.random()*NUMGEN.length))%NUMGEN.length]());
   else if(CFG.mode==='pairs')list=shuffle(PAIRS).slice(0,ROUND).map(p=>({...p,ans:Math.random()<.5?p.a:p.b}));
@@ -294,7 +274,7 @@ function wordAlign(heard,target){
   return {html:T.map((w,k)=>`<span class="wd ${ok[k]?'g':'r'}">${esc(w)}</span>`).join(' '),score:ok.filter((v,k)=>v&&Tn[k]).length/cnt};
 }
 /* ---------- Çizim ---------- */
-const MODES=[['dict','Dinle ve yaz',"Sesi duy, kelimeyi ya da cümleyi yaz",I.pen],['speak','Sesli oku','Kelimeyi söyle, telaffuz puanını gör',I.mic],['pairs','Ses ayrımı','ship mi sheep mi? Benzer sesleri ayırt et',I.pairs],['nums','Sayılar','Yıl, fiyat, saat, tarih ve isim diktesi',I.hash,1],['lec','Ders salonu','BUEPT gibi ders dinle, not al, soruları çöz',I.lec,1],['ted','Video salonu','TED konuşması izle, konuşmaya özel quiz',I.vid,1],['kon','Konuşma koçu','Yapay zekâyla konuş: IELTS tarzı sınav ya da sohbet','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg>',1]];
+const MODES=[['dict','Dinle ve yaz',"Sesi duy, kelimeyi ya da cümleyi yaz",I.pen],['speak','Sesli oku','Kelimeyi söyle, telaffuz puanını gör',I.mic],['pairs','Ses ayrımı','ship mi sheep mi? Benzer sesleri ayırt et',I.pairs],['nums','Sayılar','Yıl, fiyat, saat, tarih ve isim diktesi',I.hash,1],['lec','Ders salonu','BUEPT gibi ders dinle, not al, soruları çöz',I.lec,1],['conv','Kampüs sohbeti','Öğrenci ve hocanın konuşmasını dinle, soruları çöz','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a5 5 0 0 0-10 0c0 1.2.4 2.3 1.1 3.1L4 15l3-1a5 5 0 0 0 7-5z"/><path d="M10 15.5A5 5 0 0 0 19 18l1 2.5-2.9-1A5 5 0 0 1 15 10"/></svg>',1],['kon','Konuşma koçu','Yapay zekâyla konuş: IELTS tarzı sınav ya da sohbet','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg>',1]];
 function drawTop(){
   $('#modes').innerHTML=MODES.map(([k,t,d,svg,nw])=>`<button type="button" class="mode ${CFG.mode===k?'on':''}" data-dm="${k}"><span class="mi">${svg}</span><div><b>${t}${nw?'<em class="nw">Yeni</em>':''}</b><span>${d}</span></div></button>`).join('');
   const ps=packs();
@@ -313,9 +293,8 @@ function cur(){return SES.list[SES.i]}
 function say(t,r){KA.speak(t,(r||1)*CFG.rate)}
 function draw(){
   drawTop();
-  document.body.dataset.long=(CFG.mode==='lec'||CFG.mode==='ted')?'1':'';
-  if(CFG.mode==='lec')return drawLec();
-  if(CFG.mode==='ted')return drawTed();
+  document.body.dataset.long=(CFG.mode==='lec'||CFG.mode==='conv')?'1':'';
+  if(CFG.mode==='lec'||CFG.mode==='conv')return drawLec();
   drawSide();
   $('#bar').style.width=(SES?Math.round(SES.i/SES.list.length*100):0)+'%';
   if(SES.done)return drawEnd();
@@ -526,6 +505,47 @@ qs:[
 {type:'mc',q:'What is the main point of the lecture?',opts:['Some people have naturally weak memories','The timing of study matters as much as the amount','Nonsense syllables are the best way to study','Forgetting can be completely prevented'],a:1,p:6,kanit:'the timing of your study matters as much as the amount'},
 {type:'gap',q:"Next week's topic: how ____ affects memory",a:'sleep',alt:[],p:6,kanit:"Next week, we'll look at how sleep affects memory."}],
 vocab:[{en:'interference',tr:'karışma, girişim'},{en:'retrieve',tr:'(bilgiyi) geri çağırmak'},{en:'considerably',tr:'önemli ölçüde'},{en:'level off',tr:'dengelenmek, yatay seyretmek'},{en:'convincing',tr:'ikna edici'},{en:'nonsense',tr:'anlamsız'}]};
+const CONVSYS=`You write ORIGINAL listening tasks in the style of the TOEFL iBT "Listen to a Conversation" task and IELTS Listening Section 3, for B2-C1 university prep students.
+Write a natural campus conversation between two speakers: A = a student, B = a professor, academic advisor or another student (choose what fits). Topic: a realistic academic situation within the given topic area (choosing a research topic, a problem with an assignment, understanding a concept from class, planning a group project, a lab or library issue).
+Conversation rules: spoken style (fillers like "Well," "Actually," "I see," "Right."), a clear reason for the conversation in the first two turns, at least one explanation of an academic idea, one change of plan or suggestion, one implied meaning (something not said directly), one number, date or name, and a clear outcome at the end. Each turn is 15-70 words. Speaker A always starts. Facts must be accurate and general; do not invent precise statistics.
+Questions: exactly 10, in conversation order: 7 multiple choice ("mc", 4 options, one correct, plausible distractors) covering why the student came, main topic, details, the speaker's attitude or implied meaning, what the speaker will do next; 3 note-completion gaps ("gap": a note-style sentence with ____ whose answer is 1-3 words said in the conversation). For each question give "p" (0-based turn index) and "kanit" (exact short quote that proves the answer).
+Also give 6 useful words from the conversation with Turkish meanings.
+Return ONLY JSON: {"title":"short English title","topic":"Turkish topic label","names":{"A":"first name","B":"Professor Surname or first name"},"turns":[{"s":"A","t":"..."},{"s":"B","t":"..."}],"qs":[{"type":"mc","q":"...","opts":["...","...","...","..."],"a":0,"p":0,"kanit":"..."},{"type":"gap","q":"... ____ ...","a":"answer","alt":[],"p":3,"kanit":"..."}],"vocab":[{"en":"...","tr":"..."}]}`;
+function convNorm(j){
+  if(!j||!Array.isArray(j.turns))return null;
+  const T=j.turns.filter(x=>x&&typeof x.t==='string'&&x.t.trim().length>3).map(x=>({s:String(x.s||'A').toUpperCase()==='B'?'B':'A',t:x.t.trim()}));
+  if(T.length<6||!Array.isArray(j.qs))return null;
+  const qs=j.qs.filter(q=>q&&q.q&&(q.type==='gap'?q.a:Array.isArray(q.opts)&&q.opts.length>=2&&q.a>=0&&q.a<q.opts.length)).slice(0,10);
+  if(qs.length<5)return null;
+  const nm=j.names||{};
+  return {fmt:'conv',title:String(j.title||'Campus conversation'),topic:String(j.topic||''),names:{A:String(nm.A||'Student'),B:String(nm.B||'Professor')},paras:T.map(x=>x.t),sp:T.map(x=>x.s),qs,vocab:Array.isArray(j.vocab)?j.vocab.filter(v=>v&&v.en&&v.tr).slice(0,8):[]};
+}
+const spk=(d,k)=>d&&d.sp?`<b class="spk ${d.sp[k]==='B'?'b':''}">${esc(d.names[d.sp[k]]||d.sp[k])}:</b> `:'';
+const SAMPLE_CONV={fmt:'conv',title:'Choosing a topic for the research paper',topic:'Eğitim',names:{A:'Deniz',B:'Professor Ward'},sp:['A','B','A','B','A','B','A','B','A','B','A','B'],paras:[
+"Hi, Professor Ward. Do you have a minute? I wanted to ask about the research paper. I'm a bit stuck on choosing a topic.",
+"Of course, Deniz, come in. The proposal is due next Friday, the twelfth, so this is a good time. What have you been thinking about so far?",
+"Well, I'm interested in how students use their phones while studying. I was going to write about whether social media is bad for students in general.",
+"I see. It's an interesting area, but 'bad for students in general' is a huge question. You'd need a whole book for that. A good paper usually asks something much narrower.",
+"Right, that's what I was worried about. So how do I make it narrower?",
+"Think about one specific behaviour and one specific result. For example, instead of 'social media', you could look at notifications, the little alerts that interrupt you, and instead of 'bad', you could look at reading comprehension.",
+"Oh, so something like: do phone notifications affect how well students understand what they read?",
+"Exactly. And that's a question you can actually investigate. You could even run a small experiment: two groups read the same text, one with the phone on the desk and one with the phone in another room.",
+"That sounds fun, actually. But wouldn't I need a lot of people for that? I only know maybe twenty students in my dorm.",
+"Twenty is fine for a course paper, as long as you mention it as a limitation. Just don't claim your results prove anything for every student in the world.",
+"Got it. So I should write the proposal around the notification question and include a short section about the sample size.",
+"That's the idea. And before you start, have a look at the chapter on attention we covered in week three. It'll give you some useful background, and you'll see why I keep saying that 'narrow is better'."],
+qs:[
+{type:'mc',q:'Why does the student go to see the professor?',opts:['To ask for more time for the proposal','To get help choosing a research topic','To complain about a grade','To ask about the reading for week three'],a:1,p:0,kanit:"I'm a bit stuck on choosing a topic."},
+{type:'gap',q:'Proposal deadline: Friday the ____',a:'twelfth',alt:['12th','12'],p:1,kanit:'The proposal is due next Friday, the twelfth'},
+{type:'mc',q:"What is the professor's opinion of the student's first idea?",opts:['It is too narrow','It is too broad','It has already been studied too much','It is not related to the course'],a:1,p:3,kanit:"'bad for students in general' is a huge question. You'd need a whole book for that."},
+{type:'mc',q:'What does the professor suggest the student focus on?',opts:['The amount of time students spend online','One behaviour and one specific result','Students who do not use social media','How phones affect sleep'],a:1,p:5,kanit:'Think about one specific behaviour and one specific result.'},
+{type:'gap',q:'Focus: phone ____ and reading comprehension',a:'notifications',alt:['notification','alerts'],p:6,kanit:'do phone notifications affect how well students understand what they read?'},
+{type:'mc',q:'In the suggested experiment, what is the difference between the two groups?',opts:['They read different texts','They read at different times of day','Where their phone is while they read','How many notifications they receive'],a:2,p:7,kanit:'one with the phone on the desk and one with the phone in another room'},
+{type:'mc',q:'Why does the student mention the students in his dorm?',opts:['He is worried his sample is too small','He wants to work in a group','He thinks they use their phones too much','He wants to interview them about the topic'],a:0,p:8,kanit:"wouldn't I need a lot of people for that? I only know maybe twenty students in my dorm."},
+{type:'gap',q:'Small sample: mention it as a ____',a:'limitation',alt:['limit'],p:9,kanit:'Twenty is fine for a course paper, as long as you mention it as a limitation.'},
+{type:'mc',q:'What does the professor imply about the results of the experiment?',opts:['They will probably be wrong','They should not be generalised to all students','They should be published','They will prove that phones are harmful'],a:1,p:9,kanit:"Just don't claim your results prove anything for every student in the world."},
+{type:'mc',q:'What will the student probably do next?',opts:['Interview the professor','Read the chapter on attention','Change his topic to sleep','Ask for a different deadline'],a:1,p:11,kanit:'have a look at the chapter on attention we covered in week three'}],
+vocab:[{en:'proposal',tr:'öneri, proje önerisi'},{en:'narrow',tr:'dar, sınırlı'},{en:'investigate',tr:'araştırmak'},{en:'limitation',tr:'sınırlılık'},{en:'reading comprehension',tr:'okuduğunu anlama'},{en:'background',tr:'arka plan bilgisi'}]};
 let LEC={phase:'setup',topic:9,len:'short',exam:true};
 const PL={tok:0,on:false,i:0,heard:new Set(),done:false};
 const lecHist=()=>KA.store.get('ka_ders',[])||[];
@@ -539,13 +559,14 @@ async function playFrom(i,paras,draw){
   for(let k=i;k<paras.length;k++){
     if(tok!==PL.tok)return;PL.i=k;draw();
     KA.ttsWarm(paras[k+1]);
-    await KA.speakP(paras[k],CFG.rate);
+    const sp=LEC.data&&LEC.data.sp;await KA.speakP(paras[k],CFG.rate,{alt:!!(sp&&sp[k]==='B')});
     if(tok!==PL.tok)return;PL.heard.add(k);
     await new Promise(r=>setTimeout(r,700));
   }
   if(tok!==PL.tok)return;PL.on=false;PL.done=true;draw();
 }
 function drawLec(){
+  const f=CFG.mode==='conv'?'conv':'lec';if(LEC.fmt!==f){stopPlayer();LEC.fmt=f;LEC.phase='setup';LEC.data=null}
   $('#bar').style.width=({setup:0,listen:33,quiz:66,result:100})[LEC.phase]+'%';
   if(LEC.phase==='setup')return lecSetup();
   if(LEC.phase==='listen')return lecListen();
@@ -554,22 +575,27 @@ function drawLec(){
 }
 function stepsHTML(n,v){return `<div class="steps">${[v?'İzle ve not al':'Dinle ve not al','Soruları cevapla','Sonuç ve metin'].map((t,i)=>`<span class="${i<n?'done':i===n?'on':''}"><b>${i+1}</b>${t}</span>`).join('')}</div>`}
 function lecSetup(){
-  const H=lecHist();
-  $('#stage').innerHTML=`<span class="eyebrow">Ders salonu · BUEPT dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">Bir ders dinle, not al, soruları notlarınla cevapla</h2>
-  <p class="mut" style="margin:0 0 16px">BUEPT'teki gibi: ders sırasında soruları görmezsin, sadece not alırsın. Ders bitince 10 soru gelir.</p>${stepsHTML(-1)}
+  const H=lecHist(),cv=LEC.fmt==='conv',W=cv?'Sohbet':'Ders';
+  $('#stage').innerHTML=(cv?`<span class="eyebrow">Kampüs sohbeti · TOEFL / IELTS / BUEPT dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">İki kişinin konuşmasını dinle, not al, soruları cevapla</h2>
+  <p class="mut" style="margin:0 0 16px">Bir öğrenci ile hocası (ya da iki öğrenci) bir ödev, araştırma ya da kampüs sorunu hakkında konuşur. İki farklı sesle okunur; bitince 10 soru gelir.</p>${stepsHTML(-1)}`:`<span class="eyebrow">Ders salonu · BUEPT dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">Bir ders dinle, not al, soruları notlarınla cevapla</h2>
+  <p class="mut" style="margin:0 0 16px">BUEPT'teki gibi: ders sırasında soruları görmezsin, sadece not alırsın. Ders bitince 10 soru gelir.</p>${stepsHTML(-1)}`)+`
   <div class="olab" style="margin:18px 0 8px">Konu</div><div class="chips2">${TOPICS.map(([t],i)=>`<button data-topic="${i}" class="${LEC.topic===i?'on':''}">${t}</button>`).join('')}</div>
   <div class="row" style="gap:18px;margin-top:16px;flex-wrap:wrap"><div><div class="olab" style="margin-bottom:8px">Uzunluk</div><div class="seg"><button data-len="short" class="${LEC.len==='short'?'on':''}">Kısa · ≈2 dk</button><button data-len="long" class="${LEC.len==='long'?'on':''}">Uzun · ≈4 dk</button></div></div>
   <div><div class="olab" style="margin-bottom:8px">Dinleme</div><div class="seg"><button data-exam="1" class="${LEC.exam?'on':''}">Sınav gibi · 1 kez</button><button data-exam="0" class="${!LEC.exam?'on':''}">Serbest · geri sar</button></div></div></div>
-  <div class="acts2" style="justify-content:flex-start;margin-top:22px"><button class="btn btn-p btn-lg" id="mk">${ic('spark')}Ders oluştur</button><button class="btn btn-ghost" id="smp">Örnek dersi dene</button></div>
+  <div class="acts2" style="justify-content:flex-start;margin-top:22px"><button class="btn btn-p btn-lg" id="mk">${ic('spark')}${W} oluştur</button><button class="btn btn-ghost" id="smp">Örnek ${cv?'sohbeti':'dersi'} dene</button></div>
   <div id="lmsg" class="mut" style="margin-top:10px;font-size:14px"></div>
-  ${H.length?`<div class="olab" style="margin:24px 0 8px">Önceki derslerin</div><div class="hist">${H.map((h,i)=>`<button data-hist="${i}"><b>${esc(h.data.title)}</b><span>${esc(h.data.topic||'')} · ${h.score!=null?h.score+'/10':'yarım kaldı'}</span></button>`).join('')}</div>`:''}`;
+  ${H.some(h=>(h.data.fmt||'lec')===LEC.fmt)?`<div class="olab" style="margin:24px 0 8px">Önceki ${cv?'sohbetlerin':'derslerin'}</div><div class="hist">${H.map((h,i)=>(h.data.fmt||'lec')!==LEC.fmt?'':`<button data-hist="${i}"><b>${esc(h.data.title)}</b><span>${esc(h.data.topic||'')} · ${h.score!=null?h.score+'/10':'yarım kaldı'}</span></button>`).join('')}</div>`:''}`;
   $('#side').innerHTML=`<h3>Nasıl çalışır?</h3><ol class="how"><li><b>Dinle:</b> Ders paragraf paragraf okunur. Sağdaki kutuya not al.</li><li><b>Cevapla:</b> Ders bitince 6 çoktan seçmeli ve 4 not tamamlama sorusu gelir; notların yanında durur.</li><li><b>Öğren:</b> Her cevabın derste geçtiği cümleyi görür, o kısmı tekrar dinlersin.</li></ol><div class="tips"><b>BUEPT ipucu:</b> Hocanın “First”, “However”, “In other words”, “To sum up” gibi işaret kelimeleri yeni bir not başlığıdır.</div>`;
-  $('#mk').onclick=lecMake;$('#smp').onclick=()=>lecStart(JSON.parse(JSON.stringify(SAMPLE_LEC)));
+  if(cv)$('#side').innerHTML=`<h3>Nasıl çalışır?</h3><ol class="how"><li><b>Dinle:</b> Konuşma sırayla iki farklı sesle okunur. Kim ne istiyor, sorun ne, çözüm ne: not al.</li><li><b>Cevapla:</b> 7 çoktan seçmeli ve 3 not tamamlama sorusu.</li><li><b>Öğren:</b> Her cevabın geçtiği repliği görür, tekrar dinlersin.</li></ol><div class="tips"><b>Sınav ipucu:</b> Sohbet sorularında en çok “öğrenci neden geldi?”, “hoca ne öneriyor?” ve “konuşmacı neyi ima ediyor?” sorulur.</div>`;
+  $('#mk').onclick=lecMake;$('#smp').onclick=()=>lecStart(JSON.parse(JSON.stringify(cv?SAMPLE_CONV:SAMPLE_LEC)));
 }
 async function lecMake(){
   if(window.KA_PREVIEW){KA.toast('Önizlemede yapay zekâ kapalı; örnek ders açılıyor.');return lecStart(JSON.parse(JSON.stringify(SAMPLE_LEC)))}
-  const b=$('#mk'),msg=$('#lmsg');b.disabled=true;msg.innerHTML='<span class="ka-spin"></span> Ders yazılıyor ve sorular hazırlanıyor (20-40 sn)…';
+  const b=$('#mk'),msg=$('#lmsg'),cv=LEC.fmt==='conv';b.disabled=true;msg.innerHTML=`<span class="ka-spin"></span> ${cv?'Sohbet':'Ders'} yazılıyor ve sorular hazırlanıyor (20-40 sn)…`;
   const t=TOPICS[LEC.topic][1]||pick(TOPICS.slice(0,9))[1];
+  if(cv){const r=await KA.askJ(CONVSYS,`TOPIC AREA: ${t}\nLENGTH: ${LEC.len==='long'?'16-20 turns, about 550 words':'10-13 turns, about 330 words'}`,{ms:90000,tier:'quality'});
+    const d=convNorm(r.json);if(!d){b.disabled=false;msg.textContent='Sohbet oluşturulamadı'+(r.err?' ('+r.err+')':'')+'. Tekrar dene ya da örnek sohbeti aç.';return}
+    d.topic=d.topic||TOPICS[LEC.topic][0];return lecStart(d,true)}
   const r=await KA.askJ(LECSYS,`TOPIC: ${t}\nLENGTH: ${LEC.len==='long'?'about 520-600 words (8-9 paragraphs)':'about 300-350 words (6-7 paragraphs)'}\nPick a specific, interesting sub-topic that is not the forgetting curve.`,{ms:90000});
   const d=r.json;
   const okD=d&&Array.isArray(d.paras)&&d.paras.length>=4&&Array.isArray(d.qs)&&d.qs.length>=5;
@@ -591,12 +617,12 @@ function lecListen(){
     pb.innerHTML=PL.on?I.pause:PL.done&&LEC.exam?ic('check'):ic('play');
     pb.disabled=PL.done&&LEC.exam;
     $('#segs').innerHTML=d.paras.map((_,k)=>`<button data-seg="${k}" class="${PL.heard.has(k)?'h':''} ${PL.on&&PL.i===k?'c':''}" ${LEC.exam?'disabled':''} aria-label="Bölüm ${k+1}"></button>`).join('');
-    $('#pst').textContent=PL.done?'Ders bitti. Notlarını kontrol et ve sorulara geç.':PL.on?`Bölüm ${PL.i+1} / ${n} çalıyor…`:PL.heard.size?`Duraklatıldı · Bölüm ${PL.i+1} / ${n}`:'Hazır olduğunda dersi başlat.';
-    if(!LEC.exam&&$('#tx').dataset.open==='1')$('#tx').innerHTML=d.paras.map((p,k)=>`<p class="${PL.on&&PL.i===k?'cur':''}">${esc(p)}</p>`).join('');
+    $('#pst').textContent=PL.done?(d.fmt==='conv'?'Sohbet bitti':'Ders bitti')+'. Notlarını kontrol et ve sorulara geç.':PL.on?`${d.fmt==='conv'?(d.names[d.sp[PL.i]]||'')+' konuşuyor · '+(PL.i+1):'Bölüm '+(PL.i+1)} / ${n}${d.fmt==='conv'?'':' çalıyor…'}`:PL.heard.size?`Duraklatıldı · Bölüm ${PL.i+1} / ${n}`:(d.fmt==='conv'?'Hazır olduğunda sohbeti başlat.':'Hazır olduğunda dersi başlat.');
+    if(!LEC.exam&&$('#tx').dataset.open==='1')$('#tx').innerHTML=d.paras.map((p,k)=>`<p class="${PL.on&&PL.i===k?'cur':''}">${spk(d,k)}${esc(p)}</p>`).join('');
   };
   $('#stage').innerHTML=`<div class="stop"><span class="eyebrow">${esc(d.topic||'Ders')}</span><span class="cnt">${LEC.exam?'Sınav modu · 1 kez':'Serbest mod'}</span></div><h2 class="serif" style="margin:4px 0 14px;font-size:26px">${esc(d.title)}</h2>${stepsHTML(0)}
     <div class="player"><button class="bigplay" id="pb" aria-label="Oynat / duraklat"></button><div class="pinfo"><div class="segs" id="segs"></div><div class="pst" id="pst"></div></div></div>
-    ${LEC.exam?`<p class="note" style="margin:6px 0 0">Sınav modunda ders bir kez çalar, geri saramazsın. Duraklatırsan bulunduğun bölümün başından devam eder.</p>`:`<button class="btn btn-ghost btn-sm" id="txb" style="margin-top:10px">Metni göster</button>`}
+    ${LEC.exam?`<p class="note" style="margin:6px 0 0">Sınav modunda kayıt bir kez çalar, geri saramazsın. Duraklatırsan bulunduğun bölümün başından devam eder.</p>`:`<button class="btn btn-ghost btn-sm" id="txb" style="margin-top:10px">Metni göster</button>`}
     <div id="tx" class="tx" data-open="0"></div>
     <div class="acts2" style="margin-top:auto;padding-top:22px"><button class="btn btn-p btn-lg" id="toq">Sorulara geç ${ic('arrow')}</button></div>`;
   $('#side').innerHTML=notesPanel('Notların');bindNotes();
@@ -606,7 +632,7 @@ function lecListen(){
   $('#toq').onclick=()=>{if(LEC.exam&&!PL.done&&!confirmBox())return;stopPlayer();LEC.phase='quiz';draw()};
   render();
 }
-function confirmBox(){const b=$('#toq');if(b.dataset.sure)return true;b.dataset.sure='1';b.innerHTML='Ders bitmedi, yine de geç?';return false}
+function confirmBox(){const b=$('#toq');if(b.dataset.sure)return true;b.dataset.sure='1';b.innerHTML=(LEC.fmt==='conv'?'Sohbet':'Ders')+' bitmedi, yine de geç?';return false}
 function lecQuiz(){
   const Q=LEC.Q;
   $('#stage').innerHTML=`<div class="stop"><span class="eyebrow">${esc(LEC.data.title)}</span><span class="cnt" id="qcnt"></span></div>${stepsHTML(1)}${quizHTML(Q)}<div class="acts2" style="margin-top:18px"><button class="btn btn-p btn-lg" id="sub">${ic('check')}Cevapları kontrol et</button></div>`;
@@ -623,116 +649,15 @@ function lecResult(){
   const Q=LEC.Q,d=LEC.data,sc=Q.score;
   $('#stage').innerHTML=`${stepsHTML(2)}<div class="rtop"><div><span class="eyebrow">Sonuç</span><h2 class="serif">${sc} / ${Q.qs.length}</h2><p class="mut" style="margin:0">${sc>=8?'Harika! Notların sınav için yeterli.':sc>=6?'İyi. Kaçırdığın kısımları aşağıdan tekrar dinle.':'Notlarında eksikler var. İşaret kelimelerine dikkat ederek tekrar dene.'}</p></div><div class="acts2"><button class="btn btn-ghost" id="rel">Tekrar çöz</button><button class="btn btn-p" id="nwl">Yeni ders</button></div></div>
     <div class="rlist">${resultHTML(Q,{where:q=>Number.isInteger(q.p)&&d.paras[q.p]?` <button class="btn btn-ghost btn-sm" data-para="${q.p}">${ic('sound')}Bu kısmı dinle</button>`:''})}</div>
-    <h3 class="sh">Dersin metni</h3><div class="tx open">${d.paras.map((p,k)=>`<p><button class="say2" data-para="${k}" aria-label="Dinle">${ic('sound')}</button> ${KA.tokens(p)}</p>`).join('')}</div>
-    ${(d.vocab||[]).length?`<h3 class="sh">Dersten kelimeler</h3><div class="vchips">${d.vocab.map((v,i)=>`<button data-voc="${i}"><b>${esc(v.en)}</b> · ${esc(v.tr)} <span>${ic('plus')}</span></button>`).join('')}</div>`:''}`;
+    <h3 class="sh">${d.fmt==='conv'?'Sohbetin metni':'Dersin metni'}</h3><div class="tx open">${d.paras.map((p,k)=>`<p><button class="say2" data-para="${k}" aria-label="Dinle">${ic('sound')}</button> ${spk(d,k)}${KA.tokens(p)}</p>`).join('')}</div>
+    ${(d.vocab||[]).length?`<h3 class="sh">${d.fmt==='conv'?'Sohbetten kelimeler':'Dersten kelimeler'}</h3><div class="vchips">${d.vocab.map((v,i)=>`<button data-voc="${i}"><b>${esc(v.en)}</b> · ${esc(v.tr)} <span>${ic('plus')}</span></button>`).join('')}</div>`:''}`;
   $('#side').innerHTML=notesPanel('Notların',null,true);
   $('#rel').onclick=()=>{LEC.Q={qs:d.qs,ans:{}};LEC.phase='quiz';draw()};
   $('#nwl').onclick=()=>{stopPlayer();LEC.phase='setup';draw()};
-  $('#stage').querySelectorAll('[data-para]').forEach(b=>b.onclick=()=>{stopPlayer();KA.speakP(d.paras[+b.dataset.para],CFG.rate)});
+  $('#stage').querySelectorAll('[data-para]').forEach(b=>b.onclick=()=>{stopPlayer();const k=+b.dataset.para;KA.speakP(d.paras[k],CFG.rate,{alt:!!(d.sp&&d.sp[k]==='B')})});
   vocBind(d.vocab);
 }
 function vocBind(v){$('#stage').querySelectorAll('[data-voc]').forEach(b=>b.onclick=()=>{const x=v[+b.dataset.voc];try{KA.addUnknown(x.en,x.tr);b.classList.add('done');b.disabled=true;KA.toast(x.en+' Bilmediklerim listesine eklendi.')}catch(e){}})}
-
-/* ---------- 6. Video salonu (TED) ---------- */
-const TALKS=[
- ['matt_cutts_try_something_new_for_30_days','Try something new for 30 days','Matt Cutts',3,'Yaşam','B1'],
- ['angela_lee_duckworth_grit_the_power_of_passion_and_perseverance','Grit: the power of passion and perseverance','Angela Lee Duckworth',6,'Eğitim','B2'],
- ['julian_treasure_how_to_speak_so_that_people_want_to_listen','How to speak so that people want to listen','Julian Treasure',10,'İletişim','B2'],
- ['carol_dweck_the_power_of_believing_that_you_can_improve','The power of believing that you can improve','Carol Dweck',10,'Psikoloji','B2'],
- ['shawn_achor_the_happy_secret_to_better_work','The happy secret to better work','Shawn Achor',12,'Psikoloji','B2'],
- ['kelly_mcgonigal_how_to_make_stress_your_friend','How to make stress your friend','Kelly McGonigal',14,'Sağlık','C1'],
- ['tim_urban_inside_the_mind_of_a_master_procrastinator','Inside the mind of a master procrastinator','Tim Urban',14,'Psikoloji','B2'],
- ['dan_pink_the_puzzle_of_motivation','The puzzle of motivation','Dan Pink',18,'Ekonomi','C1'],
- ['simon_sinek_how_great_leaders_inspire_action','How great leaders inspire action','Simon Sinek',18,'İş dünyası','C1'],
- ['ken_robinson_do_schools_kill_creativity','Do schools kill creativity?','Sir Ken Robinson',19,'Eğitim','C1'],
- ['hans_rosling_the_best_stats_you_ve_ever_seen',"The best stats you've ever seen",'Hans Rosling',20,'Dünya','C1'],
- ['brene_brown_the_power_of_vulnerability','The power of vulnerability','Brené Brown',20,'Psikoloji','C1']
-].map(([slug,title,speaker,min,topic,lvl])=>({slug,title,speaker,min,topic,lvl}));
-const TEDSYS=`You write BUEPT-style listening comprehension questions for a TED talk. You get the talk's transcript as numbered paragraphs [index | mm:ss]. Use ONLY information in the transcript.
-Write exactly 10 questions in the order of the talk: 7 multiple choice ("mc", 4 options, one correct, plausible distractors) testing main idea, key details, examples/stories, the speaker's opinion and purpose; 3 note-completion gaps ("gap": a note-style sentence with ____ whose answer is 1-3 words spoken in the talk). For each question give "p" (paragraph index) and "kanit" (an exact short quote, max 25 words, that proves the answer).
-Also give a one-sentence Turkish summary ("ozet") and 6 useful words from the talk with Turkish meanings ("vocab").
-Return ONLY JSON: {"ozet":"...","qs":[{"type":"mc","q":"...","opts":["...","...","...","..."],"a":0,"p":0,"kanit":"..."},{"type":"gap","q":"...____...","a":"...","alt":[],"p":0,"kanit":"..."}],"vocab":[{"en":"...","tr":"..."}]}`;
-let TED={phase:'pick'};
-const tedCache=()=>KA.store.get('ka_ted',{})||{};
-const mmss=ms=>{const s=Math.round((ms||0)/1000);return Math.floor(s/60)+':'+pad(s%60)};
-function drawTed(){
-  $('#bar').style.width=({pick:0,watch:33,quiz:66,result:100})[TED.phase]+'%';
-  if(TED.phase==='pick')return tedPick();
-  if(TED.phase==='watch')return tedWatch();
-  if(TED.phase==='quiz')return tedQuiz();
-  return tedResult();
-}
-function tedPick(){
-  const C=tedCache();
-  $('#stage').innerHTML=`<span class="eyebrow">Video salonu · TED</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">TED konuşması izle, konuşmaya özel quiz çöz</h2>
-  <p class="mut" style="margin:0 0 16px">Sorular konuşmanın gerçek metninden hazırlanır; her cevabın videonun kaçıncı dakikasında geçtiğini görürsün.</p>
-  <div class="tgrid">${TALKS.map((t,i)=>`<button class="talk" data-talk="${i}"><span class="tth t${i%6}"><b>TED</b><i>${t.min} dk</i></span><span class="ttb"><b>${esc(t.title)}</b><span>${esc(t.speaker)}</span><span class="tmeta"><em>${esc(t.topic)}</em><em>${t.lvl}</em>${C[t.slug]&&C[t.slug].score!=null?`<em class="sc">${C[t.slug].score}/10</em>`:''}</span></span></button>`).join('')}</div>
-  <div class="olab" style="margin:22px 0 8px">Başka bir TED konuşması</div><div class="sbar2"><input id="tlink" placeholder="TED bağlantısını yapıştır: https://www.ted.com/talks/..." autocomplete="off"><button class="btn btn-p" id="topen">Aç</button></div><div id="tmsg" class="mut" style="margin-top:8px;font-size:14px"></div>`;
-  $('#side').innerHTML=`<h3>Nasıl çalışır?</h3><ol class="how"><li><b>İzle:</b> Önce altyazısız izle, sağdaki kutuya not al.</li><li><b>Quiz:</b> 7 çoktan seçmeli, 3 not tamamlama sorusu.</li><li><b>Kontrol:</b> Yanlışlarının videoda geçtiği dakikayı ve cümleyi gör.</li></ol><div class="tips"><b>Seviye:</b> B1-B2 konuşmalar kısa ve yavaş; C1 konuşmalar BUEPT'teki ders dinlemesine en yakın olanlar.</div>`;
-  $('#stage').querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>tedOpen(TALKS[+b.dataset.talk]));
-  $('#topen').onclick=()=>{const m=$('#tlink').value.match(/ted\.com\/talks\/([A-Za-z0-9_]+)/);if(!m){$('#tmsg').textContent='Geçerli bir TED bağlantısı yapıştır (ted.com/talks/… ile başlayan).';return}tedOpen({slug:m[1],title:m[1].replace(/_/g,' '),speaker:'',min:0,topic:'TED',lvl:''})};
-}
-function tedOpen(t){
-  LEC.notes='';TED={phase:'watch',talk:t,status:'loading',quiz:null};draw();
-  tedPrepare(t);
-}
-async function tedPrepare(t){
-  const C=tedCache();
-  if(C[t.slug]&&C[t.slug].quiz){TED.quiz=C[t.slug].quiz;TED.status='ready';return tedStatus()}
-  if(window.KA_PREVIEW_TED&&KA_PREVIEW_TED[t.slug]){await new Promise(r=>setTimeout(r,900));TED.quiz=KA_PREVIEW_TED[t.slug];TED.status='ready';return tedStatus()}
-  if(window.KA_PREVIEW){TED.status='err';TED.err='Önizlemede yalnızca “Try something new for 30 days” konuşmasının örnek quiz’i var.';return tedStatus()}
-  let data=null,err='';
-  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);const r=await fetch('api/ted?slug='+encodeURIComponent(t.slug),{signal:ac.signal});clearTimeout(tm);if(r.ok)data=await r.json();else err='metin bulunamadı'}catch(e){err='bağlantı'}
-  if(TED.talk!==t)return;
-  if(!data||!Array.isArray(data.paras)||data.paras.length<3){TED.status='err';TED.err='Bu konuşmanın metnine şu an ulaşılamadı ('+err+'). Başka bir konuşma seç.';return tedStatus()}
-  if(data.title)t.title=data.title;if(data.speaker)t.speaker=data.speaker;
-  TED.status='quiz';tedStatus();
-  let txt='',lim=14000;data.paras.forEach((p,i)=>{const line=`[${i} | ${mmss(p.t)}] ${p.text}\n`;if(txt.length+line.length<lim)txt+=line});
-  const r=await KA.askJ(TEDSYS,`TALK: ${t.title} — ${t.speaker}\nTRANSCRIPT:\n${txt}`,{ms:90000});
-  if(TED.talk!==t)return;
-  const d=r.json;
-  if(!d||!Array.isArray(d.qs)||d.qs.length<5){TED.status='err';TED.err='Quiz hazırlanamadı'+(r.err?' ('+r.err+')':'')+'. Tekrar dene.';return tedStatus()}
-  d.qs=d.qs.filter(q=>q&&q.q&&(q.type==='gap'?q.a:Array.isArray(q.opts)&&q.opts.length>=2&&q.a>=0&&q.a<q.opts.length)).slice(0,10);
-  d.qs.forEach(q=>{if(Number.isInteger(q.p)&&data.paras[q.p])q.t=data.paras[q.p].t});
-  TED.quiz=d;TED.status='ready';
-  const C2=tedCache();C2[t.slug]={quiz:d,title:t.title,score:null};const ks=Object.keys(C2);if(ks.length>25)delete C2[ks[0]];KA.store.set('ka_ted',C2);
-  tedStatus();
-}
-function tedStatus(){
-  const s=$('#tst'),b=$('#tgo');if(!s||!b)return;
-  s.innerHTML=TED.status==='ready'?`${ic('check')} Quiz hazır · 10 soru`:TED.status==='err'?esc(TED.err):TED.status==='quiz'?'<span class="ka-spin"></span> Metin alındı, sorular hazırlanıyor…':'<span class="ka-spin"></span> Konuşmanın metni alınıyor…';
-  s.className='tst '+(TED.status==='ready'?'ok':TED.status==='err'?'bad':'');
-  b.disabled=TED.status!=='ready';
-}
-function tedWatch(){
-  const t=TED.talk;
-  const vid=window.KA_PREVIEW?`<div class="vph"><b>TED</b><span>${esc(t.title)}</span><i>Video gerçek sitede burada oynar (önizlemede dış videolar kapalı).</i></div>`:`<iframe src="https://embed.ted.com/talks/${encodeURIComponent(t.slug)}" title="${esc(t.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe>`;
-  $('#stage').innerHTML=`<div class="stop"><span class="eyebrow">${esc(t.topic)}${t.lvl?' · '+t.lvl:''}</span><button class="btn btn-ghost btn-sm" id="tback">${ic('back')}Konuşmalar</button></div><h2 class="serif" style="margin:4px 0 2px;font-size:24px">${esc(t.title)}</h2><p class="mut" style="margin:0 0 12px">${esc(t.speaker)}${t.min?' · ≈'+t.min+' dk':''}</p>${stepsHTML(0,1)}
-    <div class="video">${vid}</div>
-    <p class="note" style="margin:10px 0 0">Önce altyazısız izle. Zorlanırsan videonun altındaki altyazı düğmesinden İngilizce altyazıyı aç.</p>
-    <div class="tfoot"><span id="tst" class="tst"></span><button class="btn btn-p btn-lg" id="tgo" disabled>Quiz'e geç ${ic('arrow')}</button></div>`;
-  $('#side').innerHTML=notesPanel('İzlerken notların');bindNotes();
-  $('#tback').onclick=()=>{TED={phase:'pick'};draw()};
-  $('#tgo').onclick=()=>{TED.Q={qs:TED.quiz.qs,ans:{}};TED.phase='quiz';draw();scrollTo({top:0,behavior:'smooth'})};
-  tedStatus();
-}
-function tedQuiz(){
-  const Q=TED.Q;
-  $('#stage').innerHTML=`<div class="stop"><span class="eyebrow">${esc(TED.talk.title)}</span><span class="cnt" id="qcnt"></span></div>${stepsHTML(1,1)}${quizHTML(Q)}<div class="acts2" style="margin-top:18px"><button class="btn btn-ghost" id="bk">Videoya dön</button><button class="btn btn-p btn-lg" id="sub">${ic('check')}Cevapları kontrol et</button></div>`;
-  $('#side').innerHTML=notesPanel('Notların');bindNotes();
-  $('#bk').onclick=()=>{TED.phase='watch';draw()};
-  bindQuiz(Q,()=>{gradeQuiz(Q);const C=tedCache();if(C[TED.talk.slug]){C[TED.talk.slug].score=Q.score;KA.store.set('ka_ted',C)}TED.phase='result';draw();scrollTo({top:0,behavior:'smooth'})});
-}
-function tedResult(){
-  const Q=TED.Q,d=TED.quiz,sc=Q.score;
-  $('#stage').innerHTML=`${stepsHTML(2,1)}<div class="rtop"><div><span class="eyebrow">Sonuç · ${esc(TED.talk.title)}</span><h2 class="serif">${sc} / ${Q.qs.length}</h2><p class="mut" style="margin:0">${esc(d.ozet||'')}</p></div><div class="acts2"><button class="btn btn-ghost" id="rw">Videoyu tekrar izle</button><button class="btn btn-p" id="nt">Başka konuşma</button></div></div>
-    <div class="rlist">${resultHTML(Q,{where:q=>q.t!=null?` <span class="tstamp">${ic('play')}${mmss(q.t)}</span>`:''})}</div>
-    ${(d.vocab||[]).length?`<h3 class="sh">Konuşmadan kelimeler</h3><div class="vchips">${d.vocab.map((v,i)=>`<button data-voc="${i}"><b>${esc(v.en)}</b> · ${esc(v.tr)} <span>${ic('plus')}</span></button>`).join('')}</div>`:''}
-    <p class="note" style="margin-top:18px">Video ve konuşma metni TED'e aittir (ted.com).</p>`;
-  $('#side').innerHTML=notesPanel('Notların',null,true);
-  $('#rw').onclick=()=>{TED.phase='watch';draw()};$('#nt').onclick=()=>{TED={phase:'pick'};draw()};
-  vocBind(d.vocab||[]);
-}
 
 /* ---------- Ortak ---------- */
 function score(ok,m){

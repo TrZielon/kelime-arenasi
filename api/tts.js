@@ -26,7 +26,7 @@ export default async function handler(req, res) {
           contents: [{ parts: [{ text: 'Say in a clear American English accent: ' + text }] }],
           generationConfig: {
             responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } }
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: (req.body && req.body.voice === 'Puck') ? 'Puck' : 'Kore' } } }
           }
         })
       }

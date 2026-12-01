@@ -59,7 +59,7 @@ function limited(ip) {
 // Vercel fonksiyonu 60 sn'de kesilir; tarayıcı (özellikle Safari) bağlantıyı "Load failed" diye düşürür.
 // Bu yüzden toplam süreyi 50 sn'de tutuyoruz ve süre kalmadıysa yeni deneme başlatmıyoruz.
 const BUDGET_MS = 50000;
-async function gemini(model, key, prompt, maxTokens, image, ocr, wantJson, plain, deadline, scan) {
+async function gemini(model, key, prompt, maxTokens, image, ocr, wantJson, plain, deadline, scan, search) {
   const gen = { temperature: ocr ? 0 : wantJson ? 0.4 : 0.7, maxOutputTokens: maxTokens };
   const tb = process.env.GEMINI_THINKING_BUDGET;
   if (!plain) {
@@ -68,10 +68,12 @@ async function gemini(model, key, prompt, maxTokens, image, ocr, wantJson, plain
     else if (/gemini-3/.test(model)) gen.thinkingConfig = { thinkingLevel: 'low' };
     else if (/2\.5-flash/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
     if (ocr && image) gen.mediaResolution = scan ? 'MEDIA_RESOLUTION_MEDIUM' : 'MEDIA_RESOLUTION_HIGH';
-    if (wantJson) gen.responseMimeType = 'application/json';
+    if (wantJson && !search) gen.responseMimeType = 'application/json';
   }
   const parts = image ? [{ inline_data: { mime_type: image.mime, data: image.data } }, { text: prompt }] : [{ text: prompt }];
   const body = { contents: [{ role: 'user', parts }], generationConfig: gen };
+  // Güncel bilgi istenirse Google araması (kaynaklar yanıtla birlikte döner)
+  if (search && !plain) body.tools = [{ google_search: {} }];
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   let status = 0, j = {};
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -132,6 +134,7 @@ export default async function handler(req, res) {
   const long = body.tier === 'long';
   // 'quality': Türkçe çeviri ve doğruluk gerektiren içerik. Önce Gemini (Türkçede daha güçlü), Groq yalnızca yedek.
   const quality = body.tier === 'quality';
+  const search = !!body.search && !image;
   const maxTokens = scan ? 8192 : ocr ? 24000 : quick ? 4096 : long ? 16000 : 8192;
   const models = [...new Set(quick
     ? [MODEL_FAST, MODEL_QUALITY, ...FALLBACK_MODELS]
@@ -141,7 +144,7 @@ export default async function handler(req, res) {
   const deadline = Date.now() + BUDGET_MS;
   // 1) Hızlı yol: Groq (fotoğraf yoksa)
   const gk = process.env.GROQ_API_KEY;
-  if (gk && !image && !quality) {
+  if (gk && !image && !quality && !search) {
     for (const gm of [...new Set(quick ? [GROQ_MODEL_FAST, GROQ_MODEL] : [GROQ_MODEL, GROQ_MODEL_FAST])]) {
       const r = await groq(gm, gk, prompt, maxTokens, wantJson, deadline);
       if (r.status === 200 && r.text.trim()) return send(res, 200, { text: r.text, truncated: r.trunc, via: 'groq' });
@@ -152,10 +155,10 @@ export default async function handler(req, res) {
   let last = null, usedModel = '';
   for (const model of models) {
     if (last && deadline - Date.now() < 8000) break;
-    let { status, json } = await gemini(model, key, prompt, maxTokens, image, ocr, wantJson, false, deadline, scan);
+    let { status, json } = await gemini(model, key, prompt, maxTokens, image, ocr, wantJson, false, deadline, scan, search);
     let msg = (json && json.error && json.error.message) || '';
     // Model ek ayarları (çözünürlük, düşünme, JSON) desteklemiyorsa sade istekle tekrar dene
-    if (status === 400 && (ocr || wantJson) && !/model/i.test(msg)) {
+    if (status === 400 && (ocr || wantJson || search) && !/model/i.test(msg)) {
       ({ status, json } = await gemini(model, key, prompt, maxTokens, image, ocr, false, true, deadline, scan));
       msg = (json && json.error && json.error.message) || '';
     }
@@ -187,5 +190,8 @@ export default async function handler(req, res) {
     const why = (cand && cand.finishReason) || (json.promptFeedback && json.promptFeedback.blockReason) || 'boş yanıt';
     return send(res, 502, { error: 'upstream', detail: `${usedModel}: boş yanıt (${why})` });
   }
-  return send(res, 200, { text, truncated: !!(cand && cand.finishReason === 'MAX_TOKENS') });
+  const out = { text, truncated: !!(cand && cand.finishReason === 'MAX_TOKENS') };
+  const g = search && cand && cand.groundingMetadata;
+  if (g) out.ground = { groundingChunks: (g.groundingChunks || []).slice(0, 12), searchEntryPoint: g.searchEntryPoint ? { renderedContent: String(g.searchEntryPoint.renderedContent || '').slice(0, 20000) } : undefined };
+  return send(res, 200, out);
 }

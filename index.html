@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=39">
+<link rel="stylesheet" href="ortak.css?v=40">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=39"></script><script src="ortak.js?v=39"></script>
+<script src="firebase-config.js?v=40"></script><script src="ortak.js?v=40"></script>
 <script>
 (function(){
 'use strict';
@@ -512,7 +512,7 @@ function todayHtml(nx){
   const d=KA.dayLog(),KG=20,r=sessLabel();
   const S=[
     {k:'kelime',ok:d.kelime>=KG,ic:'anchor',t:r?'Kaldığın yerden devam et':'Kelime tekrarı',s:r?esc(r.txt):(d.kelime?`${Math.min(d.kelime,KG)}/${KG} XP · ${MODES[nx].n}`:`${MODES[nx].n} durağı · 20 XP topla`),attr:`data-m="${r?r.i:nx}"`},
-    {k:'okuma',ok:d.okuma>0,ic:'read',t:'Bir metin oku',s:'Okuma Kampı, haber ya da okuma oyunu',attr:'href="kamp.html"'},
+    {k:'okuma',ok:d.okuma>0,ic:'read',t:'Bir metin oku',s:'Okuma Kampı, dergi ya da okuma oyunu',attr:'href="kamp.html"'},
     {k:'konus',ok:d.konus>0,ic:'chat',t:'Biraz konuş',s:'Konuşma Koçu ya da dinleme',attr:'href="konus.html"'}
   ];
   const n=S.filter(x=>x.ok).length,nowI=S.findIndex(x=>!x.ok),lit=n/3;
@@ -599,7 +599,7 @@ function ringMeta0(i){
   return n+' kelime';
 }
 function hubHtml(){
-  const L=[['kamp.html','read','BUEPT Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['deneme.html','exam','Sınav oluştur','Süreli, tam reading denemesi'],['konus.html','chat','Konuşma koçu','IELTS tarzı sınav ya da sohbet'],['dinle.html','ear','Dinleme','Ders salonu, dikte, TED'],['haber.html','news','Haber oku','Güncel haberle okuma pratiği'],['lab.html','spark','Okuma Oyunları','Mimar, Sempozyum, Tuzak, Radar, Bütçe']];
+  const L=[['kamp.html','read','BUEPT Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['deneme.html','exam','Sınav oluştur','Süreli, tam reading denemesi'],['konus.html','chat','Konuşma koçu','IELTS tarzı sınav ya da sohbet'],['dinle.html','ear','Dinleme','Ders salonu, kampüs sohbeti, dikte'],['haber.html','news','Dergi','Gündem, araştırma ve kavram yazıları'],['lab.html','spark','Okuma Oyunları','Mimar, Sempozyum, Tuzak, Radar, Bütçe']];
   return `<div class="sec-h"><h2 class="ka-ray">${ic('ray','ry')}Çalışma merkezi</h2><span class="mut ka-hide-sm" style="font-size:13.5px;font-weight:700">Kelimenin ötesinde: okuma, sınav, dinleme, konuşma</span></div><nav class="hubg" aria-label="Çalışma bölümleri">${L.map(([h,i,n,d])=>`<a class="card" href="${h}"><span class="hi">${ic(i)}</span><span><b>${n}</b><small>${d}</small></span></a>`).join('')}</nav>`;
 }
 function pwaHtml(){

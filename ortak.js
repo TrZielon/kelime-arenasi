@@ -117,9 +117,9 @@ KA.ai=async(prompt,o={})=>{
   await gIn();
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),o.ms||62000);
   try{
-    const r=await netRetry(()=>fetch('api/claude',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{})),signal:ac.signal}),ac);
+    const r=await netRetry(()=>fetch('api/claude',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{},o.search?{search:true}:{})),signal:ac.signal}),ac);
     if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(SRV[j.error]?SRV[j.error]+(j.detail?' ['+String(j.detail).slice(0,140)+']':''):(j.detail||('Sunucu hatası '+r.status)))}
-    const j=await r.json();return String(j.text||'');
+    const j=await r.json();if(o.search&&j.ground)KA.grounding({groundingMetadata:j.ground},o);return String(j.text||'');
   }catch(e){if(e.name==='AbortError')throw new Error('Zaman aşımı, tekrar dene.');if(isNet(e))throw new Error('Bağlantı koptu. İnternetini kontrol edip tekrar dene.');throw e}
   finally{clearTimeout(tm);gOut()}
 };
@@ -171,6 +171,11 @@ KA.ocrLayout=async(img,o={})=>{
     const lines=(d.lines||[]).map(l=>({t:String(l.text||'').trim(),b:[l.bbox.y0/H*1000,l.bbox.x0/W*1000,l.bbox.y1/H*1000,l.bbox.x1/W*1000]})).filter(l=>l.t);if(lines.length)return {lines,src:'tess'}}catch(e){err=err||e.message}}
   return {lines:[],err:err||'Yazı bulunamadı'};
 };
+/* Google araması kullanıldıysa kaynakları ve (Google'ın şart koştuğu) arama önerisi kutusunu isteğe ekler */
+KA.grounding=(c,o)=>{const g=c&&c.groundingMetadata;if(!g||!o)return;o.searched=true;
+  const S=(g.groundingChunks||[]).map(x=>x.web).filter(w=>w&&w.uri).map(w=>({t:String(w.title||'').slice(0,90),u:w.uri}));
+  o.sources=(o.sources||[]).concat(S.filter((x,i)=>S.findIndex(y=>y.t===x.t)===i)).slice(0,8);
+  if(g.searchEntryPoint&&g.searchEntryPoint.renderedContent)o.searchHtml=String(g.searchEntryPoint.renderedContent).slice(0,20000)};
 KA.parseJSON=t=>{const m=String(t||'').match(/[\[{][\s\S]*[\]}]/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}};
 KA.askJ=async(sys,input,o={})=>{try{const t=await KA.ai(sys+'\n\nGİRDİ:\n'+input,Object.assign({json:true},o));const j=KA.parseJSON(t);return {json:j,err:j?'':'Geçersiz yanıt'}}catch(e){return {json:null,err:e.message}}};
 
@@ -182,27 +187,32 @@ if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=
 /* Ses hemen gelsin: cihazın İngilizce sesi anında konuşur; uzun metinler cümle cümle okunur
    (Chrome uzun cümlelerde susuyor, Safari cancel()'dan hemen sonraki speak()'i yutuyor). */
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
-function uttr(text,rate){const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(!voice)pickVoice();if(voice)u.voice=voice;u.rate=rate||.95;return u}
+let voice2=null;
+function pickVoice2(){try{const vs=((synth&&synth.getVoices())||[]).filter(v=>/^en/i.test(v.lang)&&voice&&v.name!==voice.name&&!/Albert|Bad News|Bells|Boing|Bubbles|Cellos|Whisper|Zarvox|Trinoids|Jester|Organ|Superstar|Wobble|Hysterical|Pipe|Junior|Ralph|Fred/i.test(v.name));
+  const fem=/Samantha|Ava|Aria|Jenny|Allison|Susan|Zira|Karen|Moira|Tessa|Serena|Victoria|Female|Google UK English Female/i,me=voice&&fem.test(voice.name);
+  const sc=v=>(/^en[-_]US/i.test(v.lang)?4:/^en[-_]GB/i.test(v.lang)?3:1)+(fem.test(v.name)!==me?6:0)+(/Natural|Neural|Enhanced|Premium/i.test(v.name)?3:0);
+  voice2=vs.sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){voice2=null}}
+function uttr(text,rate,alt){const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(!voice)pickVoice();if(alt&&!voice2)pickVoice2();if(alt&&voice2)u.voice=voice2;else if(voice)u.voice=voice;if(alt&&!voice2)u.pitch=.75;u.rate=rate||.95;return u}
 function pieces(t){if(t.length<=200)return [t];const ss=t.match(/[^.!?;:]+[.!?;:]*["”’)]*\s*/g)||[t],out=[];let c='';ss.forEach(x=>{if((c+x).length>200&&c){out.push(c.trim());c=''}if(x.length>200){x.split(/(?<=,)\s+/).forEach(y=>{if((c+y).length>200&&c){out.push(c.trim());c=''}c+=y+' '})}else c+=x});if(c.trim())out.push(c.trim());return out}
-function localSay(text,rate,done){
+function localSay(text,rate,done,alt){
   if(!synth){done&&done(false);return false}
   const my=seq,parts=pieces(text);let i=0,fin=false;const end=ok=>{if(fin)return;fin=true;done&&done(ok)};
-  const nx=()=>{if(my!==seq)return end(false);if(i>=parts.length)return end(true);const u=uttr(parts[i++],rate);u.onend=nx;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return end(false);nx()};try{synth.speak(u);if(synth.paused)synth.resume()}catch(e){end(false)}};
+  const nx=()=>{if(my!==seq)return end(false);if(i>=parts.length)return end(true);const u=uttr(parts[i++],rate,alt);u.onend=nx;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return end(false);nx()};try{synth.speak(u);if(synth.paused)synth.resume()}catch(e){end(false)}};
   if(synth.speaking||synth.pending){try{synth.cancel()}catch(e){}setTimeout(nx,70)}else nx();
   return true;
 }
 const hasVoice=()=>{if(!synth)return false;if(!voice)pickVoice();return !!voice||(synth.getVoices()||[]).length===0};
-async function cloudUrl(text,ms){
-  if(mem.has(text))return mem.get(text);
-  const key='https://ka-tts.local/'+encodeURIComponent(text);
+async function cloudUrl(text,ms,alt){
+  const mk=(alt?'2|':'')+text;if(mem.has(mk))return mem.get(mk);
+  const key='https://ka-tts.local/'+(alt?'v2/':'')+encodeURIComponent(text);
   let blob=null;
   try{if(window.caches){const c=await caches.open('ka-tts-v1');const hit=await c.match(key);if(hit)blob=await hit.blob()}}catch(e){}
   if(!blob){
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||4000);
-    try{const r=await fetch('api/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text}),signal:ac.signal});if(!r.ok)throw 0;blob=await r.blob();try{if(window.caches)(await caches.open('ka-tts-v1')).put(key,new Response(blob.slice(0),{headers:{'content-type':'audio/wav'}}))}catch(e){}}
+    try{const r=await fetch('api/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(alt?{text,voice:'Puck'}:{text}),signal:ac.signal});if(!r.ok)throw 0;blob=await r.blob();try{if(window.caches)(await caches.open('ka-tts-v1')).put(key,new Response(blob.slice(0),{headers:{'content-type':'audio/wav'}}))}catch(e){}}
     finally{clearTimeout(tm)}
   }
-  const u=URL.createObjectURL(blob);mem.set(text,u);return u;
+  const u=URL.createObjectURL(blob);mem.set(mk,u);return u;
 }
 function stopAll(){if(audio){try{audio.pause()}catch(e){}}}
 KA.speak=(t,rate)=>{
@@ -214,13 +224,13 @@ KA.speak=(t,rate)=>{
   if(location.protocol==='file:')return;
   cloudUrl(text).then(u=>{if(my!==seq)return;audio=new Audio(u);audio.playbackRate=rate||1;return audio.play()}).catch(()=>{});
 };
-KA.speakP=(t,rate)=>new Promise(res=>{
+KA.speakP=(t,rate,o={})=>new Promise(res=>{
   if(muted)return res(false);
   const text=String(t||'').replace(/\s+/g,' ').trim().slice(0,1900);if(!text)return res(false);
   const my=++seq;stopAll();
-  if(hasVoice()&&localSay(text,rate,res))return;
+  if(hasVoice()&&localSay(text,rate,res,o.alt))return;
   if(location.protocol==='file:')return res(false);
-  cloudUrl(text,25000).then(u=>{if(my!==seq)return res(false);audio=new Audio(u);audio.playbackRate=rate||1;audio.onended=()=>res(my===seq);audio.onerror=()=>res(false);return audio.play()}).catch(()=>res(false));
+  cloudUrl(text,25000,o.alt).then(u=>{if(my!==seq)return res(false);audio=new Audio(u);audio.playbackRate=rate||1;audio.onended=()=>res(my===seq);audio.onerror=()=>res(false);return audio.play()}).catch(()=>res(false));
 });
 KA.ttsWarm=()=>{};
 KA.stopSpeak=()=>{seq++;stopAll();try{synth&&synth.cancel()}catch(e){}};
@@ -318,7 +328,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=39" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=40" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -363,7 +373,7 @@ KA.lookup=async(word,o={})=>{
   const my=++lexN;
   const known=KA.findWord(k);
   const L=lex()[k]||{};
-  const st={k,w:word,tr:o.tr||(known&&known.item.tr)||L.tr||'',syn:(L.syn&&L.syn.length?L.syn:(known&&known.item.syn)||[]),pos:L.pos||'',lemma:L.lemma||'',loading:false,err:'',added:false};
+  const st={k,w:word,tr:o.tr||(known&&known.item.tr)||L.tr||'',syn:(o.syn&&o.syn.length?o.syn:L.syn&&L.syn.length?L.syn:(known&&known.item.syn)||[]),pos:L.pos||'',lemma:L.lemma||'',loading:false,err:'',added:false};
   lexEl=document.createElement('div');lexEl.className='ka-lex';lexEl.setAttribute('role','dialog');
   document.body.appendChild(lexEl);
   const place=()=>{
@@ -388,7 +398,7 @@ KA.lookup=async(word,o={})=>{
         ${inList?`<button class="btn btn-ghost" disabled>${KA.ic('check')}Listende var</button>`:(st.added?`<button class="btn btn-ghost" disabled>${KA.ic('check')}Eklendi</button>`:`<button class="btn btn-p" data-add ${st.tr?'':'disabled'}>${KA.ic('plus')}Bilmediklerime ekle</button>`)}
         ${o.onQuiz&&inList?`<button class="btn btn-acc" data-quiz>${KA.ic('play')}Quiz</button>`:''}
       </div>
-      <div class="ka-lex-links"><a target="_blank" rel="noopener" href="https://tureng.com/en/turkish-english/${encodeURIComponent(k)}">Tureng ↗</a><a target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english-turkish/${encodeURIComponent(k)}">Cambridge ↗</a></div>`;
+`;
     place();
   };
   lexEl.addEventListener('click',e=>{
@@ -400,7 +410,7 @@ KA.lookup=async(word,o={})=>{
     if(t.hasAttribute('data-add')){const r=KA.addUnknown(k,st.tr,{syn:st.syn});st.added=r===true;KA.toast(r===true?'“'+k+'” Bilmediklerim listesine eklendi.':'Bu kelime zaten listende.');paint();o.onAdd&&o.onAdd(k)}
   });
   paint();
-  if(st.tr&&(st.syn.length||L.done))return;
+  if(st.tr&&(st.syn.length||L.done||o.tr))return;
   st.loading=true;paint();
   const r=await KA.askJ(LOOKUP,`KELİME: ${k}\nBAĞLAM: ${String(o.context||'').slice(0,400)}`,{tier:'quick',ms:20000});
   if(my!==lexN)return;
@@ -588,6 +598,7 @@ const PROV={
   how:'Hesap aç, ödeme yöntemi ekle, "API Keys" bölümünden kod oluştur.',pref:{f:['gpt-oss-120b','qwen'],q:['gpt-oss-120b','qwen']}}
 };
 KA.aiProviders=PROV;
+KA.aiCanSearch=()=>{const c=conf();return !c||(PROV[c.prov]||{}).kind==='gemini'};KA.aiOwn=()=>!!conf();
 const detect=k=>{k=String(k||'').trim();for(const [id,P] of Object.entries(PROV))if(P.re&&P.re.test(k)&&!/paid$/.test(id)&&id!=='openai')return id;return null};// 'sk-' OpenAI ve DeepSeek'te ortak olduğu için ayırt edici sayılmaz
 KA.aiDetect=detect;
 class KeyErr extends Error{}
@@ -602,11 +613,11 @@ async function gemini(key,prompt,o,signal,paid){
     for(const plain of [false,true]){
       const gen={temperature:ocr?0:(o.json?0.4:0.7),maxOutputTokens:scan?8192:ocr?24000:quick?4096:o.tier==='long'?16384:8192};
       if(!plain){if(/2\.5-flash/.test(m))gen.thinkingConfig={thinkingBudget:0};else gen.thinkingConfig={thinkingLevel:'low'};if(o.json)gen.responseMimeType='application/json';if(o.image)gen.mediaResolution=scan?'MEDIA_RESOLUTION_MEDIUM':'MEDIA_RESOLUTION_HIGH'}
-      let r,j={};
-      try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:gen}),signal});j=await r.json().catch(()=>({}))}
+      let r,j={};const srch=o.search&&!plain&&!o.image;if(srch)delete gen.responseMimeType;
+      try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify(Object.assign({contents:[{role:'user',parts}],generationConfig:gen},srch?{tools:[{google_search:{}}]}:{})),signal});j=await r.json().catch(()=>({}))}
       catch(e){if(e.name==='AbortError')throw e;throw new Error('Bağlantı koptu. İnternetini kontrol edip tekrar dene.')}
       const msg=(j.error&&j.error.message)||'';
-      if(r.ok){const c=j.candidates&&j.candidates[0];const t=c&&c.content&&Array.isArray(c.content.parts)?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join(''):'';if(t.trim())return t;last='boş yanıt';break}
+      if(r.ok){const c=j.candidates&&j.candidates[0];const t=c&&c.content&&Array.isArray(c.content.parts)?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join(''):'';if(t.trim()){if(srch)KA.grounding(c,o);return t}last='boş yanıt';break}
       if(r.status===400&&/api key|API_KEY/i.test(msg)||r.status===401||r.status===403)throw new KeyErr('Bağlantı kodun geçersiz ya da kapatılmış.');
       if(r.status===400&&!plain&&!/model/i.test(msg))continue;
       if(r.status===404||r.status===400&&/model/i.test(msg)){last=m+' ('+r.status+')';break}
@@ -819,7 +830,7 @@ const CFG=window.KA_FIREBASE;
 if(!CFG||!CFG.apiKey||!CFG.projectId)return; // ayar yoksa hiçbir şey görünmez
 const V='10.12.2',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const FLAG='ka_fb',SYNC='ka_fb_sync';
-const NOSYNC=new Set(['ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
+const NOSYNC=new Set(['ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
 const MAX=800000;
 let FB=null,loading=null,user=null,dirty=new Set(),timer=null,applying=false;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{Storage.prototype._kaSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{Storage.prototype._kaDel.call(localStorage,k)}catch(e){}},keys:()=>{try{return Object.keys(localStorage)}catch(e){return[]}}};
