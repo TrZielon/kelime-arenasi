@@ -3,7 +3,7 @@
 // Açık bir vekil (proxy) olmasın diye yalnızca aşağıdaki adreslere ve yollara izin verilir.
 const BASES = {
   openai: 'https://api.openai.com/v1',
-  deepseek: 'https://api.deepseek.com/v1',
+  deepseek: 'https://api.deepseek.com',
   xai: 'https://api.x.ai/v1',
   mistral: 'https://api.mistral.ai/v1',
   openrouter: 'https://openrouter.ai/api/v1',
