@@ -93,7 +93,7 @@ async function gemini(model, key, prompt, maxTokens, image, ocr, wantJson, plain
     } catch (e) {
       status = 504; j = {}; // zaman aşımı ya da bağlantı hatası
     } finally { clearTimeout(tm); }
-    if ((status === 429 || status >= 500) && attempt < 2 && deadline - Date.now() > 15000) {
+    if (((status === 429 && !(search && !plain)) || status >= 500) && attempt < 2 && deadline - Date.now() > 15000) {
       await new Promise(res => setTimeout(res, 1200 * (attempt + 1)));
       continue;
     }
@@ -167,6 +167,7 @@ export default async function handler(req, res) {
     last = { status, json };
     if (status !== 200) errs.push(model + ' ' + status + ': ' + String(msg).slice(0, 90));
     if (status === 200) break;
+    if (search && status === 429) break; // arama kotası yok: diğer modelleri boşuna yorma, aşağıda aramasız yazılır
     const modelProblem = status === 404 || (status === 400 && /model/i.test(msg));
     const busy = status === 429 || status >= 500; // kota dolduysa ya da model yoğunsa sıradaki modele geç
     if (!modelProblem && !busy) break;
