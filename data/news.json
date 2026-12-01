@@ -1,6 +1,444 @@
 {
-  "updated": "2026-11-30T06:20:23.147Z",
+  "updated": "2026-12-01T06:21:08.599Z",
   "items": [
+    {
+      "id": "mx4b6g6vdqi2",
+      "date": "2026-12-01",
+      "category": "World",
+      "title": "Retired Israeli Generals Protect Palestinian Olive Harvesters",
+      "src": "https://www.bbc.co.uk/news/articles/cv5y1pzre737o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/18fb/live/36cfa290-ece1-11f1-bea7-dbdff43ac2cf.jpg",
+      "levels": {
+        "1": {
+          "text": "A group of retired Israeli generals is helping Palestinians in the West Bank. The generals want to protect the Palestinians from settler attacks. This year, there is a surge in settler violence. The violence happens while Palestinians harvest their olives. The olive harvest is very important to the local people. The former army leaders go to the fields to stop the attacks. They stand with the workers to keep them safe. The retired generals hope their help can prevent more violence during this harvest season.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "Israeli generals are starting a new army in the West Bank.",
+                "Palestinian farmers are moving to new lands.",
+                "Settlers are helping Palestinians harvest olives.",
+                "Retired Israeli generals are helping protect Palestinian olive harvesters."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does 'surge' mean in the story?",
+              "opts": [
+                "A small change",
+                "A quiet day",
+                "A slow drop",
+                "A sudden increase"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "Why are the retired generals going to the fields?",
+              "opts": [
+                "To buy olives",
+                "To sell farmland",
+                "To prevent attacks on Palestinians",
+                "To plant new trees"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE according to the text?",
+              "opts": [
+                "The generals are helping during the olive harvest.",
+                "Settler violence decreased this year.",
+                "Active soldiers are doing this work.",
+                "The olive harvest is not important to local people."
+              ],
+              "ans": 0
+            }
+          ]
+        },
+        "2": {
+          "text": "A group of retired Israeli generals has taken action to protect Palestinian farmers in the West Bank. This year, there has been a sudden surge in settler violence against local Palestinians. The attacks often occur during the crucial olive harvesting season. To prevent further violence, these former military leaders travel to the olive groves to stand alongside the harvesters. They use their presence to deter attackers and keep the workers safe. The retired generals hope that their actions will reduce conflict and allow the Palestinians to gather their crop without fear of violence.",
+          "quiz": [
+            {
+              "q": "What is the main focus of this news article?",
+              "opts": [
+                "Military training for retired officers",
+                "The history of olive harvesting in the West Bank",
+                "A new law about olive farming",
+                "Former Israeli generals protecting Palestinians from settler violence"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "In the text, what does 'prevent' mean?",
+              "opts": [
+                "To watch quietly",
+                "To ask for help",
+                "To make something grow faster",
+                "To stop something from happening"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "When do the settler attacks often happen?",
+              "opts": [
+                "During military parades",
+                "During the olive harvest",
+                "During city festivals",
+                "During the winter snow"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "The generals are attacking the farmers.",
+                "The retired generals are trying to stop attacks.",
+                "Palestinians are avoiding the olive fields completely.",
+                "There was less settler violence this year."
+              ],
+              "ans": 1
+            }
+          ]
+        },
+        "3": {
+          "text": "Following a surge in settler violence this year, a group of retired Israeli generals has stepped in to protect Palestinians in the West Bank. The heightened violence poses a significant threat to Palestinian farmers who are currently harvesting their olives, a vital activity for the local community. To address this situation, the former military commanders are physically accompanying the workers into the olive groves. Their goal is to prevent further conflict and deter potential violent attacks against the harvesters. By placing themselves between the settlers and the Palestinian farmers, these retired officers aim to ensure that the annual olive harvest can proceed safely despite the rise in tension across the region.",
+          "quiz": [
+            {
+              "q": "What is the main subject of the text?",
+              "opts": [
+                "New military tactics used by Israeli settlers",
+                "Government plans to halt the olive harvest in the West Bank",
+                "Retired Israeli generals intervening to protect Palestinian olive harvesters from settler attacks",
+                "A financial crisis affecting West Bank olive farmers"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "What does 'deter' mean as used in the context of the story?",
+              "opts": [
+                "To collect a harvest",
+                "To organize a celebration",
+                "To encourage someone to act",
+                "To discourage or prevent someone from doing something"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What has happened regarding settler violence this year?",
+              "opts": [
+                "It has completely stopped.",
+                "It has decreased significantly.",
+                "It has been forgotten.",
+                "It has experienced a surge."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "Which statement is TRUE according to the text?",
+              "opts": [
+                "The former generals are working to stop the olive harvest.",
+                "The olive harvest is a vital activity for the local community.",
+                "Settler violence has gone down this year.",
+                "The generals are encouraging settler attacks."
+              ],
+              "ans": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx4b5swlih7j",
+      "date": "2026-12-01",
+      "category": "World",
+      "title": "US judge pauses planned firing squad execution of Fort Hood attacker",
+      "src": "https://www.bbc.co.uk/news/articles/cw30gv1myq3vo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/925e/live/a14aee40-ed13-11f1-99a1-253766e7ad8b.jpg",
+      "levels": {
+        "1": {
+          "text": "In 2009, Nidal Hasan attacked Fort Hood. He shot and killed 13 unarmed soldiers. He also injured dozens of other people during the attack. The government planned to execute him on December 3. The plan was to use a firing squad. However, a US judge recently paused this execution. Now, the planned execution will not happen on that day. People are following the news about the judge's decision.",
+          "quiz": [
+            {
+              "q": "What is the main idea of the story?",
+              "opts": [
+                "Thirteen soldiers were saved from an attack.",
+                "A US judge stopped a planned execution of a shooter.",
+                "Nidal Hasan was set free by a judge.",
+                "Fort Hood is planning a new military event."
+              ],
+              "ans": 1
+            },
+            {
+              "q": "What does 'unarmed' mean in the text?",
+              "opts": [
+                "Wearing a military uniform",
+                "Not carrying weapons",
+                "Having strong arms",
+                "Carrying many weapons"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "How many soldiers were killed in the 2009 attack?",
+              "opts": [
+                "30 soldiers",
+                "13 soldiers",
+                "3 soldiers",
+                "12 soldiers"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is TRUE according to the text?",
+              "opts": [
+                "The attack happened in December 2023.",
+                "Nidal Hasan injured only one person.",
+                "The judge ordered the execution to happen faster.",
+                "The planned execution method was a firing squad."
+              ],
+              "ans": 3
+            }
+          ]
+        },
+        "2": {
+          "text": "Nidal Hasan carried out a deadly attack at Fort Hood in 2009. During the event, he shot and killed 13 unarmed soldiers and injured dozens of other individuals. Because of his crimes, he was scheduled to be executed on December 3 by a firing squad. However, a US judge has recently paused the planned execution. This legal decision stops the military from carrying out the execution on the scheduled date. The case has drawn attention because of the violent history of the 2009 attack and the rare use of a firing squad. For now, the legal process is on hold following the judge's order.",
+          "quiz": [
+            {
+              "q": "What is the main focus of this news article?",
+              "opts": [
+                "The recovery of soldiers injured in 2009",
+                "New laws regarding the use of firing squads",
+                "The history of the Fort Hood military base",
+                "A judge pausing the planned execution of Nidal Hasan"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the word 'paused' mean in the text?",
+              "opts": [
+                "Cancelled forever",
+                "Started immediately",
+                "Stopped temporarily",
+                "Finished completely"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "When was Nidal Hasan originally scheduled to be executed?",
+              "opts": [
+                "On December 3",
+                "In dozens of days",
+                "On November 13",
+                "In 2009"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Which statement is FALSE according to the text?",
+              "opts": [
+                "Nidal Hasan killed 13 unarmed soldiers.",
+                "A US judge paused the planned execution.",
+                "Dozens of people were injured in the attack.",
+                "The victims of the shooting were armed soldiers."
+              ],
+              "ans": 3
+            }
+          ]
+        },
+        "3": {
+          "text": "A United States judge has paused the planned execution of Nidal Hasan, the perpetrator of the 2009 Fort Hood attack. Hasan was scheduled to face a firing squad on December 3 for his actions during the tragic incident, in which he shot and killed 13 unarmed soldiers and injured dozens of others. The judge's ruling temporarily halts the execution process, preventing it from proceeding on the specified date. The 2009 shooting at the military base remains one of the most severe attacks on US military personnel on domestic soil. The decision to execute Hasan by firing squad had marked a significant development in his long-standing legal case. However, with the judge's intervention, the planned December 3 execution is officially on hold while further legal considerations take place.",
+          "quiz": [
+            {
+              "q": "What main event is described in the article?",
+              "opts": [
+                "A US judge halted the scheduled execution of Nidal Hasan.",
+                "A military court sentenced a soldier to life in prison.",
+                "Fort Hood suffered another attack targeting unarmed soldiers.",
+                "The US government banned the use of firing squads."
+              ],
+              "ans": 0
+            },
+            {
+              "q": "What does 'perpetrator' mean as used in the text?",
+              "opts": [
+                "A person who carries out a harmful or illegal act",
+                "A judge who makes legal decisions",
+                "A victim injured in a shooting",
+                "A soldier who defends a military base"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "Who did Nidal Hasan kill during the 2009 attack?",
+              "opts": [
+                "13 armed officers",
+                "Dozens of judges",
+                "13 unarmed soldiers",
+                "3 December guards"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE based on the text?",
+              "opts": [
+                "Nidal Hasan was scheduled to be executed by lethal injection.",
+                "The attack took place on December 3, 2009.",
+                "No one survived the attack at Fort Hood.",
+                "The judge's ruling stops the execution from happening on December 3."
+              ],
+              "ans": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mx4b5u52wf71",
+      "date": "2026-12-01",
+      "category": "World",
+      "title": "Los Angeles Braces for Storms and Floods",
+      "src": "https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/4493/live/d4b509d0-ed10-11f1-a32f-214c4e6a6a34.jpg",
+      "levels": {
+        "1": {
+          "text": "Los Angeles is getting ready for a big winter storm. This storm is very strong and dangerous. It can bring life-threatening rain and flash floods. This news comes just a few days after other bad weather events in California. First, a powerful earthquake shook the state. Then, record-high tidal waves hit the coast. Now, people in Los Angeles must prepare for this new storm. It could cause many problems for the city and make travel unsafe. People need to be careful and stay safe during the dangerous winter weather.",
+          "quiz": [
+            {
+              "q": "What is the main idea of this text?",
+              "opts": [
+                "A big earthquake just hit Los Angeles today.",
+                "Winter weather in California is always very warm.",
+                "Tidal waves are destroying all of California.",
+                "Los Angeles is preparing for a dangerous winter storm."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the word 'bracing' mean in this news story?",
+              "opts": [
+                "Getting ready for something difficult",
+                "Sleeping for a long time",
+                "Building a new house",
+                "Running away from home"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "What happened to California just days before the storm announcement?",
+              "opts": [
+                "A strong earthquake and high tidal waves",
+                "Heavy snow in the desert",
+                "A hot summer sun",
+                "A big fire in the mountains"
+              ],
+              "ans": 0
+            },
+            {
+              "q": "True or False: The text says the new winter storm is weak and safe.",
+              "opts": [
+                "False",
+                "The text does not mention the storm",
+                "True",
+                "It was only safe yesterday"
+              ],
+              "ans": 0
+            }
+          ]
+        },
+        "2": {
+          "text": "Los Angeles is currently bracing for a powerful winter storm that could bring life-threatening conditions. Officials warn that the area may face severe weather and dangerous flash floods. This situation is particularly difficult because California experienced other natural events just days ago. Recently, a powerful earthquake rocked the entire state. Soon after the earthquake, California's coast was hit by record-high tidal waves. Now, residents must quickly prepare for another serious threat. The incoming winter storm is expected to cause major disruptions across Los Angeles. Emergency services are asking people to remain alert as the dangerous weather approaches the region.",
+          "quiz": [
+            {
+              "q": "What is the main topic of the news article?",
+              "opts": [
+                "Record-high tidal waves are currently flooding the desert.",
+                "An earthquake destroyed the city of Los Angeles.",
+                "Los Angeles faces a dangerous winter storm after recent disasters.",
+                "California is recovering from a hot summer."
+              ],
+              "ans": 2
+            },
+            {
+              "q": "In the text, what does 'powerful' mean?",
+              "opts": [
+                "Very quiet",
+                "Very strong",
+                "Very slow",
+                "Very small"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which event occurred in California right after the powerful earthquake?",
+              "opts": [
+                "A long drought started",
+                "Heavy snow covered Los Angeles",
+                "Record-high tidal waves hit the coast",
+                "A major volcanic eruption occurred"
+              ],
+              "ans": 2
+            },
+            {
+              "q": "Which statement is TRUE according to the passage?",
+              "opts": [
+                "Tidal waves hit California months after the earthquake.",
+                "Los Angeles had no weather problems before this storm.",
+                "The winter storm will only bring light rain.",
+                "California experienced an earthquake just days ago."
+              ],
+              "ans": 3
+            }
+          ]
+        },
+        "3": {
+          "text": "Los Angeles is bracing for an exceptionally powerful winter storm that authorities warn could trigger life-threatening conditions and flash floods across the region. The threat comes at a particularly vulnerable time for California, which was rocked by a powerful earthquake just days earlier. Following the seismic event, the state's coastline was battered by record-high tidal waves. Now, residents and local officials are forced to rapidly prepare for yet another severe natural hazard. The impending storm is expected to produce intense precipitation, raising significant concerns about flash flooding in low-lying areas. With memories of the recent earthquake and historic high tides still fresh, the city is taking urgent precautions. Emergency planners are urging the public to stay informed and prepare for potential disruptions as the severe weather system moves in.",
+          "quiz": [
+            {
+              "q": "What is the main focus of this report?",
+              "opts": [
+                "A powerful earthquake recently destroyed the entire city of Los Angeles.",
+                "Local officials are predicting warm and dry weather for California.",
+                "California emergency services are stopping all traffic due to tidal waves.",
+                "Los Angeles is preparing for a severe winter storm following recent seismic and coastal events."
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What does the phrase 'rocked by' mean in the context of the story?",
+              "opts": [
+                "Calmed down by",
+                "Painted red by",
+                "Built up by",
+                "Severely shaken by"
+              ],
+              "ans": 3
+            },
+            {
+              "q": "What coastal phenomenon hit California shortly after the earthquake?",
+              "opts": [
+                "Unusually low ocean tides",
+                "Record-high tidal waves",
+                "A sudden ice freeze",
+                "A massive oil spill"
+              ],
+              "ans": 1
+            },
+            {
+              "q": "Which statement is FALSE based on the text?",
+              "opts": [
+                "The record-high tidal waves occurred weeks before the earthquake.",
+                "California experienced a powerful earthquake days before the storm warning.",
+                "Los Angeles is taking precautions for the incoming storm.",
+                "The winter storm poses a risk of life-threatening flash floods."
+              ],
+              "ans": 0
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "mx2vpkmxxnq1",
       "date": "2026-11-30",
@@ -3938,444 +4376,6 @@
                 "Imran Khan fears he may not return alive."
               ],
               "ans": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwivjneusae8",
-      "date": "2026-11-16",
-      "category": "World",
-      "title": "Zelensky Urges US and Musk to Lift Starlink Restrictions",
-      "src": "https://www.bbc.co.uk/news/articles/c6m25zg88k45o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/9a51/live/78372760-e180-11f1-9386-1b849272ca8f.jpg",
-      "levels": {
-        "1": {
-          "text": "President Zelensky is the leader of Ukraine. He asks the US and Elon Musk for help. He wants them to lift restrictions on Starlink internet. Ukrainian people use Starlink for internet connection. Now, the internet is slowed down. President Zelensky says this slow internet makes things hard. It is difficult to stop Russian attacks because of the slow connection. He asks the US and Musk to be on the right side of history. He wants full internet speed to help his country stay safe from attacks.",
-          "quiz": [
-            {
-              "q": "What is the main idea of this news story?",
-              "opts": [
-                "Russia is buying Starlink from Elon Musk.",
-                "The US is building a new internet system.",
-                "Ukraine needs faster internet to help stop attacks.",
-                "Elon Musk is visiting Ukraine today."
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What does 'restrictions' mean in this text?",
-              "opts": [
-                "Fast movements",
-                "Rules that limit something",
-                "Free gifts",
-                "New weapons"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Who is the president of Ukraine?",
-              "opts": [
-                "President Zelensky",
-                "Vladimir Putin",
-                "Joe Biden",
-                "Elon Musk"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "True or False: The slow internet makes it easy to stop Russian attacks.",
-              "opts": [
-                "False",
-                "True",
-                "Only on weekends",
-                "The text does not say"
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "2": {
-          "text": "Ukrainian President Zelensky is appealing to the United States and Elon Musk to remove restrictions on the Starlink satellite internet system. Currently, the internet service in the region has been slowed down. President Zelensky explained that this reduced internet speed is creating serious problems for his country. Specifically, he stated that the slowed-down internet is making it very difficult for Ukrainian forces to stop Russian attacks effectively. To solve this issue, Zelensky is asking both the US government and Musk to act and be on the 'right side of history' by lifting the limits on Starlink so Ukraine can better defend itself.",
-          "quiz": [
-            {
-              "q": "Why is President Zelensky asking for Starlink restrictions to be lifted?",
-              "opts": [
-                "To sell internet to other countries",
-                "To help stop Russian attacks",
-                "To start a new tech company",
-                "To stream videos faster"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What does the word 'appealing' mean in this context?",
-              "opts": [
-                "Playing a game",
-                "Making a serious request",
-                "Closing a business",
-                "Running away"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "Which service is experiencing a slowdown?",
-              "opts": [
-                "The national railway",
-                "Postal delivery services",
-                "Local television stations",
-                "Starlink satellite internet"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "True or False: President Zelensky asked the US and Musk to be on the 'right side of history'.",
-              "opts": [
-                "True",
-                "He only asked Musk",
-                "He only asked the US",
-                "False"
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "3": {
-          "text": "Ukrainian President Volodymyr Zelensky has directly called on the United States and billionaire Elon Musk to lift current restrictions placed on the Starlink internet service. According to Zelensky, the recent operational slowdown of the satellite internet network is actively hindering Ukraine's military capabilities. He emphasized that the degraded internet connection is making it increasingly difficult for Ukrainian defenders to counter and stop ongoing Russian attacks across the country. Urging swift action, Zelensky called on both American leaders and Musk to stand on the 'right side of history' by fully restoring the service capabilities. Without reliable, high-speed internet provided by Starlink, defense operations against incoming strikes face significant operational challenges during the conflict.",
-          "quiz": [
-            {
-              "q": "What is the central message of President Zelensky's statement?",
-              "opts": [
-                "Starlink is no longer useful in Ukraine.",
-                "Ukraine plans to launch its own satellite network.",
-                "Restoring full Starlink service is vital to countering Russian attacks.",
-                "The US has refused to provide further aid to Ukraine."
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What does the word 'hindering' mean in the passage?",
-              "opts": [
-                "Creating new jobs",
-                "Making something difficult or slow",
-                "Making something easier",
-                "Fixing broken machines"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What specific issue is currently affecting Ukraine's military capabilities?",
-              "opts": [
-                "Slowed-down Starlink internet",
-                "A shortage of food supplies",
-                "Extreme winter weather",
-                "A lack of vehicles"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "True or False: President Zelensky stated that the slowed-down internet makes it easier to stop attacks.",
-              "opts": [
-                "The text says it only affects civilians",
-                "The text says it has no effect",
-                "False",
-                "True"
-              ],
-              "ans": 2
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwivjqzff6r4",
-      "date": "2026-11-16",
-      "category": "World",
-      "title": "Yemeni forces' retreat leaves Houthis in control of key Red Sea waterway",
-      "src": "https://www.bbc.co.uk/news/articles/cqvg2xgyvnjpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/e0bf/live/84ae2db0-e165-11f1-9e72-69608c7a1547.jpg",
-      "levels": {
-        "1": {
-          "text": "Saudi-backed forces left their spots near the Bab al-Mandab Strait. This is a very key waterway in the Red Sea. Now, Houthi fighters control this important area. The Saudi-backed forces said they had to move their troops. They need to defend Aden. Aden is their interim capital. The move helps the Houthi fighters gain more power in the region. People watch this area because it is important for ships. The military groups are changing their positions in Yemen right now as the situation changes.",
-          "quiz": [
-            {
-              "q": "What is the main idea of the story?",
-              "opts": [
-                "Ships are no longer using the Red Sea waterway.",
-                "Houthi fighters moved their troops to Aden.",
-                "Aden is a new city in the Red Sea.",
-                "Saudi-backed forces left a key Red Sea area to defend Aden."
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What does 'interim' mean in the text?",
-              "opts": [
-                "Large",
-                "Old",
-                "Temporary",
-                "Permanent"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "Why did the Saudi-backed forces move their troops?",
-              "opts": [
-                "To defend their interim capital Aden",
-                "To help the Houthis",
-                "To leave Yemen completely",
-                "To attack new ships"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "True or false: Houthi fighters now control the Bab al-Mandab Strait.",
-              "opts": [
-                "False",
-                "Only Saudi forces control it",
-                "The text does not say",
-                "True"
-              ],
-              "ans": 3
-            }
-          ]
-        },
-        "2": {
-          "text": "Saudi-backed military forces have withdrawn from their positions near the Bab al-Mandab Strait. This location is a key waterway in the Red Sea. Because of this movement, Houthi fighters are now in control of the vital area. Representatives from the Saudi-backed forces explained the reason for the retreat. They stated that they are moving their troops to defend Aden, which serves as their interim capital. This strategic change in troop positions alters the situation in Yemen, as the Houthis take over the important maritime route while the other forces focus on protecting their capital.",
-          "quiz": [
-            {
-              "q": "What main event is described in the article?",
-              "opts": [
-                "Saudi-backed forces moved away from a Red Sea waterway to protect Aden.",
-                "Aden was captured by new fighters.",
-                "The Red Sea was closed to all ships.",
-                "Houthis retreated from Aden."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "In this text, what does 'vital' mean?",
-              "opts": [
-                "Very important",
-                "Slow",
-                "Dangerous",
-                "Small"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which city is the interim capital for the Saudi-backed forces?",
-              "opts": [
-                "Red Sea",
-                "Houthi",
-                "Aden",
-                "Bab al-Mandab"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "True or false: The Saudi-backed forces moved their troops to attack the Bab al-Mandab Strait.",
-              "opts": [
-                "False",
-                "The forces stayed in place",
-                "True",
-                "The text says they moved to defend Aden"
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "3": {
-          "text": "Saudi-backed forces in Yemen have executed a strategic retreat from their positions along the Bab al-Mandab Strait, a key waterway situated in the Red Sea. The departure of these troops has left Houthi fighters in control of the crucial maritime route. According to statements from the Saudi-backed forces, the decision to relocate their military personnel was made in order to bolster defenses around Aden. Aden currently serves as the forces' interim capital. This redeployment shifts the regional dynamic, granting the Houthi movement authority over the strategically vital Red Sea passage while the Saudi-backed coalition prioritizes the protection of their main political and administrative hub against potential threats.",
-          "quiz": [
-            {
-              "q": "Which statement best summarizes the news report?",
-              "opts": [
-                "Houthi forces gained control of a key Red Sea waterway after Saudi-backed troops redeployed to Aden.",
-                "Aden was abandoned by Saudi-backed forces to secure the Red Sea.",
-                "The Bab al-Mandab Strait was closed due to military fighting.",
-                "Saudi-backed forces captured the Bab al-Mandab Strait from the Houthis."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "What does the word 'relocate' mean in the context of the story?",
-              "opts": [
-                "To stop fighting",
-                "To move to a different place",
-                "To attack an enemy",
-                "To build a new city"
-              ],
-              "ans": 1
-            },
-            {
-              "q": "What is the current function of Aden for the Saudi-backed forces?",
-              "opts": [
-                "It is a Red Sea port for Houthis.",
-                "It is an abandoned military base.",
-                "It is a secondary trading route.",
-                "It is their interim capital."
-              ],
-              "ans": 3
-            },
-            {
-              "q": "True or false: The Houthi fighters retreated to defend their capital city of Aden.",
-              "opts": [
-                "True",
-                "Saudi forces left Aden to the Houthis",
-                "The text does not mention the Houthis",
-                "False"
-              ],
-              "ans": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "mwivjo9etomc",
-      "date": "2026-11-16",
-      "category": "World",
-      "title": "Suspected China Spy Linked to Nvidia's Ex-Boss Left in 2025",
-      "src": "https://www.bbc.co.uk/news/articles/cmdx1vpprk9vo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "img": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/fa43/live/e2a9a870-e10d-11f1-93e1-3b657b665bcf.jpg",
-      "levels": {
-        "1": {
-          "text": "There is a scandal with the company Nvidia. People have questions about advanced AI chips. The US has restrictions on these chips. People want to know if the chips went to China anyway. A suspected spy for China was linked to a former boss at Nvidia. The company Megaspeed says this person left in 2025. Now, many people are talking about the rules for AI technology.",
-          "quiz": [
-            {
-              "q": "What is the main topic of the story?",
-              "opts": [
-                "A new computer game by Nvidia",
-                "A new factory opening in 2025",
-                "How to make AI chips at home",
-                "Questions about AI chips going to China"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "In the story, what does the word 'restrictions' mean?",
-              "opts": [
-                "Free gifts for everyone",
-                "New ideas for businesses",
-                "Rules that limit something",
-                "Fast computer speeds"
-              ],
-              "ans": 2
-            },
-            {
-              "q": "When did the suspected spy leave Megaspeed?",
-              "opts": [
-                "In 2020",
-                "In 2023",
-                "In 2024",
-                "In 2025"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Which statement is TRUE according to the story?",
-              "opts": [
-                "Megaspeed said the person left in 2025.",
-                "The US has no restrictions on AI chips.",
-                "Nvidia is a company that only makes phones.",
-                "No one has questions about Nvidia."
-              ],
-              "ans": 0
-            }
-          ]
-        },
-        "2": {
-          "text": "A recent scandal involving the technology company Nvidia has raised serious questions. People are asking whether advanced artificial intelligence chips ended up in China. The United States has strict restrictions to prevent these high-tech chips from going there. However, concerns remain about where the products actually went. Reports show that a suspected spy for China was connected to a former boss at Nvidia. According to the company Megaspeed, this suspected spy left the firm in 2025. The situation has created renewed focus on how advanced technology is controlled globally.",
-          "quiz": [
-            {
-              "q": "What is the main idea of this text?",
-              "opts": [
-                "Megaspeed is buying Nvidia to make better chips.",
-                "Nvidia is closing all of its offices in China.",
-                "A scandal raised concerns about Nvidia AI chips reaching China.",
-                "The US is removing all restrictions on advanced technology."
-              ],
-              "ans": 2
-            },
-            {
-              "q": "What does the word 'advanced' mean in the text?",
-              "opts": [
-                "Modern and highly developed",
-                "Very old and broken",
-                "Slow and cheap",
-                "Easy to understand"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Who was the suspected spy linked to?",
-              "opts": [
-                "A former boss at Nvidia",
-                "A worker at a store",
-                "An engineer at a school",
-                "A current US president"
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which statement is TRUE based on the text?",
-              "opts": [
-                "The US encourages sending all AI chips to China.",
-                "The suspected spy currently works as Nvidia's boss.",
-                "Nvidia announced it did not make any AI chips.",
-                "Megaspeed claims the suspected spy left in 2025."
-              ],
-              "ans": 3
-            }
-          ]
-        },
-        "3": {
-          "text": "A growing scandal surrounding chipmaker Nvidia has raised intense scrutiny over whether advanced artificial intelligence chips reached China despite strict US trade restrictions. The regulations were designed to keep cutting-edge technology out of Chinese hands, but doubts persist about compliance. Adding to the controversy, a suspected spy for China was linked to a former Nvidia executive. Addressing the allegations, the company Megaspeed stated that the individual in question left the organization in 2025. The incident highlights ongoing challenges in enforcing technological safeguards.",
-          "quiz": [
-            {
-              "q": "What is the main focus of this article?",
-              "opts": [
-                "How Megaspeed creates new artificial intelligence software",
-                "The retirement plans of Nvidia's current executive team",
-                "A trade agreement between the US and China in 2025",
-                "Concerns over Nvidia AI chips reaching China despite US limits"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "Which word is closest in meaning to 'scrutiny' as used in the context of the story?",
-              "opts": [
-                "Complete ignorance",
-                "Casual agreement",
-                "Sudden celebration",
-                "Careful examination"
-              ],
-              "ans": 3
-            },
-            {
-              "q": "What did Megaspeed say about the suspected spy?",
-              "opts": [
-                "The person left the company in 2025.",
-                "The person never worked for Megaspeed.",
-                "The person moved to Nvidia in 2025.",
-                "The person was just hired as the new boss."
-              ],
-              "ans": 0
-            },
-            {
-              "q": "Which of the following statements is TRUE according to the passage?",
-              "opts": [
-                "Megaspeed confirmed the suspected spy departed in 2025.",
-                "US restrictions failed because no rules were ever created.",
-                "China officially bought Megaspeed to get AI chips.",
-                "Nvidia's former boss was proven to be a spy for the US."
-              ],
-              "ans": 0
             }
           ]
         }
