@@ -5,12 +5,28 @@
    Eski adresten ilk geçişte cihazdaki ilerleme (localStorage) adresin # kısmıyla taşınır; # sunucuya gönderilmez. */
 const KA_HOST='pharosapp.vercel.app',KA_OLDS=['kelime-arenasi-d8zm.vercel.app','kelime-arenasi.vercel.app'];
 const h=location.hostname,tail=location.pathname+location.search;
+/* Döngü kesici: sayfa 30 sn içinde 5+ kez açıldıysa 10 dk boyunca hiçbir otomatik yenileme/yönlendirme yapılmaz; nedenler kaydedilir */
+const LG=(()=>{try{return JSON.parse(localStorage.getItem('ka_rl_log')||'[]')}catch(e){return[]}})();
+let NOLOOP=false;
+try{const now=Date.now();let nt='';try{nt=performance.getEntriesByType('navigation')[0].type}catch(e){}
+  let rf='';try{rf=document.referrer?new URL(document.referrer):''}catch(e){}
+  const byLink=rf&&rf.origin===location.origin&&rf.pathname!==location.pathname;
+  if(!byLink)LG.push({t:now,u:location.href.slice(0,70),n:nt});while(LG.length>14)LG.shift();
+  const until=+localStorage.getItem('ka_noloop')||0;
+  if(LG.filter(x=>!x.r&&now-x.t<30000).length>=5&&until<now){localStorage.setItem('ka_noloop',String(now+600000))}
+  NOLOOP=(+localStorage.getItem('ka_noloop')||0)>now;
+  localStorage.setItem('ka_rl_log',JSON.stringify(LG))}catch(e){}
+const why=r=>{try{LG.push({t:Date.now(),r});while(LG.length>14)LG.shift();localStorage.setItem('ka_rl_log',JSON.stringify(LG))}catch(e){}};
+window.KA_WHY=why;window.KA_NOLOOP=()=>NOLOOP;
+if(NOLOOP)addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7c2d12;color:#fff;padding:12px 14px;border-radius:14px;font:600 13px/1.45 system-ui;box-shadow:0 8px 30px #0005';
+  b.innerHTML='Sayfa art arda yenilendiği için otomatik yenilemeyi 10 dakika durdurdum; şimdi rahatça çalışabilirsin. Bu kutunun ekran görüntüsünü Claude\'a gönder:<br><small style="opacity:.85;word-break:break-all">'+LG.slice(-8).map(x=>new Date(x.t).toTimeString().slice(0,8)+' '+(x.r||((x.n||'')+' '+x.u))).join('<br>')+'</small> <button style="margin-left:6px;border:0;border-radius:8px;padding:3px 8px">Kapat</button>';
+  b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b)});
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 const zip=async(u,inv)=>{const cs=inv?new DecompressionStream('gzip'):new CompressionStream('gzip');return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(cs)).arrayBuffer())};
-if(KA_OLDS.includes(h)){
+if(KA_OLDS.includes(h)&&!NOLOOP){
   let sent=false;try{sent=localStorage.getItem('ka_mig_sent')==='1'}catch(e){}
-  const go=frag=>location.replace('https://'+KA_HOST+tail+(frag||location.hash));
+  const go=frag=>{why('eski adres → pharosapp');location.replace('https://'+KA_HOST+tail+(frag||location.hash))};
   if(sent){go();return}
   try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}
     const raw=new TextEncoder().encode(JSON.stringify(o));
@@ -21,7 +37,7 @@ if(KA_OLDS.includes(h)){
     else fin(sp+'p.'+b64e(raw));
   }catch(e){go()}
   return}
-if(h!==KA_HOST&&!/-git-/.test(h)&&/^kelime-arenasi-d8zm-.+\.vercel\.app$/.test(h)){location.replace('https://'+KA_HOST+tail+location.hash);return}
+if(h!==KA_HOST&&!/-git-/.test(h)&&/^kelime-arenasi-d8zm-.+\.vercel\.app$/.test(h)&&!NOLOOP){why('geçici adres → pharosapp');location.replace('https://'+KA_HOST+tail+location.hash);return}
 if(/^#kamig2?=/.test(location.hash)){
   // #kamig=DATA (ilk taşıma) ya da #kamig2=KAYNAK|DATA (her eski adres bir kez; mevcut verinin üstüne yazmadan birleştirir)
   let t=location.hash.replace(/^#kamig2?=/,''),src='kelime-arenasi-d8zm.vercel.app';const bar=t.indexOf('|');if(bar>0){src=t.slice(0,bar);t=t.slice(bar+1)}
@@ -36,7 +52,7 @@ if(/^#kamig2?=/.test(location.hash)){
         if(L.getItem(lk)==null)L.setItem(lk,o[k])})}
     L.setItem('ka_mig_done','1');L.setItem(flag,'1')}catch(e){}};
   if(t.indexOf('p.')===0){put(b64d(t.slice(2)));clean()}
-  else if(t.indexOf('z.')===0&&window.DecompressionStream){document.documentElement.style.visibility='hidden';zip(b64d(t.slice(2)),1).then(put).catch(()=>{}).then(()=>{clean();location.reload()});return}
+  else if(t.indexOf('z.')===0&&window.DecompressionStream){document.documentElement.style.visibility='hidden';zip(b64d(t.slice(2)),1).then(put).catch(()=>{}).then(()=>{clean();why('veri taşıma sonrası');if(!NOLOOP)location.reload();else document.documentElement.style.visibility=''});return}
   else clean();
 }
 const KA=window.KA={};
@@ -342,7 +358,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=47" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=48" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -887,7 +903,8 @@ function softReload(msg){
   try{if(typeof KA.onPulled==='function'&&KA.onPulled()!==false){KA.toast&&KA.toast(msg);return}}catch(e){}
   const last=Number(ls.get('ka_rl_t')||0);
   if(Date.now()-last<180000){KA.toast&&KA.toast(msg+' Görmek için sayfayı yenile.');return}
-  ls.set('ka_rl_t',String(Date.now()));KA.toast&&KA.toast(msg);setTimeout(()=>location.reload(),900);
+  if(window.KA_NOLOOP&&KA_NOLOOP()){KA.toast&&KA.toast(msg+' Görmek için sayfayı yenile.');return}
+  ls.set('ka_rl_t',String(Date.now()));window.KA_WHY&&KA_WHY('eşitleme: '+msg.slice(0,30));KA.toast&&KA.toast(msg);setTimeout(()=>location.reload(),900);
 }
 async function firstSync(){
   try{
