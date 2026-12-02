@@ -331,7 +331,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=44" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=45" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -833,7 +833,7 @@ const CFG=window.KA_FIREBASE;
 if(!CFG||!CFG.apiKey||!CFG.projectId)return; // ayar yoksa hiçbir şey görünmez
 const V='10.12.2',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const FLAG='ka_fb',SYNC='ka_fb_sync';
-const NOSYNC=new Set(['ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
+const NOSYNC=new Set(['ka_rl_t','ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
 const MAX=800000;
 let FB=null,loading=null,user=null,dirty=new Set(),timer=null,applying=false;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{Storage.prototype._kaSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{Storage.prototype._kaDel.call(localStorage,k)}catch(e){}},keys:()=>{try{return Object.keys(localStorage)}catch(e){return[]}}};
@@ -872,6 +872,12 @@ async function pushKeys(keys){
   }
   ls.set(SYNC,String(now));chip();
 }
+function softReload(msg){
+  try{if(typeof KA.onPulled==='function'&&KA.onPulled()!==false){KA.toast&&KA.toast(msg);return}}catch(e){}
+  const last=Number(ls.get('ka_rl_t')||0);
+  if(Date.now()-last<180000){KA.toast&&KA.toast(msg+' Görmek için sayfayı yenile.');return}
+  ls.set('ka_rl_t',String(Date.now()));KA.toast&&KA.toast(msg);setTimeout(()=>location.reload(),900);
+}
 async function firstSync(){
   try{
     setState('Eşitleniyor…');
@@ -889,8 +895,7 @@ async function firstSync(){
     if(!ls.get(SYNC))ls.set(SYNC,String(Date.now()));
     const t=Number(ls.get(SYNC)||0);ls.set('ka_fb_pull',String(t));
     setState('');
-    let rl0=false;try{rl0=sessionStorage.getItem('ka_fb_rl')==='1';sessionStorage.removeItem('ka_fb_rl')}catch(e){}
-    if(down&&!rl0){KA.toast&&KA.toast('Hesabındaki veriler bu cihaza aktarıldı.');setTimeout(()=>{try{sessionStorage.setItem('ka_fb_rl','1')}catch(e){}location.reload()},900)}
+    if(down)softReload('Hesabındaki veriler bu cihaza aktarıldı.');
     else KA.toast&&KA.toast('Hesabın bağlandı. Verilerin artık bulutta da güvende.');
   }catch(e){applying=false;setState('Eşitlenemedi: '+(e.code||e.message||''))}
 }
@@ -901,17 +906,18 @@ async function pullNew(){
     const q=FB.fs.query(kv(),FB.fs.where('t','>',since));
     const s=await FB.fs.getDocs(q);let n=0,max=since;
     applying=true;
-    s.forEach(d=>{const x=d.data(),k=toLocal(dec(d.id));if(x.t>max)max=x.t;if(ls.get(k)!==x.v){ls.set(k,x.v);n++}});
+    // bu cihazda henüz gönderilmemiş değişikliği olan kayıtların üzerine yazma; yazılamayanı sayma
+    s.forEach(d=>{const x=d.data(),ck=dec(d.id),k=toLocal(ck);if(x.t>max)max=x.t;if(dirty.has(ck))return;if(ls.get(k)!==x.v){ls.set(k,x.v);if(ls.get(k)===x.v)n++}});
     applying=false;
     ls.set('ka_fb_pull',String(Math.max(max,Number(ls.get(SYNC)||0))));
-    let rl=false;try{rl=sessionStorage.getItem('ka_fb_rl')==='1';sessionStorage.removeItem('ka_fb_rl')}catch(e){}
-    if(n&&!rl){KA.toast&&KA.toast('Diğer cihazındaki değişiklikler alındı.');setTimeout(()=>{try{sessionStorage.setItem('ka_fb_rl','1')}catch(e){}location.reload()},900)}
+    if(n)softReload('Diğer cihazındaki değişiklikler alındı.');
   }catch(e){applying=false}
 }
 function mark(k){if(applying||!user||!syncable(k))return;dirty.add(toCloud(k));clearTimeout(timer);timer=setTimeout(flush,4000)}
 async function flush(){const ks=[...dirty];dirty.clear();try{await pushKeys(ks)}catch(e){ks.forEach(k=>dirty.add(k))}}
 addEventListener('pagehide',()=>{if(dirty.size)flush()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty.size)flush();if(document.visibilityState==='visible'&&user)pullNew()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty.size)flush();if(document.visibilityState==='visible'&&user){clearTimeout(pullT);pullT=setTimeout(async()=>{if(dirty.size)await flush();pullNew()},400)}});
+let pullT=0;
 /* yerel kayıtlardaki her değişikliği yakala */
 if(!Storage.prototype._kaSet){
   Storage.prototype._kaSet=Storage.prototype.setItem;Storage.prototype._kaDel=Storage.prototype.removeItem;
