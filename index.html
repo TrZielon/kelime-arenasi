@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=46">
+<link rel="stylesheet" href="ortak.css?v=47">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=46"></script><script src="ortak.js?v=46"></script>
+<script src="firebase-config.js?v=47"></script><script src="ortak.js?v=47"></script>
 <script>
 (function(){
 'use strict';
@@ -802,15 +802,16 @@ function pickEsle(i,el){
 /* ---------- 3-4. Seç ve Yaz (bütün kelimeler) ---------- */
 let Q=null;
 const near=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();if(Math.abs(a.length-b.length)>1)return false;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]<=1};
+const sib=(a,b)=>!!(a.grp&&a.grp===b.grp)||(a.syn||[]).includes(b.en.toLowerCase())||(b.syn||[]).includes(a.en.toLowerCase());
 function wordOpts(x,dirEn,m){
   m=m||pickM(x);const mine=MEAN(x).map(mKey);
   if(dirEn){
-    const pool=withTr().filter(o=>o!==x&&!MEAN(o).some(v=>mine.includes(mKey(v))));
+    const pool=withTr().filter(o=>o!==x&&!sib(o,x)&&!MEAN(o).some(v=>mine.includes(mKey(v))));
     const d=shuf(pool).sort((a,b)=>Math.abs(String(a.tr).length-m.length)-Math.abs(String(b.tr).length-m.length)).slice(0,8);
     const used=new Set([mKey(m)]),opts=[m];shuf(d).forEach(o=>{if(opts.length>=4)return;const v=pickM(o);if(!used.has(mKey(v))){used.add(mKey(v));opts.push(v)}});
     const r=shuf(opts);r.m=m;r.ans=m;return r;
   }
-  const L=x.en.length,pool=withTr().filter(o=>o!==x&&o.en.toLowerCase()!==x.en.toLowerCase()&&!sharesM(o,m));
+  const L=x.en.length,pool=withTr().filter(o=>o!==x&&!sib(o,x)&&o.en.toLowerCase()!==x.en.toLowerCase()&&!sharesM(o,m));
   const d=shuf(pool).sort((a,b)=>Math.abs(a.en.length-L)-Math.abs(b.en.length-L)).slice(0,8);
   const r=shuf([x.en,...shuf(d).slice(0,3).map(o=>o.en)]);r.m=m;r.ans=x.en;return r;
 }
@@ -1495,6 +1496,7 @@ function modalNew(){
     const w=parse(el.querySelector('#pw').value);
     if(!w.length){el.querySelector('#pfs').textContent='Önce en az bir kelime ekle.';return}
     const p=mkPack('p'+Date.now().toString(36),(el.querySelector('#pn').value||'').trim()||'Yeni liste',w);
+    if(el._meta)p.items.forEach(x=>{const m=el._meta[x.en.toLowerCase()];if(m){if(m.grp)x.grp=m.grp;if(m.syn&&m.syn.length)x.syn=m.syn.slice()}});
     KA.savePack(p,true);KA.activeId(p.id);close();renderHome();KA.toast(w.length+' kelimelik liste oluşturuldu.');
     setTimeout(async()=>{try{await runAudit(p)}catch(e){}try{slashSplit(p);await smPass(p)}catch(e){}prepare()},300);
   };
@@ -1582,6 +1584,35 @@ async function docxText(f){
     else walk(c)}};
   walk(doc.documentElement);return out;
 }
+/* Not tipi listeler: "Ceza" başlığı altında Punishment / Penalty / ~fine gibi */
+function needsStruct(txt,W){
+  if(!/[çğıöşüÇĞİÖŞÜ]/.test(txt)&&W.length>=3)return false;
+  const L=txt.split(/\n/).map(x=>x.trim()).filter(Boolean);if(L.length<6)return false;
+  if(W.length<3)return txt.length>200;
+  const noTr=W.filter(x=>!x.tr).length/W.length,single=L.filter(l=>/^~?\s*[A-Za-z][A-Za-z' -]{1,30}$/.test(l)).length/L.length;
+  return noTr>.5&&single>.3;
+}
+const NOTSYS=`Sen bir kelime notunu düzenleyen asistansın. Aşağıdaki metin bir öğrencinin kelime çalışma notundan (PDF/Word) çıkarıldı.
+Notta genelde TÜRKÇE bir başlık (örn. "Ceza", "Amaç, hedef") ve altında alt alta o anlam ailesinden İNGİLİZCE kelimeler var. "~" ile işaretli olanlar yakın ama tam eş anlamlı olmayan kelimeler.
+Görevin: metindeki her İNGİLİZCE kelimeyi ya da kalıbı çıkar.
+- "en": kelime yazıldığı gibi, "~" ve madde işaretleri olmadan, küçük harf (özel isim değilse).
+- "tr": BU kelimenin KENDİ en doğru Türkçe karşılığı, başlıktaki anlam ailesine uygun; 1-3 karşılık, virgülle. Aynı gruptaki kelimelere aynı anlamı kopyalama; aralarındaki farkı yansıt (örn. punishment: ceza; penalty: ceza, yaptırım; fine: para cezası).
+- "grp": ait olduğu Türkçe başlık (yoksa "").
+Yazar adı, sayfa başlıkları, açıklama paragrafları ve Türkçe başlıklar kelime DEĞİLDİR; atla. Hiçbir kelimeyi atlama, sırayı koru.
+Sadece JSON döndür: {"items":[{"en":"","tr":"","grp":""}]}`;
+async function structList(txt,say){
+  const L=txt.split(/\n/).map(x=>x.replace(/\s+$/,'')).filter(x=>x.trim());const parts=[];let c='';
+  L.forEach(l=>{if(c.length+l.length>3500&&/[çğıöşüÇĞİÖŞÜ]|^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+(,|$)/.test(l.trim())){parts.push(c);c=''}c+=l+'\n'});if(c.trim())parts.push(c);
+  const res=new Array(parts.length);let done=0,i=0;
+  const work=async()=>{while(i<parts.length){const k=i++;const r=await KA.askJ(NOTSYS,parts[k],{tier:'quality',ms:70000});
+    res[k]=(r.json&&Array.isArray(r.json.items)?r.json.items:[]).filter(x=>x&&typeof x.en==='string'&&/[a-z]/i.test(x.en)&&x.en.length<60);done++;say&&say(`Kelimeler ayrıştırılıyor · ${done}/${parts.length} bölüm`)}};
+  await Promise.all(Array.from({length:Math.min(3,parts.length)},work));
+  const all=res.flat().filter(Boolean),seen=new Set(),out=[];
+  all.forEach(x=>{const en=x.en.replace(/^[~•\-–\s]+/,'').trim();const k=en.toLowerCase();if(!en||seen.has(k))return;seen.add(k);out.push({en,tr:String(x.tr||'').trim(),grp:String(x.grp||'').trim()})});
+  const G={};out.forEach(x=>{if(x.grp)(G[x.grp]=G[x.grp]||[]).push(x.en.toLowerCase())});
+  out.forEach(x=>{if(x.grp)x.syn=(G[x.grp]||[]).filter(v=>v!==x.en.toLowerCase()&&/^[a-z' -]{2,28}$/.test(v)).slice(0,6)});
+  return out;
+}
 async function importFile(f,el){
   const out=el.querySelector('#pfs');out.innerHTML='<span class="ka-spin"></span> Dosya okunuyor…';
   try{
@@ -1597,10 +1628,15 @@ async function importFile(f,el){
       txt=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value.replace(/<br\s*\/?>|<\/(p|li|tr|h\d)>/gi,'\n').replace(/<\/t[dh]>/gi,'\t').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;|&#160;/g,' ');}
     }else if(ext==='doc'){out.textContent='Eski .doc biçimi okunamıyor. Word\'de “Farklı kaydet → .docx” yapıp tekrar yükle.';return}
     else txt=await f.text();
-    const n=parse(txt).length,ta=el.querySelector('#pw');
-    ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+parse(txt).map(x=>x.tr?x.en+' - '+x.tr:x.en).join('\n');
+    let W=parse(txt),how='';
+    // Türkçe başlık altında alt alta eş anlamlılar gibi düz satırlarla çözülemeyen notlar: yapay zekâ düzenler
+    if(needsStruct(txt,W)){out.innerHTML='<span class="ka-spin"></span> Not düzeni algılandı (başlık altında kelime grupları). Kelimeler anlamlarıyla ayrıştırılıyor…';
+      const S=await structList(txt,t=>{out.innerHTML='<span class="ka-spin"></span> '+esc(t)});if(S&&S.length>=Math.max(3,W.length*.5)){W=S;how=' · gruplar korundu, her kelimeye kendi anlamı verildi'}}
+    const n=W.length,ta=el.querySelector('#pw');
+    el._meta=el._meta||{};W.forEach(x=>{if(x.grp||x.syn)el._meta[x.en.toLowerCase()]={grp:x.grp||'',syn:x.syn||[]}});
+    ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+W.map(x=>x.tr?x.en+' - '+x.tr:x.en).join('\n');
     const pn=el.querySelector('#pn');if(!pn.value)pn.value=f.name.replace(/\.[^.]+$/,'');
-    out.textContent=n?`${n} kelime bulundu. Kontrol edip “Listeyi oluştur”a bas.`:'Dosyada kelime bulunamadı. Taranmış bir PDF olabilir.';
+    out.textContent=n?`${n} kelime bulundu${how}. Kontrol edip “Listeyi oluştur”a bas.`:'Dosyada kelime bulunamadı. Taranmış bir PDF olabilir.';
   }catch(e){out.textContent='Dosya okunamadı: '+e.message}
 }
 function modalExplore(){
