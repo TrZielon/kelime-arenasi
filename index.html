@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=48">
+<link rel="stylesheet" href="ortak.css?v=49">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=48"></script><script src="ortak.js?v=48"></script>
+<script src="firebase-config.js?v=49"></script><script src="ortak.js?v=49"></script>
 <script>
 (function(){
 'use strict';
@@ -1497,7 +1497,8 @@ function modalNew(){
     if(!w.length){el.querySelector('#pfs').textContent='Önce en az bir kelime ekle.';return}
     const p=mkPack('p'+Date.now().toString(36),(el.querySelector('#pn').value||'').trim()||'Yeni liste',w);
     if(el._meta)p.items.forEach(x=>{const m=el._meta[x.en.toLowerCase()];if(m){if(m.grp)x.grp=m.grp;if(m.syn&&m.syn.length)x.syn=m.syn.slice()}});
-    KA.savePack(p,true);KA.activeId(p.id);close();renderHome();KA.toast(w.length+' kelimelik liste oluşturuldu.');
+    if(!KA.savePack(p,true)||!KA.getPack(p.id)){el.querySelector('#pfs').innerHTML='<b style="color:var(--bad)">Liste kaydedilemedi: tarayıcının hafızası dolu ('+KA.storageKB()+' KB).</b> Önbellekleri temizledim ama yetmedi; eski bir listeyi silip tekrar dene ya da hesabını bağla.';return}
+    KA.activeId(p.id);close();renderHome();KA.toast(w.length+' kelimelik liste oluşturuldu.');
     setTimeout(async()=>{try{await runAudit(p)}catch(e){}try{slashSplit(p);await smPass(p)}catch(e){}prepare()},300);
   };
 }

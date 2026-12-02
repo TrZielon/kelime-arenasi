@@ -19,7 +19,7 @@ try{const now=Date.now();let nt='';try{nt=performance.getEntriesByType('navigati
 const why=r=>{try{LG.push({t:Date.now(),r});while(LG.length>14)LG.shift();localStorage.setItem('ka_rl_log',JSON.stringify(LG))}catch(e){}};
 window.KA_WHY=why;window.KA_NOLOOP=()=>NOLOOP;
 if(NOLOOP)addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7c2d12;color:#fff;padding:12px 14px;border-radius:14px;font:600 13px/1.45 system-ui;box-shadow:0 8px 30px #0005';
-  b.innerHTML='Sayfa art arda yenilendiği için otomatik yenilemeyi 10 dakika durdurdum; şimdi rahatça çalışabilirsin. Bu kutunun ekran görüntüsünü Claude\'a gönder:<br><small style="opacity:.85;word-break:break-all">'+LG.slice(-8).map(x=>new Date(x.t).toTimeString().slice(0,8)+' '+(x.r||((x.n||'')+' '+x.u))).join('<br>')+'</small> <button style="margin-left:6px;border:0;border-radius:8px;padding:3px 8px">Kapat</button>';
+  b.innerHTML='Sayfa art arda yenilendiği için otomatik yenilemeyi 10 dakika durdurdum; şimdi rahatça çalışabilirsin. Bu kutunun ekran görüntüsünü Claude\'a gönder:<br><small>Hafıza: '+(window.KA&&KA.storageKB?KA.storageKB():'?')+' KB</small><br><small style="opacity:.85;word-break:break-all">'+LG.slice(-8).map(x=>new Date(x.t).toTimeString().slice(0,8)+' '+(x.r||((x.n||'')+' '+x.u))).join('<br>')+'</small> <button style="margin-left:6px;border:0;border-radius:8px;padding:3px 8px">Kapat</button>';
   b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b)});
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
@@ -65,10 +65,22 @@ KA.forms=en=>String(en||'').toLowerCase().split(/\s*[\/~]\s*/).map(v=>v.trim()).
 const S=KA.store={
   get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   raw(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}},
+  set(k,v){const val=typeof v==='string'?v:JSON.stringify(v);try{localStorage.setItem(k,val);return true}catch(e){
+    // hafıza dolu: yeniden üretilebilen önbellekleri boşalt ve bir kez daha dene
+    if(KA.freeSpace&&KA.freeSpace(k)){try{localStorage.setItem(k,val);return true}catch(e2){}}
+    KA.fullWarn&&KA.fullWarn();return false}},
   del(k){try{localStorage.removeItem(k)}catch(e){}},
   keys(){try{return Object.keys(localStorage)}catch(e){return[]}}
 };
+/* Tarayıcı hafızası (yaklaşık 5 MB) dolunca: önce yeniden üretilebilen önbellekler silinir; kelime listelerine ve ilerlemeye dokunulmaz */
+KA.storageKB=()=>{let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return Math.round(n*2/1024)};
+KA.freeSpace=keep=>{let freed=0;const del=k=>{if(k===keep)return;try{const v=localStorage.getItem(k);if(v!=null){freed+=v.length;(Storage.prototype._kaDel||Storage.prototype.removeItem).call(localStorage,k)}}catch(e){}};
+  const ks=(()=>{try{return Object.keys(localStorage)}catch(e){return[]}})();
+  ['ka_dergi_art','ka_dergi_day','ka_lex','ka_dict','ka_yzchk','ka_rl_log'].forEach(del);
+  ks.filter(k=>/^ka_(gen_|ss_|dg_q:)/.test(k)).forEach(del);
+  if(freed<200000)['ka_bu','ka_ders','ka_deneme','ka_atolye_st'].forEach(del);
+  return freed>0};
+let fullShown=0;KA.fullWarn=()=>{if(Date.now()-fullShown<20000)return;fullShown=Date.now();setTimeout(()=>KA.toast&&KA.toast('Tarayıcı hafızası dolu ('+KA.storageKB()+' KB), kayıt yapılamadı. Ayarlar → hesabını bağla ya da eski listelerden birini sil.'),50)};
 KA.uid=()=>{let u=S.raw('ka_uid','');if(!u){u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);S.set('ka_uid',u)}return u};
 
 /* ---------- Kelime listeleri (eski kayıtlarla uyumlu) ---------- */
@@ -87,9 +99,9 @@ KA.getPack=id=>{const d=S.get(pre()+id,null);return d?Object.assign({id},d):null
 const saveT={};
 KA.savePack=(p,now)=>{
   if(!p||!p.id)return;
-  const w=()=>{const {id,...rest}=p;S.set(pre()+id,rest)};
+  const w=()=>{const {id,...rest}=p;return S.set(pre()+id,rest)};
   clearTimeout(saveT[p.id]);
-  if(now)w();else saveT[p.id]=setTimeout(w,250);
+  if(now)return w();saveT[p.id]=setTimeout(w,250);return true;
 };
 KA.deletePack=id=>{S.del(pre()+id);if(KA.activeId()===id)S.del('ka_active_pack_id')};
 KA.activeId=v=>{if(v!==undefined){S.set('ka_active_pack_id',v)}return S.raw('ka_active_pack_id','')};
@@ -358,7 +370,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=48" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=49" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
