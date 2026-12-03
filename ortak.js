@@ -61,11 +61,46 @@ const esc=KA.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<'
 KA.shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 KA.forms=en=>String(en||'').toLowerCase().split(/\s*[\/~]\s*/).map(v=>v.trim()).filter(Boolean);
 
+/* LZ sıkıştırma (lz-string algoritması, MIT; UTF-16 çıktı) — büyük listeleri tarayıcı hafızasına 3-6 kat küçük yazmak için */
+const LZ=(()=>{const f=String.fromCharCode;
+function _c(u,bits,gc){if(u==null)return'';let i,v,dict={},create={},wc,w='',enlarge=2,size=3,nb=2,data=[],val=0,pos=0,ii;
+ for(ii=0;ii<u.length;ii++){const c=u.charAt(ii);if(!Object.prototype.hasOwnProperty.call(dict,c)){dict[c]=size++;create[c]=true}
+  wc=w+c;if(Object.prototype.hasOwnProperty.call(dict,wc))w=wc;else{
+   if(Object.prototype.hasOwnProperty.call(create,w)){
+    if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){val=val<<1;if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++}v=w.charCodeAt(0);for(i=0;i<8;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+    else{v=1;for(i=0;i<nb;i++){val=(val<<1)|v;if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+    enlarge--;if(enlarge==0){enlarge=Math.pow(2,nb);nb++}delete create[w]}
+   else{v=dict[w];for(i=0;i<nb;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+   enlarge--;if(enlarge==0){enlarge=Math.pow(2,nb);nb++}dict[wc]=size++;w=String(c)}}
+ if(w!==''){if(Object.prototype.hasOwnProperty.call(create,w)){
+   if(w.charCodeAt(0)<256){for(i=0;i<nb;i++){val=val<<1;if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++}v=w.charCodeAt(0);for(i=0;i<8;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+   else{v=1;for(i=0;i<nb;i++){val=(val<<1)|v;if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v=0}v=w.charCodeAt(0);for(i=0;i<16;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+   enlarge--;if(enlarge==0){enlarge=Math.pow(2,nb);nb++}delete create[w]}
+  else{v=dict[w];for(i=0;i<nb;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}}
+  enlarge--;if(enlarge==0){enlarge=Math.pow(2,nb);nb++}}
+ v=2;for(i=0;i<nb;i++){val=(val<<1)|(v&1);if(pos==bits-1){pos=0;data.push(gc(val));val=0}else pos++;v>>=1}
+ while(true){val=val<<1;if(pos==bits-1){data.push(gc(val));break}else pos++}
+ return data.join('')}
+function _d(len,reset,next){let dict=[],enlarge=4,size=4,nb=3,entry='',res=[],i,w,bits,resb,maxp,power,c,data={val:next(0),pos:reset,index:1};
+ for(i=0;i<3;i++)dict[i]=i;
+ const rd=n=>{bits=0;maxp=Math.pow(2,n);power=1;while(power!=maxp){resb=data.val&data.pos;data.pos>>=1;if(data.pos==0){data.pos=reset;data.val=next(data.index++)}bits|=(resb>0?1:0)*power;power<<=1}return bits};
+ const nx=rd(2);switch(nx){case 0:c=f(rd(8));break;case 1:c=f(rd(16));break;case 2:return''}
+ dict[3]=c;w=c;res.push(c);
+ while(true){if(data.index>len)return'';c=rd(nb);
+  switch(c){case 0:dict[size++]=f(rd(8));c=size-1;enlarge--;break;case 1:dict[size++]=f(rd(16));c=size-1;enlarge--;break;case 2:return res.join('')}
+  if(enlarge==0){enlarge=Math.pow(2,nb);nb++}
+  if(dict[c])entry=dict[c];else if(c===size)entry=w+w.charAt(0);else return null;
+  res.push(entry);dict[size++]=w+entry.charAt(0);enlarge--;w=entry;if(enlarge==0){enlarge=Math.pow(2,nb);nb++}}}
+return {z:s=>s==null?'':_c(s,15,a=>f(a+32))+' ',u:s=>s==null?'':s==''?null:_d(s.length,16384,i=>s.charCodeAt(i)-32)};})();
+const ZM='\u2063LZ';KA.LZ=LZ;
+const unz=v=>typeof v==='string'&&v.startsWith(ZM)?(LZ.u(v.slice(ZM.length))||''):v;KA.unz=unz;
+// kelime listeleri (db:) 4 KB'den büyükse sıkıştırılarak yazılır; okurken kendiliğinden açılır
+const zipv=(k,val)=>k.startsWith('db:')&&val.length>4000&&!val.startsWith(ZM)?ZM+LZ.z(val):val;
 /* ---------- Güvenli kayıt ---------- */
 const S=KA.store={
-  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-  raw(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},
-  set(k,v){const val=typeof v==='string'?v:JSON.stringify(v);try{localStorage.setItem(k,val);return true}catch(e){
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(unz(v))}catch(e){return d}},
+  raw(k,d){try{const v=localStorage.getItem(k);return v==null?d:unz(v)}catch(e){return d}},
+  set(k,v){let val=typeof v==='string'?v:JSON.stringify(v);try{val=zipv(k,val)}catch(e){}try{localStorage.setItem(k,val);return true}catch(e){
     // hafıza dolu: yeniden üretilebilen önbellekleri boşalt ve bir kez daha dene
     if(KA.freeSpace&&KA.freeSpace(k)){try{localStorage.setItem(k,val);return true}catch(e2){}}
     KA.fullWarn&&KA.fullWarn();return false}},
@@ -80,11 +115,35 @@ KA.freeSpace=keep=>{let freed=0;const del=k=>{if(k===keep)return;try{const v=loc
   ks.filter(k=>/^ka_(gen_|ss_|dg_q:)/.test(k)).forEach(del);
   if(freed<200000)['ka_bu','ka_ders','ka_deneme','ka_atolye_st'].forEach(del);
   return freed>0};
-let fullShown=0;KA.fullWarn=()=>{if(Date.now()-fullShown<20000)return;fullShown=Date.now();setTimeout(()=>KA.toast&&KA.toast('Tarayıcı hafızası dolu ('+KA.storageKB()+' KB), kayıt yapılamadı. Ayarlar → hesabını bağla ya da eski listelerden birini sil.'),50)};
+let fullShown=0;KA.fullWarn=()=>{if(Date.now()-fullShown<20000)return;fullShown=Date.now();setTimeout(()=>KA.storageManager&&KA.storageManager(true),50)};
+KA.storageManager=full=>{
+  const name=k=>{if(k.startsWith('db:')){const d=S.get(k,null);return d&&(d.name||d.title)?'Liste: '+(d.name||d.title):k.endsWith('/meta')?'İstatistikler':k.endsWith('/daylog')?'Günlük kayıt':'Liste kaydı'}
+    return {ka_dict:'Sözlük önbelleği',ka_lex:'Kelime kartı önbelleği',ka_dergi_art:'Dergi yazıları',ka_ders:'Dinleme dersleri',ka_deneme:'Deneme sınavları',ka_dava2:'Dava dosyaları',ka_rw1:'Ravenwood',ka_bu:'Sinyal kayıtları',ka_packs_backup_v4:'Eski liste yedeği',ka_atolye_st:'Atölye',ka_lab2:'Lab'}[k]||k};
+  const rows=(()=>{const o=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o.push([k,(localStorage.getItem(k)||'').length])}}catch(e){}return o.sort((a,b)=>b[1]-a[1]).slice(0,10)})();
+  const kb=n=>n>1e5?Math.round(n*2/1024)+' KB':(n*2/1024).toFixed(1)+' KB';
+  if(!KA.modal){KA.toast&&KA.toast('Tarayıcı hafızası dolu ('+KA.storageKB()+' KB).');return}
+  const {el,close}=KA.modal(`<span class="eyebrow">Tarayıcı hafızası</span><h2 style="margin:6px 0 6px">${full?'Hafıza doldu, kayıt yapılamadı':'Hafıza kullanımı'}</h2><p class="mut" style="margin:0 0 12px">Toplam ${KA.storageKB()} KB (tarayıcılar yaklaşık 5000-10000 KB'ye izin verir). En çok yer kaplayanlar aşağıda; gereksiz olanı silebilirsin. Listelerini silmeden önce hesabını bağladıysan buluttan geri gelebilir.</p>
+   <div style="display:grid;gap:6px">${rows.map(([k,n])=>`<div class="row" style="justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis"><b>${esc(name(k))}</b> <span class="mut">· ${kb(n)}</span></span><button class="btn btn-ghost btn-sm" data-sdel="${esc(k)}">Sil</button></div>`).join('')}</div>`);
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-sdel]');if(!b)return;const k=b.dataset.sdel;if(k.startsWith('db:')&&!confirm('“'+name(k)+'” bu cihazdan silinsin mi?'))return;S.del(k);close();KA.toast&&KA.toast('Silindi. Şimdi '+KA.storageKB()+' KB kullanılıyor.')});
+};
+function tidyStore(){
+  try{if(localStorage.getItem('ka_tidy')==='2')return;}catch(e){return}
+  const ks=(()=>{try{return Object.keys(localStorage)}catch(e){return[]}})(),me=KA.uid(),mp='db:data/users/'+me+'/';
+  const set=(k,v)=>{try{(Storage.prototype._kaSet||Storage.prototype.setItem).call(localStorage,k,v);return true}catch(e){return false}};
+  const del=k=>{try{(Storage.prototype._kaDel||Storage.prototype.removeItem).call(localStorage,k)}catch(e){}};
+  ks.forEach(k=>{const m=k.match(/^db:data\/users\/([^/]+)\/(.+)$/);if(!m||m[1]===me||m[1]==='@')return;
+    const v=localStorage.getItem(k),nk=mp+m[2];
+    // başka kimlikle kalmış liste: bu cihazda aynı liste yoksa buraya taşı (görünür olsun), varsa kopyayı sil
+    if(m[2]!=='meta'&&m[2]!=='daylog'&&localStorage.getItem(nk)==null){del(k);set(nk,v)}else del(k)});
+  ['ka_dict','ka_lex','ka_rl_log'].forEach(k=>{const v=localStorage.getItem(k);if(v&&v.length>300000)del(k)});
+  Object.keys(localStorage).filter(k=>k.startsWith('db:')).forEach(k=>{const v=localStorage.getItem(k);if(v&&v.length>4000&&!v.startsWith(ZM)){try{const z=ZM+LZ.z(v);if(LZ.u(z.slice(ZM.length))===v)set(k,z)}catch(e){}}});
+  set('ka_tidy','2');
+}
 KA.uid=()=>{let u=S.raw('ka_uid','');if(!u){u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);S.set('ka_uid',u)}return u};
 
 /* ---------- Kelime listeleri (eski kayıtlarla uyumlu) ---------- */
 const pre=()=>'db:data/users/'+KA.uid()+'/';
+try{tidyStore()}catch(e){}
 KA.listPacks=()=>{
   const p=pre(),out=[];
   S.keys().filter(k=>k.startsWith(p)&&k!==p+'meta').forEach(k=>{const d=S.get(k,null);if(d&&typeof d==='object'&&Array.isArray(d.items||d.words))out.push(Object.assign({id:k.slice(p.length)},d))});
@@ -370,7 +429,7 @@ KA.nav=(active,o={})=>{
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">
-    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=49" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
+    <a class="ka-brand" href="./" aria-label="Pharos ana sayfa"><img src="favicon.svg?v=50" alt="" width="34" height="34"><svg class="ka-wm" viewBox="-6 -6 270 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path transform="translate(0 0)" d="M4.5 20V80M8.5 40A15.5 15.5 0 1 0 8.5 39.99"/><path transform="translate(51 0)" d="M4.5 0V60M4.5 60V40A15.5 15.5 0 0 1 35.5 40V60"/><path transform="translate(98 0)" d="M35.5 20V60M35.5 40A15.5 15.5 0 1 0 35.5 40.01"/><path transform="translate(145 0)" d="M4.5 20V60M4.5 44C4.5 31 12 24.5 25 24.5"/><path transform="translate(176 0)" d="M4.5 40A15.5 15.5 0 1 0 35.5 40A15.5 15.5 0 1 0 4.5 40Z"/><path transform="translate(223 0)" d="M31 28.5C28.5 24 24 21 17.5 21C10 21 6 25 6 30.5C6 36.5 12 38 17.5 39.3C24.5 41 30.5 43 30.5 49.5C30.5 55.5 25.5 59 17.5 59C11 59 6.5 56 4 51.5"/></g></svg></a>
     <div class="ka-links">${topLinks}</div>
     <div class="ka-tools">
       ${o.stats?`<span class="ka-chip ka-hide-sm" title="Günlük seri"><span style="color:var(--acc-tx)">${KA.ic('flame')}</span><b id="kaStreak">0</b><small>gün</small></span><span class="ka-chip" title="Toplam XP"><span style="color:var(--acc)">${KA.ic('ray')}</span><b id="kaXp">0</b><small class="kl">XP</small></span>`:''}
@@ -872,11 +931,11 @@ const CFG=window.KA_FIREBASE;
 if(!CFG||!CFG.apiKey||!CFG.projectId)return; // ayar yoksa hiçbir şey görünmez
 const V='10.12.2',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const FLAG='ka_fb',SYNC='ka_fb_sync';
-const NOSYNC=new Set(['ka_rl_t','ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
+const NOSYNC=new Set(['ka_dict','ka_lex','ka_rl_log','ka_noloop','ka_tidy','ka_packs_backup_v4','ka_rl_t','ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
 const MAX=800000;
 let FB=null,loading=null,user=null,dirty=new Set(),timer=null,applying=false;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{Storage.prototype._kaSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{Storage.prototype._kaDel.call(localStorage,k)}catch(e){}},keys:()=>{try{return Object.keys(localStorage)}catch(e){return[]}}};
-const syncable=k=>(k.startsWith('ka_')||k.startsWith('db:'))&&!NOSYNC.has(k)&&!k.startsWith('ka_fb')&&k!=='ka_yzchk';
+const syncable=k=>(k.startsWith('ka_')||k.startsWith('db:'))&&!NOSYNC.has(k)&&!k.startsWith('ka_fb')&&k!=='ka_yzchk'&&!/^ka_(gen_|ss_|dg_q:|mig_from)/.test(k)&&!(k.startsWith('db:data/users/')&&!k.startsWith(upre()));
 /* kelime listeleri cihaza özel kimlik içeriyor; bulutta ortak bir biçime çevrilir */
 const upre=()=>'db:data/users/'+KA.uid()+'/';
 const toCloud=k=>k.startsWith(upre())?'db:data/users/@/'+k.slice(upre().length):k;
@@ -899,7 +958,10 @@ async function load(){
 }
 const kv=()=>FB.fs.collection(FB.db,'users',user.uid,'kv');
 /* ---------- eşitleme ---------- */
-async function pullAll(){const s=await FB.fs.getDocs(kv());const out={};s.forEach(d=>{out[dec(d.id)]=d.data()});return out}
+// buluttaki önbellek/eski kimlik kayıtları: indirilmez, buluttan da temizlenir
+const cloudOk=ck=>syncable(toLocal(ck));
+async function cloudClean(ids){if(!ids.length)return;try{for(let i=0;i<ids.length;i+=400){const b=FB.fs.writeBatch(FB.db);ids.slice(i,i+400).forEach(ck=>b.delete(FB.fs.doc(kv(),enc(ck))));await b.commit()}}catch(e){}}
+async function pullAll(){const s=await FB.fs.getDocs(kv());const out={},junk=[];s.forEach(d=>{const ck=dec(d.id);if(cloudOk(ck))out[ck]=d.data();else junk.push(ck)});cloudClean(junk);return out}
 function localAll(){const o={};ls.keys().filter(syncable).forEach(k=>{const v=ls.get(k);if(v!=null&&v.length<MAX)o[toCloud(k)]=v});return o}
 async function pushKeys(keys){
   if(!user||!keys.length)return;
@@ -927,7 +989,8 @@ async function firstSync(){
     if(!ck.length){up=lk}
     else{
       applying=true;
-      ck.forEach(k=>{const c=cloud[k];if(!(k in local)){ls.set(toLocal(k),c.v);down++}else if(local[k]!==c.v){if(String(c.v).length>=String(local[k]).length){ls.set(toLocal(k),c.v);down++}else up.push(k)}});
+      const dl=v=>String(unz(String(v))).length;
+      ck.forEach(k=>{const c=cloud[k];if(!(k in local)){ls.set(toLocal(k),c.v);if(ls.get(toLocal(k))===c.v)down++}else if(local[k]!==c.v&&unz(local[k])!==unz(c.v)){if(dl(c.v)>=dl(local[k])){ls.set(toLocal(k),c.v);if(ls.get(toLocal(k))===c.v)down++}else up.push(k)}});
       lk.forEach(k=>{if(!(k in cloud))up.push(k)});
       applying=false;
     }
@@ -947,7 +1010,7 @@ async function pullNew(){
     const s=await FB.fs.getDocs(q);let n=0,max=since;
     applying=true;
     // bu cihazda henüz gönderilmemiş değişikliği olan kayıtların üzerine yazma; yazılamayanı sayma
-    s.forEach(d=>{const x=d.data(),ck=dec(d.id),k=toLocal(ck);if(x.t>max)max=x.t;if(dirty.has(ck))return;if(ls.get(k)!==x.v){ls.set(k,x.v);if(ls.get(k)===x.v)n++}});
+    s.forEach(d=>{const x=d.data(),ck=dec(d.id),k=toLocal(ck);if(x.t>max)max=x.t;if(dirty.has(ck)||!cloudOk(ck))return;if(ls.get(k)!==x.v){ls.set(k,x.v);if(ls.get(k)===x.v)n++}});
     applying=false;
     ls.set('ka_fb_pull',String(Math.max(max,Number(ls.get(SYNC)||0))));
     if(n)softReload('Diğer cihazındaki değişiklikler alındı.');
