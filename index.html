@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=50">
+<link rel="stylesheet" href="ortak.css?v=51">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=50"></script><script src="ortak.js?v=50"></script>
+<script src="firebase-config.js?v=51"></script><script src="ortak.js?v=51"></script>
 <script>
 (function(){
 'use strict';
@@ -1456,16 +1456,16 @@ async function prepare(){
   try{
     let todo=p.items.filter(x=>!x.tr),done=0;
     await pool(chunks(todo,40),async c=>{const r=await KA.askJ(TR_SYS,c.map((x,i)=>`${i+1}. ${x.en}`).join('\n'),{tier:'quality'});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(o=>{const x=c[Number(o&&o.i)-1];const tv=Array.isArray(o&&o.tr)?o.tr.map(String).join(', '):String(o&&o.tr||'');if(x&&!x.tr&&tv&&tv.toLowerCase()!==x.en.toLowerCase())x.tr=splitMeans(tv).slice(0,3).join(', ')});done+=c.length;prepMsg(`Anlamlar hazırlanıyor · ${done}/${todo.length}`);KA.savePack(p)},2);
-    todo=p.items.filter(x=>x.tr&&!x.s);done=0;
-    const sentOne=async c=>{const r=await KA.askJ(BATCH,c.map(w=>w.en+' - '+w.tr).join('\n'),{tier:'quality',ms:65000});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(g=>{const it=c.find(x=>x.en.toLowerCase()===String(g&&g.en).toLowerCase());if(it&&g.s)Object.assign(it,{s:String(g.s),st:String(g.st||''),d:Array.isArray(g.d)?g.d.map(String):[],dv:Array.isArray(g.d)&&g.d.length>=3?2:0,dn:String(g.dn||''),gl:lowerKeys(g.gl),mo:g.mo&&typeof g.mo==='object'?g.mo:{},syn:(Array.isArray(g.syn)?g.syn:[]).map(v=>String(v).toLowerCase()).slice(0,4)})});done+=c.length;prepMsg(`Örnek cümleler hazırlanıyor · ${Math.min(done,todo.length)}/${todo.length}`);KA.savePack(p)};
-    await pool(chunks(todo,4),sentOne,2);
-    {const again=p.items.filter(x=>x.tr&&!x.s);if(again.length){prepMsg('Eksik kalan cümleler yeniden deneniyor…');await pool(chunks(again,3),sentOne,2)}}
+    todo=p.items.filter(x=>x.tr&&!x.s);done=0;let pdone=0,gs=[];
+    const sentOne=async c=>{const r=await KA.askJ(BATCH,c.map(w=>w.en+' - '+w.tr).join('\n'),{tier:'quality',ms:65000});if(!r.json){LASTERR=r.err;return}(r.json.items||[]).forEach(g=>{const it=c.find(x=>x.en.toLowerCase()===String(g&&g.en).toLowerCase());if(it&&g.s)Object.assign(it,{s:String(g.s),st:String(g.st||''),d:Array.isArray(g.d)?g.d.map(String):[],dv:Array.isArray(g.d)&&g.d.length>=3?2:0,dn:String(g.dn||''),gl:lowerKeys(g.gl),mo:g.mo&&typeof g.mo==='object'?g.mo:{},syn:(Array.isArray(g.syn)?g.syn:[]).map(v=>String(v).toLowerCase()).slice(0,4)})});done+=c.length;prepMsg(`Paragraflar ${Math.min(pdone,gs.length)}/${gs.length} · cümleler ${Math.min(done,todo.length)}/${todo.length} hazırlanıyor`);KA.savePack(p)};
+    // Fener paragrafları cümleleri beklemez: gruplar hemen kurulur, paragraflar ve cümleler aynı anda yazılır
     const have=new Set(p.groups.flatMap(g=>g.w)),left=p.items.filter(x=>x.tr&&!have.has(x.en)).map(x=>x.en);
     for(let i=0;i<left.length;i+=10)p.groups.push({w:left.slice(i,i+10),text:'',ana:'',gl:{},ok:false});
-    const gs=p.groups.filter(g=>!g.text);done=0;
-    const paraOne=async g=>{const ws=g.w.map(en=>p.items.find(x=>x.en===en)).filter(Boolean);const r=await KA.askJ(PARA_G,'KONU: '+ptop()+'\nKALIPLAR: '+ws.map(x=>x.en+(x.tr?` (${x.tr})`:'')).join(' | '),{ms:65000});if(r.json&&r.json.par){Object.assign(g,{text:String(r.json.par).trim(),ana:String(r.json.ana_fikir||'').trim(),gl:lowerKeys(r.json.gl)})}else LASTERR=r.err;done++;prepMsg(`Paragraflar hazırlanıyor · ${Math.min(done,gs.length)}/${gs.length}`);KA.savePack(p)};
-    await pool(gs,paraOne,2);
-    {const again=p.groups.filter(g=>!g.text);if(again.length){prepMsg('Eksik kalan paragraflar yeniden deneniyor…');await pool(again,paraOne,1)}}
+    gs=p.groups.filter(g=>!g.text);
+    const paraOne=async g=>{const ws=g.w.map(en=>p.items.find(x=>x.en===en)).filter(Boolean);const r=await KA.askJ(PARA_G,'KONU: '+ptop()+'\nKALIPLAR: '+ws.map(x=>x.en+(x.tr?` (${x.tr})`:'')).join(' | '),{ms:65000});if(r.json&&r.json.par){Object.assign(g,{text:String(r.json.par).trim(),ana:String(r.json.ana_fikir||'').trim(),gl:lowerKeys(r.json.gl)})}else LASTERR=r.err;pdone++;prepMsg(`Paragraflar ${Math.min(pdone,gs.length)}/${gs.length} · cümleler ${Math.min(done,todo.length)}/${todo.length} hazırlanıyor`);KA.savePack(p)};
+    const sentRun=async()=>{await pool(chunks(todo,8),sentOne,2);const again=p.items.filter(x=>x.tr&&!x.s);if(again.length){prepMsg('Eksik kalan cümleler yeniden deneniyor…');await pool(chunks(again,4),sentOne,2)}};
+    const paraRun=async()=>{await pool(gs,paraOne,2);const again=p.groups.filter(g=>!g.text);if(again.length){prepMsg('Eksik kalan paragraflar yeniden deneniyor…');await pool(again,paraOne,2)}};
+    await Promise.all([paraRun(),sentRun()]);
     const lexs=new Set(p.items.flatMap(x=>forms(x.en)));
     const txt=[...p.items.map(x=>x.s||''),...p.groups.map(g=>g.text||'')].join(' ');
     const need=[...new Set(txt.toLowerCase().match(/[a-z][a-z'-]*/g)||[])].filter(w=>w.length>2&&!lexs.has(w)&&!p.dict[w]);
