@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=51">
+<link rel="stylesheet" href="ortak.css?v=52">
 <style>
 :root{--inkc:#1f3fb0;--hand:Caveat,"Segoe Print","Bradley Hand",cursive}
 /* ---------- Kütüphane ---------- */
@@ -202,7 +202,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=51"></script><script src="ortak.js?v=51"></script>
+<script src="firebase-config.js?v=52"></script><script src="ortak.js?v=52"></script>
 <script type="module">
 const {$,esc}=KA;const ic=KA.ic;
 const icT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>';
@@ -226,7 +226,7 @@ const TFRE=/\btrue\s*(or|\/|-)\s*false\b|\(\s*T\s*\/\s*F\s*\)|\bT\s*\/\s*F\b|do�
 // Birden fazla şık isteyen soruları bul: "Choose TWO", "Which two…", "iki doğru cevap", "all that apply"
 const NUMW={two:2,three:3,'2':2,'3':3,iki:2,'üç':3};
 function pickOf(t){
-  t=String(t||'');let m;
+  t=String(t||'').replace(/\b(no|not)\s+more\s+than\s+\w+\s+(words?|numbers?)(\s*(\/|or|and)\s*(words?|numbers?))?/gi,'').replace(/en fazla \S+ (kelime|sözcük)/gi,'');let m;
   if(/more than one (answer|option)|all (that|which) apply|one or more|birden (fazla|çok)/i.test(t))return 9;
   if((m=t.match(/\b(?:choose|select|circle|mark|tick|pick|identify|underline|give|find)\s+(?:the\s+|any\s+)?(two|three|TWO|THREE|2|3)\b/i)))return NUMW[m[1].toLowerCase()];
   if((m=t.match(/\b(two|three|2|3)\s+(?:correct\s+|best\s+|right\s+|true\s+)?(?:answers|options|letters|statements|choices|reasons|words|items)\b/i)))return NUMW[m[1].toLowerCase()];
@@ -248,17 +248,18 @@ async function analyse(doc,ocr){
   }
   const empty={pages,qs:[],opts:4,doc:txt.slice(0,60000),scanned:L.length<3};
   if(L.length<3)return empty;
-  const QRE=/^(?:Q(?:uestion)?\s*)?(\d{1,3})\s*[.)]\s*(?=\S)/i;
+  // "1.", "1)", "Q1.", "Question 1:", "Question 1 -" gibi numaralandırmalar
+  const QRE=/^(?:(?:Q(?:uestion)?|Soru)\s*(\d{1,3})\s*[.):\-–]?|(\d{1,3})\s*[.)])\s*(?=\S)/i;
   // Numaralı satırlardan olası diziler kur (okuma parçasının numaralı paragrafları da 1, 2, 3… diye gidebilir)
-  const cand=[];L.forEach((l,i)=>{const m=l.t.match(QRE);if(m&&!/^\d{1,3}\s*[.)]\s*\d/.test(l.t))cand.push({i,n:+m[1]})});
+  const cand=[];L.forEach((l,i)=>{const m=l.t.match(QRE);if(m&&!/^\d{1,3}\s*[.)]\s*\d/.test(l.t))cand.push({i,n:+(m[1]||m[2]),qw:!!m[1]})});
   const seqs=[];
   cand.forEach((c,ci)=>{if(c.n!==1&&!(seqs.length===0&&ci===0&&!cand.some(x=>x.n===1)))return;const sq=[c.i];let want=c.n+1;for(let j=ci+1;j<cand.length;j++)if(cand[j].n===want){sq.push(cand[j].i);want++}seqs.push(sq)});
   // Her öğe için "soru mu, paragraf mı" puanı: şık, soru işareti, boşluk, D/Y, soru kelimesi artı; şıksız uzun metin eksi
-  const OPTRE=/(^|\s)(\(([A-Ea-e])\)|([A-E])[.)]|([a-e])[.)])(?=\s|$)/g,QW=/^(?:\d{1,3}\s*[.)]\s*)(what|why|how|which|who|whom|whose|when|where|according|explain|describe|discuss|summari[sz]e|the (word|phrase|author|writer|passage|text)|in (paragraph|line|the)|choose|complete|write|fill|find|identify|do|does|is|are|can|give|list|state|mention|compare|it can be|we can|which of)/i;
+  const OPTRE=/(^|\s)(\(([A-Ea-e])\)|([A-E])[.)]|([a-e])[.)])(?=\s|$)/g,QW=/^(?:(?:(?:Q(?:uestion)?|Soru)\s*)?\d{1,3}\s*[.):\-–]?\s*)(what|why|how|which|who|whom|whose|when|where|according|explain|describe|discuss|summari[sz]e|the (word|phrase|author|writer|passage|text)|in (paragraph|line|the)|choose|complete|write|fill|find|identify|do|does|is|are|can|give|list|state|mention|compare|it can be|we can|which of)/i;
   const itemScore=(i,nextI)=>{const end=Math.min(nextI==null?L.length:nextI,i+14);let blk=L[i].t,j=i+1;for(;j<end;j++){const a=L[j],b=L[j-1];if(a.p!==b.p||a.top-b.bot>Math.max(a.fs,b.fs)*1.6)break;blk+=' '+a.t}
     let rng='';for(let k=i;k<end;k++)rng+=' '+L[k].t;const letters=new Set();let m;OPTRE.lastIndex=0;while((m=OPTRE.exec(rng)))letters.add((m[3]||m[4]||m[5]).toUpperCase());
     let sc=0;const hasO=['A','B','C'].every(x=>letters.has(x)),q=/\?/.test(blk.slice(0,400)),bl=/_{3,}|\.{5,}|…{2,}/.test(rng),tf=TFRE.test(rng);
-    if(hasO)sc+=4;if(q)sc+=2;if(bl)sc+=2;if(tf)sc+=2;if(QW.test(L[i].t))sc+=1;
+    if(/^(?:Q(?:uestion)?|Soru)\s*\d/i.test(L[i].t))sc+=3;if(hasO)sc+=4;if(q)sc+=2;if(bl)sc+=2;if(tf)sc+=2;if(QW.test(L[i].t))sc+=1;
     if(blk.length>320&&!hasO&&!q&&!bl&&!tf)sc-=3;else if(blk.length>520)sc-=1;
     return sc};
   let starts=[],best=-1e9;
@@ -278,7 +279,7 @@ async function analyse(doc,ocr){
     const [pw,ph]=pages[q.p-1];
     // şıklar
     const mk=[];
-    for(let j=si;j<ei;j++){const l=L[j];if(j>si&&l.p!==L[si].p&&j>=k&&mk.length===0)break;l.parts.forEach(a=>{const re=/(^|\s)(\(([A-Ea-e])\)|([A-E])[.)]|([a-e])[.)])(?=\s|$)/g;let m;const n=a.s.length||1;while((m=re.exec(a.s))){const ci=m.index+m[1].length,len=m[2].length;mk.push({l:(m[3]||m[4]||m[5]).toUpperCase(),p:l.p,x:a.x+a.w*ci/n,y:l.top,w:Math.max(a.w*len/n,l.fs*.55),h:l.bot-l.top})}})}
+    for(let j=si;j<ei;j++){const l=L[j];if(j>si&&l.p>L[si].p+1)break;/* şıklar sonraki sayfaya taşmış olabilir */l.parts.forEach(a=>{const re=/(^|\s)(\(([A-Ea-e])\)|([A-E])[.)]|([a-e])[.)])(?=\s|$)/g;let m;const n=a.s.length||1;while((m=re.exec(a.s))){const ci=m.index+m[1].length,len=m[2].length;mk.push({l:(m[3]||m[4]||m[5]).toUpperCase(),p:l.p,x:a.x+a.w*ci/n,y:l.top,w:Math.max(a.w*len/n,l.fs*.55),h:l.bot-l.top})}})}
     let run=[];for(let i=0;i<mk.length;i++){if(mk[i].l!=='A')continue;const r=[mk[i]];for(let j=i+1;j<mk.length&&r.length<5;j++)if(mk[j].l===String.fromCharCode(65+r.length))r.push(mk[j]);if(r.length>run.length)run=r}
     if(run.length>=3){q.t='mc';q.opts=run.map(o=>({l:o.l,p:o.p,x:r1(o.x),y:r1(o.y),w:r1(o.w),h:r1(o.h)}));maxL=Math.max(maxL,run.length);const pk=pickOf(q.text)||secPk[si]||0;if(pk>1)q.pick=pk>=9?9:Math.min(pk,run.length)}
     else if(TFRE.test(q.text)||/\(\s*(T|F|true|false)\s*\)\s*$/i.test(q.text)||secAt[si]){
@@ -411,7 +412,7 @@ async function upload(files){
     const p1=await doc.getPage(1),vp=p1.getViewport({scale:300/p1.getViewport({scale:1}).width});
     const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await p1.render({canvasContext:c.getContext('2d'),canvas:c,viewport:vp}).promise;
     const id=uid();
-    const ex={id,v:3,ocrL:ocr||null,title,pages:doc.numPages,q:info.qs.length||20,opts:info.opts,qs:info.qs,doc:info.doc,scanned:ocr?false:info.scanned,ocr:!!ocr,detected:!!info.qs.length,
+    const ex={id,v:4,ocrL:ocr||null,title,pages:doc.numPages,q:info.qs.length||20,opts:info.opts,qs:info.qs,doc:info.doc,scanned:ocr?false:info.scanned,ocr:!!ocr,detected:!!info.qs.length,
       ans:{},flags:{},key:{},ai:{},annos:{},elapsed:0,limit:0,created:Date.now(),updated:Date.now(),thumb:c.toDataURL('image/jpeg',.7)};
     await idb.putFile(id,buf);await idb.put(ex);
     task.destroy();
@@ -452,8 +453,8 @@ async function openExam(id){
   setTool(TOOL);setColor(COLOR);
   const L=await lib();
   DOCT=L.getDocument({data:new Uint8Array(buf).slice()});DOC=await DOCT.promise;
-  if(!EX.v||!EX.qs){const info=await analyse(DOC);EX.v=3;EX.qs=info.qs;EX.doc=info.doc;EX.scanned=info.scanned;if(info.qs.length){EX.q=Math.max(info.qs.length,EX.q||0);EX.opts=info.opts;EX.detected=true}save()}
-  else if(EX.v<3&&(!EX.ocr||EX.ocrL)){
+  if(!EX.v||!EX.qs){const info=await analyse(DOC);EX.v=4;EX.qs=info.qs;EX.doc=info.doc;EX.scanned=info.scanned;if(info.qs.length){EX.q=Math.max(info.qs.length,EX.q||0);EX.opts=info.opts;EX.detected=true}save()}
+  else if(EX.v<4&&(!EX.ocr||EX.ocrL)){
     // Eski sürümde numaralı paragraflar soru sanılmış olabilir: soruları yeniden bul, uyan cevapları koru
     const info=await analyse(DOC,EX.ocrL||null);
     if(info.qs.length){const old={};(EX.qs||[]).forEach(q=>old[q.n]=q.t);
@@ -461,7 +462,7 @@ async function openExam(id){
       if(!same){const keep=(o)=>{const r={};Object.keys(o||{}).forEach(k=>{const q=info.qs.find(x=>x.n===+k);if(q&&old[+k]===q.t)r[k]=o[k]});return r};
         EX.ans=keep(EX.ans);EX.key=keep(EX.key);EX.result=null;EX.qs=info.qs;EX.q=info.qs.length;EX.opts=info.opts;EX.detected=true;EX.doc=info.doc;
         setTimeout(()=>KA.toast('Sorular yeniden bulundu: okuma parçasının paragrafları artık soru sayılmıyor.',5200),600)}}
-    EX.v=3;save()}
+    EX.v=4;save()}
   if(!EX.pkv){(EX.qs||[]).forEach(q=>{if(q.t==='mc'&&q.pick==null){const pk=pickOf(q.text);if(pk>1)q.pick=pk>=9?9:Math.min(pk,(q.opts||[]).length||5)}});EX.pkv=1;save()}
   drawSheet();
   const sizes=[];for(let i=1;i<=DOC.numPages;i++){const v=(await DOC.getPage(i)).getViewport({scale:1});sizes.push([v.width,v.height])}
