@@ -56,6 +56,23 @@ if(/^#kamig2?=/.test(location.hash)){
   else clean();
 }
 const KA=window.KA={};
+/* Yeni tasarım denemesi: ?tema=yeni açar, ?tema=eski kapatır; sağ üstteki düğmeyle anında karşılaştırılır */
+(function(){try{
+  const q=new URLSearchParams(location.search).get('tema'),L=localStorage;
+  if(q==='yeni'){L.setItem('ka_tema','yeni');L.setItem('ka_tema_seen','1')}else if(q==='eski')L.setItem('ka_tema','eski');
+  if(!L.getItem('ka_tema_seen'))return;
+  const H=document.documentElement;if(L.getItem('ka_tema')==='yeni')H.dataset.tema='yeni';
+  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema-yeni.css?v=1';document.head.appendChild(ln);
+  addEventListener('DOMContentLoaded',()=>{
+    const b=document.createElement('button');b.className='yn-sw';b.type='button';
+    const lab=()=>{b.innerHTML='<i></i>'+(H.dataset.tema==='yeni'?'Yeni tasarım açık · kapat':'Eski tasarım · yeniyi aç')};lab();
+    b.onclick=()=>{if(H.dataset.tema==='yeni'){delete H.dataset.tema;L.setItem('ka_tema','eski')}else{H.dataset.tema='yeni';L.setItem('ka_tema','yeni')}lab()};
+    document.body.appendChild(b);
+    document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='yeni')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('yn-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+    setTimeout(()=>{if(H.dataset.tema!=='yeni'||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('yn-in');io.unobserve(en.target)}}),{threshold:.1});
+      document.querySelectorAll('.ka-wrap .card').forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add('yn-rv');io.observe(c)}})},700);
+  });
+}catch(e){}})();
 const $=KA.$=(s,r)=>(r||document).querySelector(s);
 const esc=KA.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 KA.shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -931,7 +948,7 @@ const CFG=window.KA_FIREBASE;
 if(!CFG||!CFG.apiKey||!CFG.projectId)return; // ayar yoksa hiçbir şey görünmez
 const V='10.12.2',BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const FLAG='ka_fb',SYNC='ka_fb_sync';
-const NOSYNC=new Set(['ka_dict','ka_lex','ka_rl_log','ka_noloop','ka_tidy','ka_packs_backup_v4','ka_rl_t','ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
+const NOSYNC=new Set(['ka_tema','ka_tema_seen','ka_dict','ka_lex','ka_rl_log','ka_noloop','ka_tidy','ka_packs_backup_v4','ka_rl_t','ka_dergi_art','ka_dergi_day','ka_ai','ka_aiq','ka_aiban','ka_gate','ka_uid','ka_mute','ka_mig_sent','ka_mig_done',FLAG,SYNC]);
 const MAX=800000;
 let FB=null,loading=null,user=null,dirty=new Set(),timer=null,applying=false;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{Storage.prototype._kaSet.call(localStorage,k,v)}catch(e){}},del:k=>{try{Storage.prototype._kaDel.call(localStorage,k)}catch(e){}},keys:()=>{try{return Object.keys(localStorage)}catch(e){return[]}}};
