@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr" data-mode="dark">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharos · animasyon önizlemesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071a1e;--bg2:#0b2328;--card:#0f2b31;--line:#1d3f45;--ink:#e8f4f2;--ink2:#a9c6c2;--mut:#7c9a96;--p:#14b8a6;--p2:#0f766e;--acc:#f59e0b;--ok:#22c55e;--bad:#ef4444;--r:22px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);background:#f59e0b1a;border:1px solid #f59e0b33;padding:4px 10px;border-radius:999px}
+.tag i{font-style:normal;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:700}
+section{padding:46px 0;border-top:1px solid #ffffff0d}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font-size:28px}
+.sh p{margin:6px 0 0;color:var(--ink2);max-width:640px;font-size:14.5px}
+
+/* 1 · Üst bar: kayan aktif sekme (Motion layout animasyonu benzeri) */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#071a1ecc;border-bottom:1px solid #ffffff10}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:24px;font-weight:700}
+.logo b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--p2));font-family:Fraunces;color:#fff}
+.tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:14px;background:#ffffff08;margin-left:8px}
+.tabs button{position:relative;z-index:1;border:0;background:none;color:var(--ink2);font:700 14px "Plus Jakarta Sans";padding:9px 14px;border-radius:10px;cursor:pointer;transition:color .2s}
+.tabs button.on{color:#fff}
+.pillbg{position:absolute;top:4px;height:calc(100% - 8px);border-radius:10px;background:linear-gradient(135deg,#14b8a633,#14b8a61a);border:1px solid #14b8a655;transition:left .45s cubic-bezier(.34,1.4,.5,1),width .45s cubic-bezier(.34,1.4,.5,1)}
+.navr{margin-left:auto;display:flex;gap:10px;align-items:center}
+.aion{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff14}
+.aion i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 #22c55e88;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+
+/* 2 · Kahraman alanı: Aurora arka plan + dönen fener ışığı + bulanıktan netleşen başlık */
+.hero{position:relative;overflow:hidden;padding:80px 0 70px;border-top:0}
+.aurora{position:absolute;inset:-20%;z-index:0;filter:blur(70px);opacity:.55;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:55%;height:60%;left:5%;top:10%;background:#0f766e;animation-duration:20s}
+.aurora span:nth-child(2){width:45%;height:50%;left:45%;top:0;background:#14b8a6;animation-duration:24s;animation-delay:-6s}
+.aurora span:nth-child(3){width:35%;height:40%;left:55%;top:45%;background:#f59e0b;opacity:.55;animation-duration:17s;animation-delay:-3s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,6%) scale(1.15)}100%{transform:translate(-6%,-4%) scale(.95)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.01em}
+.hero h1 .w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(14px)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--p),#5eead4,var(--acc),var(--p));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.hero p.lead{color:var(--ink2);font-size:17px;line-height:1.6;max-width:520px;margin:18px 0 26px}
+.stats{display:flex;gap:26px;margin-top:28px}
+.stats div b{display:block;font:700 34px Fraunces,serif;color:#fff}
+.stats div span{font-size:12.5px;color:var(--mut);font-weight:700}
+.beacon{position:relative;aspect-ratio:1;max-width:380px;justify-self:center;width:100%}
+.beacon svg{width:100%;height:100%;overflow:visible}
+.beam{transform-origin:200px 132px;animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.glow{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* Butonlar */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;border:0;border-radius:14px;padding:14px 22px;font:800 15px "Plus Jakarta Sans";cursor:pointer;color:#fff;text-decoration:none;overflow:hidden}
+.btn-p{background:linear-gradient(135deg,#14b8a6,#0f766e);box-shadow:0 10px 30px -10px #14b8a6aa}
+.btn-p:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .7s}
+.btn-p:hover:after{left:130%}
+.btn-g{background:#ffffff0a;border:1px solid #ffffff1f;color:var(--ink)}
+.magnet{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+
+/* 3 · Rota kartları: imleci izleyen ışık + eğilme + sırayla belirme */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.spot{position:relative;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s;opacity:0;cursor:pointer}
+.spot:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,50%),#14b8a62e,transparent 45%);opacity:0;transition:opacity .3s}
+.spot:hover:before{opacity:1}
+.spot:hover{border-color:#14b8a655}
+.spot .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#14b8a61f;color:var(--p);font-size:22px;margin-bottom:14px}
+.spot h3{font-size:20px}
+.spot p{margin:6px 0 14px;color:var(--ink2);font-size:13.5px;line-height:1.5}
+.bar{height:7px;border-radius:9px;background:#ffffff12;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--p),#5eead4);transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.spot small{display:flex;justify-content:space-between;margin-top:8px;color:var(--mut);font-weight:700;font-size:12px}
+
+/* 4 · Soru geri bildirimi: doğruda yaylı büyüme + kıvılcım, yanlışta sarsıntı */
+.qz{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.qcard{padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.qcard h3{font-size:24px;margin:8px 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:9px;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:#ffffff05;color:var(--ink);font:600 15px "Plus Jakarta Sans";cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#14b8a688}
+.opt kbd{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#ffffff10;font:800 12px "Plus Jakarta Sans";color:var(--mut)}
+.opt.ok{border-color:var(--ok);background:#22c55e1a}
+.opt.no{border-color:var(--bad);background:#ef44441a}
+.xp{position:fixed;pointer-events:none;font:800 16px "Plus Jakarta Sans";color:var(--acc);z-index:50}
+.spark{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:49}
+.ring{display:grid;place-items:center;position:relative;width:170px;height:170px;margin:0 auto}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring b{font:700 40px Fraunces,serif}
+.ring span{position:absolute;bottom:42px;font-size:12px;color:var(--mut);font-weight:700}
+
+/* 5 · Yükleniyor: fener halkası + kelime kelime yazılan durum */
+.loads{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ld{padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-align:center}
+.ld p{color:var(--ink2);font-size:13.5px;margin:14px 0 0}
+.lh{width:64px;height:64px;margin:0 auto;border-radius:50%;border:3px solid #14b8a622;border-top-color:var(--p);border-right-color:var(--acc);animation:spin 1s cubic-bezier(.6,.2,.4,.8) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{display:flex;gap:7px;justify-content:center;height:64px;align-items:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--p);animation:bounce 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s;background:#5eead4}.dots i:nth-child(3){animation-delay:.3s;background:var(--acc)}
+@keyframes bounce{40%{transform:translateY(-16px)}}
+.skel{display:grid;gap:9px;padding-top:4px}
+.skel i{height:12px;border-radius:7px;background:linear-gradient(90deg,#ffffff0d 25%,#ffffff22 50%,#ffffff0d 75%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.typing{font-family:Fraunces,serif;font-size:17px;min-height:26px;color:var(--ink)}
+.typing:after{content:"▍";color:var(--p);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 6 · Mobil alt menü: büyüyen dock */
+.dockwrap{display:flex;justify-content:center;padding:30px 0 10px}
+.dock{display:flex;align-items:flex-end;gap:10px;padding:10px 14px;border-radius:22px;background:#ffffff0a;border:1px solid #ffffff1a;backdrop-filter:blur(10px);height:78px}
+.dock a{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:width .18s,height .18s;position:relative}
+.dock a span{position:absolute;bottom:calc(100% + 8px);font-size:11.5px;font-weight:800;background:#000;padding:3px 8px;border-radius:7px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.dock a:hover span{opacity:1}
+
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.src a{display:block;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.src a:hover{border-color:#14b8a688;transform:translateY(-3px)}
+.src b{font-size:16px}.src p{margin:6px 0 0;color:var(--ink2);font-size:13.5px;line-height:1.5}
+.src small{display:block;margin-top:10px;color:var(--p);font-weight:800}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
+
+@media (max-width:900px){.hero .wrap,.qz{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.loads,.src{grid-template-columns:1fr}.tabs{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hero h1 .w,.spot{opacity:1!important;filter:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <div class="logo"><b>P</b>pharos</div>
+  <div class="tabs" id="tabs"><span class="pillbg" id="pill"></span>
+    <button class="on">Ana sayfa</button><button>Okuma</button><button>Dinle &amp; Konuş</button><button>Sınav</button><button>Sözlük</button><button>Oyunlar</button></div>
+  <div class="navr"><span class="aion"><i></i>YZ bağlı</span></div>
+</div></nav>
+
+<header class="hero">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" lang="en">Aurora + Blur Text + Count Up <i>· React Bits</i></span>
+      <h1 id="h1" style="margin-top:14px">Bugün <em>BUEPT okumasında</em> bir adım daha ileri</h1>
+      <p class="lead">Başlık bulanıktan netleşerek kelime kelime geliyor, arka plan yavaşça akan renklerle nefes alıyor, sayılar sıfırdan yukarı sayıyor.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-p magnet" href="#rota">Bugünkü rotaya başla →</a>
+        <a class="btn btn-g magnet" href="#qz">Bir soru dene</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="12">0</b><span>günlük seri</span></div>
+        <div><b data-count="486">0</b><span>öğrenilen kelime</span></div>
+        <div><b data-count="78" data-suf="%">0</b><span>okuma doğruluğu</span></div>
+      </div>
+    </div>
+    <div class="beacon">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="gl"><stop offset="0" stop-color="#fbbf24" stop-opacity=".9"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="beam"><path d="M200 132 L400 92 L400 172 Z" fill="url(#bm)" opacity=".55"/><path d="M200 132 L0 92 L0 172 Z" fill="url(#bm)" opacity=".25" transform="scale(-1,1) translate(-400,0)"/></g>
+        <circle class="glow" cx="200" cy="132" r="46" fill="url(#gl)"/>
+        <path d="M168 330 L180 150 L220 150 L232 330 Z" fill="#e8f4f2"/>
+        <path d="M172 270 L228 270 L230 296 L170 296 Z M176 210 L224 210 L226 234 L174 234 Z" fill="#0f766e"/>
+        <rect x="172" y="112" width="56" height="40" rx="6" fill="#0b2328" stroke="#14b8a6" stroke-width="3"/>
+        <circle cx="200" cy="132" r="10" fill="#fde68a"/>
+        <path d="M164 112 L200 82 L236 112 Z" fill="#0f766e"/>
+        <path d="M80 340 Q140 322 200 338 T320 336 L320 360 L80 360 Z" fill="#0f2b31"/>
+        <path d="M40 352 Q120 336 200 352 T360 350" stroke="#14b8a655" stroke-width="3" fill="none"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M40 352 Q120 336 200 352 T360 350;M40 350 Q120 362 200 346 T360 354;M40 352 Q120 336 200 352 T360 350"/></path>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="rota"><div class="wrap">
+  <div class="sh"><div><span class="tag" lang="en">Spotlight Card + Tilted Card + inView <i>· React Bits · Motion</i></span><h2 style="margin-top:10px">Bugünkü rota</h2><p>Kartlar ekrana girdikçe sırayla yükselir; imleci kartın üstünde gezdirince fener ışığı gibi bir parıltı onu takip eder ve kart hafifçe eğilir. İlerleme çubukları dolarak açılır.</p></div></div>
+  <div class="grid">
+    <div class="spot" data-p="80"><div class="ic">⚓</div><h3>Liman</h3><p>Bugünkü 10 kelimenin anlamını bağlam içinde gör.</p><div class="bar"><i></i></div><small><span>8/10</span><span>+40 XP</span></small></div>
+    <div class="spot" data-p="45"><div class="ic">✦</div><h3>Fener</h3><p>Paragrafı oku, ana fikri işaretle, feneri yak.</p><div class="bar"><i></i></div><small><span>2/5</span><span>+60 XP</span></small></div>
+    <div class="spot" data-p="20"><div class="ic">≋</div><h3>Fırtına</h3><p>Hızlı tekrarla gemiyi fırtınadan çıkar.</p><div class="bar"><i></i></div><small><span>1/5</span><span>+30 XP</span></small></div>
+    <div class="spot" data-p="0"><div class="ic">◉</div><h3>Sinyal</h3><p>Kelimeleri kısa mesajların içinde çöz.</p><div class="bar"><i></i></div><small><span>0/4</span><span>+25 XP</span></small></div>
+  </div>
+</div></section>
+
+<section id="qz"><div class="wrap">
+  <div class="sh"><div><span class="tag" lang="en">Yay (spring) animasyonları <i>· Motion</i></span><h2 style="margin-top:10px">Soru geri bildirimi</h2><p>Bir şık seç: doğruysa şık yaylanarak büyür, kıvılcımlar ve “+5 XP” uçar; yanlışsa şık sarsılır. Sağdaki halka puanın kadar dolar.</p></div></div>
+  <div class="qz">
+    <div class="qcard"><span class="tag" lang="en">Bağlamda kelime</span>
+      <h3>“The results were <u>inconclusive</u>.” Closest meaning?</h3>
+      <button class="opt" data-ok="0"><kbd>A</kbd>surprising</button>
+      <button class="opt" data-ok="1"><kbd>B</kbd>not leading to a firm conclusion</button>
+      <button class="opt" data-ok="0"><kbd>C</kbd>published early</button>
+      <button class="opt" data-ok="0"><kbd>D</kbd>completely wrong</button>
+      <button class="btn btn-g" id="qr" style="margin-top:6px;padding:10px 16px;font-size:13.5px">Tekrar dene</button>
+    </div>
+    <div class="qcard" style="text-align:center"><span class="tag" lang="en">Sonuç halkası</span>
+      <div class="ring" style="margin-top:16px"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" stroke="#ffffff12" stroke-width="12" fill="none"/><circle id="rc" cx="85" cy="85" r="72" stroke="url(#rg)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4" style="transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs></svg><b id="rv">0</b><span>/ 10 doğru</span></div>
+      <p style="color:var(--ink2);font-size:14px">Deneme bitince halka sonucun kadar dolar.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="tag" lang="en">Yükleme animasyonları <i>· Uiverse (Galaxy)</i></span><h2 style="margin-top:10px">Yapay zekâ çalışırken</h2><p>“Paragraflar hazırlanıyor” beklemesi boş bir dönen simge yerine ne olduğunu anlatan, markaya uygun animasyonlarla gösterilir.</p></div></div>
+  <div class="loads">
+    <div class="ld"><div class="lh"></div><p>Fener halkası · genel bekleme</p></div>
+    <div class="ld"><div class="dots"><i></i><i></i><i></i></div><p>Üç ışık · kısa işlemler</p></div>
+    <div class="ld" style="text-align:left"><div class="typing" id="ty"></div><div class="skel" style="margin-top:12px"><i></i><i style="width:85%"></i><i style="width:60%"></i></div><p>Yazılıyor + iskelet · paragraf hazırlığı</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="tag" lang="en">Dock <i>· React Bits</i></span><h2 style="margin-top:10px">Telefonda alt menü</h2><p>Simgelerin üzerinde gezinince (telefonda dokununca) yakınındakiler büyür, adı üstünde belirir.</p></div></div>
+  <div class="dockwrap"><div class="dock" id="dock">
+    <a href="#"><span>Ana sayfa</span>⌂</a><a href="#"><span>Okuma</span>📖</a><a href="#"><span>Dinle</span>🎧</a><a href="#"><span>Sınav</span>✔</a><a href="#"><span>Sözlük</span>🔤</a><a href="#"><span>Oyunlar</span>🎮</a>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><span class="tag" lang="en">Kaynaklar</span><h2 style="margin-top:10px">Bu önizlemedeki fikirlerin geldiği GitHub projeleri</h2></div></div>
+  <div class="src">
+    <a href="https://github.com/motiondivision/motion" target="_blank" rel="noopener"><b>Motion</b><p>Animasyon motoru. Pharos gibi React'sız, düz JavaScript sitelerde de çalışıyor: yaylı geçişler, ekrana girince başlatma, sıralı animasyonlar.</p><small>github.com/motiondivision/motion →</small></a>
+    <a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noopener"><b>React Bits</b><p>Aurora, Blur Text, Count Up, Spotlight Card, Dock gibi hazır animasyonlu parçalar. React için yazılmış; Pharos'a fikirleri ve görünüşleri uyarlanarak alınır.</p><small>github.com/DavidHDev/react-bits →</small></a>
+    <a href="https://github.com/uiverse-io/galaxy" target="_blank" rel="noopener"><b>Uiverse Galaxy</b><p>Sadece HTML ve CSS ile yazılmış binlerce buton, yükleme simgesi ve kart. Doğrudan kopyalanıp renkleri Pharos'a göre değiştirilebiliyor.</p><small>github.com/uiverse-io/galaxy →</small></a>
+  </div>
+  <p class="note">Bu sayfadaki animasyonlar dış kütüphane yüklemeden, aynı etkileri taklit edecek şekilde elle yazıldı; gerçek uygulamada istenirse Motion eklenebilir. “Hareketi azalt” ayarı açık cihazlarda animasyonlar kapanır.</p>
+</div></section>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// üst bar: kayan sekme
+const tabs=document.getElementById('tabs'),pill=document.getElementById('pill');
+const place=b=>{pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'};
+tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tabs.querySelector('.on').classList.remove('on');b.classList.add('on');place(b)});
+addEventListener('load',()=>place(tabs.querySelector('.on')));
+// başlık: kelime kelime bulanıktan netleşme
+const h=document.getElementById('h1');
+const wrapWords=el=>{[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(/^\s+$/.test(t)||!t)f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});n.replaceWith(f)}else if(n.nodeType===1){n.classList.add('w')}})};
+wrapWords(h);
+h.querySelectorAll('.w').forEach((w,i)=>w.animate([{opacity:0,filter:'blur(12px)',transform:'translateY(14px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:RM?1:700,delay:RM?0:200+i*110,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}));
+// sayaçlar
+document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now()+500,d=RM?1:1600;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+// mıknatıs buton
+document.querySelectorAll('.magnet').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+// kartlar: ekrana girince sırayla + ışık + eğilme
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const cards=[...en.target.querySelectorAll('.spot')];cards.forEach((c,i)=>{c.animate([{opacity:0,transform:'translateY(30px) scale(.96)'},{opacity:1,transform:'none'}],{duration:RM?1:650,delay:RM?0:i*110,easing:'cubic-bezier(.34,1.3,.5,1)',fill:'forwards'});setTimeout(()=>c.querySelector('.bar i').style.width=c.dataset.p+'%',RM?0:300+i*110)});io.unobserve(en.target)}),{threshold:.25});
+io.observe(document.querySelector('.grid'));
+document.querySelectorAll('.spot').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');if(!RM)c.style.transform=`perspective(700px) rotateX(${(y/r.height-.5)*-8}deg) rotateY(${(x/r.width-.5)*8}deg) translateY(-3px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+// soru
+let score=0;const rc=document.getElementById('rc'),rv=document.getElementById('rv');
+const setRing=n=>{rc.style.strokeDashoffset=452.4*(1-n/10);let c=+rv.textContent;const st=setInterval(()=>{if(c===n)return clearInterval(st);c+=c<n?1:-1;rv.textContent=c},80)};
+document.querySelectorAll('.opt').forEach(o=>o.onclick=e=>{if(o.parentElement.querySelector('.ok'))return;
+  if(o.dataset.ok==='1'){o.classList.add('ok');o.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:RM?1:520,easing:'cubic-bezier(.34,1.56,.64,1)'});
+    const r=o.getBoundingClientRect(),cx=r.left+r.width*.75,cy=r.top+r.height/2;
+    if(!RM){for(let i=0;i<18;i++){const s=document.createElement('i');s.className='spark';s.style.background=['#14b8a6','#5eead4','#f59e0b','#fde68a'][i%4];s.style.left=cx+'px';s.style.top=cy+'px';document.body.append(s);const a=Math.random()*Math.PI*2,d=40+Math.random()*70;s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+30}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:800+Math.random()*300,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>s.remove()}
+      const x=document.createElement('div');x.className='xp';x.textContent='+5 XP';x.style.left=cx+'px';x.style.top=cy-20+'px';document.body.append(x);x.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-50px)',opacity:0}],{duration:1000,easing:'ease-out'}).onfinish=()=>x.remove()}
+    score=Math.min(10,score+3);setRing(score)}
+  else{o.classList.add('no');o.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(7px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:RM?1:380});score=Math.max(0,score-1);setRing(score)}});
+document.getElementById('qr').onclick=()=>document.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));
+// yazılıyor efekti
+const msgs=['Paragraflar hazırlanıyor · 3/17','Örnek cümleler yazılıyor · 40/163','Fener yakılıyor…'];let mi=0,ci=0;const ty=document.getElementById('ty');
+setInterval(()=>{const m=msgs[mi];if(ci<=m.length){ty.textContent=m.slice(0,ci++)}else if(ci<m.length+25){ci++}else{ci=0;mi=(mi+1)%msgs.length}},55);
+// dock büyümesi
+const dock=document.getElementById('dock'),items=[...dock.querySelectorAll('a')];
+dock.addEventListener('mousemove',e=>items.forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),s=Math.max(48,70-d*.25);a.style.width=a.style.height=s+'px'}));
+dock.addEventListener('mouseleave',()=>items.forEach(a=>a.style.width=a.style.height=''));
+</script>
+</body>
+</html>
