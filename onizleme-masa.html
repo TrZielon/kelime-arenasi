@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Önizleme 2 · Okuma Masası · Pharos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f5ef;--paper2:#f1ece2;--ink:#1c1917;--ink2:#44403c;--mut:#857d74;--rule:#ddd5c8;--teal:#0f5e57;--ver:#c2410c;--hl:#fde68a;--ok:#166534;--bad:#b91c1c;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{overflow-x:hidden;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}a{color:inherit;text-decoration:none}
+.pv{position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:7px 10px;background:var(--ink);color:#e7e5e4;font-size:12.5px}
+.pv>*{flex:none}.pv a{padding:3px 9px;border-radius:99px;background:#ffffff14}.pv a.on{background:var(--hl);color:#1c1917;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 110px}
+/* başlık / gezinme */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:22px 0 12px;border-bottom:2px solid var(--ink)}
+.mast .name{font:700 34px/1 var(--serif);letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.mast .name svg{width:26px;height:32px}
+.mast .date{font-size:12.5px;color:var(--mut);text-align:right;letter-spacing:.02em}
+.mast .date b{display:block;color:var(--ver);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.nav{display:flex;gap:22px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:13.5px;font-weight:600;color:var(--ink2);overflow-x:auto}
+.nav button{position:relative;padding:4px 0;flex:none}.nav button.on{color:var(--ink)}.nav button.on::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:2px;background:var(--ver)}
+.scr{display:none}.scr.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.kick{font:600 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ver)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;margin:0}
+/* ana sayfa */
+.front{display:grid;grid-template-columns:1fr;gap:0}
+.lead{padding:26px 0 24px;border-bottom:1px solid var(--rule)}
+.lead h1{font-size:clamp(34px,7vw,56px);line-height:1.04;margin:10px 0 12px}
+.lead .dek{font:400 19px/1.5 var(--serif);color:var(--ink2);margin:0 0 18px;max-width:42ch}
+.lead .meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:12px 18px;border-radius:4px;transition:background .15s}
+.btn:hover{background:var(--teal)}.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lead .fig{margin:22px 0 0;height:150px;border-radius:2px;overflow:hidden;position:relative;background:linear-gradient(180deg,#e9e2d4,#ddd3c1)}
+.lead .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lead .fig figcaption{position:absolute;right:10px;bottom:8px;font:italic 12.5px var(--serif);color:var(--ink2)}
+.col h3{font-size:22px;margin:4px 0 12px}
+.blk{padding:22px 0;border-bottom:1px solid var(--rule)}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule)}
+.todo li:first-child{border-top:0}
+.todo li::before{counter-increment:t;content:counter(t);font:700 26px/1 var(--serif);color:var(--rule)}
+.todo li.done::before{content:"✓";color:var(--ok)}.todo li.now::before{color:var(--ver)}
+.todo b{font:600 17px/1.3 var(--serif);display:block}.todo span{font-size:13px;color:var(--mut)}
+.todo li.done b{text-decoration:line-through;text-decoration-color:var(--mut);color:var(--mut)}
+.todo a{font-size:13px;font-weight:600;color:var(--teal);border-bottom:1px solid currentColor}
+.word .w{font:700 44px/1 var(--serif);letter-spacing:-.02em}
+.word .ipa{font:italic 16px var(--serif);color:var(--mut);margin-left:6px}
+.word .m{font-size:14px;color:var(--ink2);margin:8px 0 10px}.word .m i{font-style:normal;font-weight:600;color:var(--ver);margin-right:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.word blockquote{margin:0;padding-left:14px;border-left:2px solid var(--hl);font:italic 17px/1.5 var(--serif);color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats div{padding:14px 10px 12px;border-left:1px solid var(--rule)}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:700 30px/1 var(--serif);letter-spacing:-.02em}.stats span{font-size:12px;color:var(--mut)}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:baseline;gap:8px;padding:9px 0;font:600 17px/1.3 var(--serif)}
+.toc a::after{content:"";flex:1;order:2;border-bottom:1.5px dotted var(--rule);transform:translateY(-4px)}
+.toc a small{order:3;font:500 12.5px var(--sans);color:var(--mut)}
+.toc a:hover{color:var(--teal)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:10px}.spark i{flex:1;background:var(--ink);opacity:.82}.spark i.lo{opacity:.25}
+/* okuma */
+.reader{display:grid;grid-template-columns:1fr;gap:0}
+.art{max-width:66ch;margin:0 auto;padding:30px 0 10px}
+.art h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:10px 0 6px}
+.art .by{font-size:13px;color:var(--mut);margin-bottom:24px;display:flex;gap:14px;flex-wrap:wrap}
+.art p{position:relative;font:400 19.5px/1.75 var(--serif);color:#292524;margin:0 0 20px}
+.art p::before{content:attr(data-n);position:absolute;left:-36px;top:4px;font:600 12px var(--sans);color:var(--mut)}
+.art p:first-of-type::first-letter{float:left;font:700 64px/.82 var(--serif);margin:6px 8px 0 0;color:var(--teal)}
+.art mark{background:none;transition:background .5s}
+.answered .art mark{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.qpanel{border-top:2px solid var(--ink);padding:20px 0 0;max-width:66ch;margin:10px auto 0}
+.qpanel .stem{font:600 21px/1.35 var(--serif);margin:8px 0 14px}
+.opts{list-style:none;margin:0;padding:0}
+.opt{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:13px 2px;border-top:1px solid var(--rule);font:400 17px/1.45 var(--serif);transition:background .15s,padding .15s}
+.opts .opt:last-child{border-bottom:1px solid var(--rule)}
+.opt:hover{background:var(--paper2);padding-left:10px}
+.opt kbd{flex:none;font:600 13px var(--sans);color:var(--mut);width:18px}
+.opt.right{background:#dcfce7aa;padding-left:10px}.opt.right kbd{color:var(--ok)}.opt.right::after{content:"Doğru";margin-left:auto;font:600 12px var(--sans);color:var(--ok)}
+.opt.wrong{background:#fee2e2aa;padding-left:10px;color:#7f1d1d}.opt.wrong::after{content:"Senin cevabın";margin-left:auto;font:600 12px var(--sans);color:var(--bad);text-decoration:none}
+.fb{display:none;margin-top:18px;padding:16px 18px;background:var(--paper2);border-left:3px solid var(--ink)}
+.fb.show{display:block;animation:in .4s}.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fbt{display:block;font:700 18px var(--serif)}.fb p{margin:6px 0 14px;font:400 16px/1.6 var(--serif);color:var(--ink2)}
+.fb .row{display:flex;gap:10px;flex-wrap:wrap}
+/* kelime kartı */
+.card{max-width:640px;margin:34px auto 0;text-align:center}
+.card .prog{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:34px}
+.card .prog i{font-style:normal;color:var(--ink);font-weight:600}
+.card .tr{font:700 clamp(38px,9vw,60px)/1.05 var(--serif);letter-spacing:-.02em;margin:10px 0 8px}
+.card .hint{font:italic 17px var(--serif);color:var(--mut);margin:0 0 30px}
+.card .opts{text-align:left}
+/* oyunlar */
+.gh{padding:28px 0 18px;border-bottom:1px solid var(--rule)}
+.gh h1{font-size:clamp(32px,6vw,48px);margin:8px 0 6px}.gh p{font:400 18px/1.5 var(--serif);color:var(--ink2);margin:0;max-width:50ch}
+.chips{display:flex;gap:18px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13.5px;font-weight:600;color:var(--mut)}
+.chips button{flex:none}.chips button.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ver);text-decoration-thickness:2px;text-underline-offset:6px}
+.glist{display:grid;grid-template-columns:1fr}
+.g{display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);transition:padding .15s}
+.g:hover{padding-left:8px}
+.g .ic{width:54px;height:54px;border-radius:2px;display:grid;place-items:center;font:700 22px var(--serif);color:var(--paper)}
+.g b{display:block;font:600 19px/1.25 var(--serif)}.g span{font-size:13px;color:var(--mut)}
+.g em{font:600 11px var(--sans);font-style:normal;letter-spacing:.08em;color:var(--ver);margin-left:8px}
+.g .tm{font-size:12.5px;color:var(--mut);white-space:nowrap}
+@media(min-width:900px){
+  .wrap{padding-bottom:60px}
+  .front{grid-template-columns:1.55fr 1fr;column-gap:36px}
+  .lead{grid-row:span 3;border-bottom:0;border-right:1px solid var(--rule);padding-right:36px}
+  .lead .fig{height:240px}
+  .front .col .blk:first-child{padding-top:26px}
+  .glist{grid-template-columns:1fr 1fr;column-gap:40px}
+  .reader{grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+  .art{margin:0;padding-left:40px}
+  .qpanel{position:sticky;top:60px;margin:30px 0 0;border-top:2px solid var(--ink)}
+  .mobnav{display:none}
+}
+@media(max-width:899px){
+  .nav{display:none}
+  .mobnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:var(--paper);border-top:1px solid var(--ink);padding:10px 6px calc(10px + env(safe-area-inset-bottom));font-size:12px;font-weight:600;color:var(--mut)}
+  .mobnav button{padding:4px 8px}.mobnav button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ver)}
+  .art p::before{display:none}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .mast .name{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pv"><span>Önizleme</span><a href="onizleme-rota.html">1 · Rota</a><a class="on" href="onizleme-masa.html">2 · Okuma Masası</a><a href="onizleme-gece.html">3 · Gece Seferi</a><a href="/">Gerçek site</a></div>
+<div class="wrap">
+<header class="mast">
+  <div class="name"><svg viewBox="0 0 26 32"><path d="M8 32 10 10h6l2 22z" fill="#1c1917"/><path d="M9.2 22h7.6l.4 4H8.8z" fill="#c2410c"/><rect x="9" y="5" width="8" height="5" fill="#fde68a" stroke="#1c1917" stroke-width="1.5"/><path d="M8 5h10l-5-4z" fill="#1c1917"/></svg>Pharos</div>
+  <div class="date"><b>BUEPT'e <span data-gun>3</span> gün</b>21 Aralık 2026, Pazartesi</div>
+</header>
+<nav class="nav"><button data-go="home">Bugün</button><button data-go="read">Okuma</button><button data-go="quiz">Kelime defteri</button><button data-go="games">Oyunlar</button><button>Sınav</button><button>Dinleme</button><button>Konuşma</button><button>Sözlük</button></nav>
+
+<!-- ============ BUGÜN ============ -->
+<section class="scr" id="s-home">
+ <div class="front">
+  <article class="lead">
+    <span class="kick">Bugünün metni · Ana fikir</span>
+    <h1>Şehirler neden kırsaldan daha sıcak?</h1>
+    <p class="dek">Asfalt, beton ve gün batımından sonra bile soğumayan sokaklar. Bugünkü 6 dakikalık okuma, BUEPT'in en sık sorduğu tiple bitiyor: paragrafın ana fikri.</p>
+    <div class="meta"><a class="btn" href="#" data-go="read">Okumaya başla <span aria-hidden="true">→</span></a><span>6 dk · 3 paragraf · 1 soru</span></div>
+    <figure class="fig"><svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMax slice"><circle cx="470" cy="70" r="34" fill="#c2410c" opacity=".85"/><g fill="#1c1917"><rect x="30" y="120" width="60" height="120"/><rect x="100" y="80" width="46" height="160"/><rect x="156" y="140" width="70" height="100"/><rect x="236" y="60" width="40" height="180"/><rect x="286" y="110" width="80" height="130"/><rect x="376" y="150" width="54" height="90"/><rect x="440" y="100" width="44" height="140"/><rect x="494" y="130" width="80" height="110"/></g><g fill="#fde68a"><rect x="112" y="100" width="8" height="10"/><rect x="128" y="130" width="8" height="10"/><rect x="246" y="90" width="8" height="10"/><rect x="300" y="130" width="8" height="10"/><rect x="452" y="120" width="8" height="10"/></g><path d="M0 232h600v8H0z" fill="#44403c"/></svg><figcaption>Kentsel ısı adası</figcaption></figure>
+  </article>
+  <div class="col">
+    <div class="blk"><span class="kick">Bugünün planı</span><h3>Üç durak, 18 dakika</h3>
+      <ol class="todo">
+        <li class="done"><div><b>Kelime tekrarı</b><span>12 kelime · bitti</span></div><span></span></li>
+        <li class="now"><div><b>Bir metin oku</b><span>Ana fikir · 6 dk</span></div><a href="#" data-go="read">Başla</a></li>
+        <li><div><b>Biraz konuş</b><span>Konuşma koçu · 4 dk</span></div><span></span></li>
+      </ol></div>
+    <div class="blk word"><span class="kick">Kelime defterinden</span><div style="margin-top:8px"><span class="w">finite</span><span class="ipa">/ˈfaɪ.naɪt/</span></div>
+      <div class="m"><i>sıfat</i>sınırlı, sonlu · zıttı: infinite</div>
+      <blockquote>The planet's resources are finite, so they must be used carefully.</blockquote></div>
+    <div class="blk"><span class="kick">Bu hafta</span>
+      <div class="stats" style="margin-top:10px"><div><b>23</b><span>/108 kelime</span></div><div><b>4</b><span>gün seri</span></div><div><b>%78</b><span>isabet</span></div><div><b>12</b><span>zayıf kelime</span></div></div>
+      <div class="spark" aria-label="Son 14 günün çalışma süresi"><i style="height:30%"></i><i style="height:55%"></i><i class="lo" style="height:12%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:80%"></i><i class="lo" style="height:8%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:100%"></i><i style="height:35%"></i></div></div>
+  </div>
+ </div>
+ <div class="blk" style="border-bottom:0"><span class="kick">İçindekiler</span>
+  <ul class="toc" style="margin-top:8px;columns:2 280px;column-gap:40px">
+    <li><a href="#" data-go="read">Okuma Kampı<small>3 soru tipi</small></a></li>
+    <li><a href="#">Reading Atölyesi<small>4 alıştırma</small></a></li>
+    <li><a href="#">Sınav Odası<small>PDF yükle</small></a></li>
+    <li><a href="#">Sınav oluştur<small>Süreli deneme</small></a></li>
+    <li><a href="#">Dergi<small>Bugün 2 yazı</small></a></li>
+    <li><a href="#">Dinle &amp; Konuş<small>Dikte, ders salonu</small></a></li>
+    <li><a href="#">Sözlük<small>Bağlamıyla</small></a></li>
+    <li><a href="#" data-go="games">Oyun Salonu<small>19 oyun</small></a></li>
+  </ul></div>
+</section>
+
+<!-- ============ OKUMA ============ -->
+<section class="scr" id="s-read">
+ <div class="reader">
+  <article class="art">
+    <span class="kick">Okuma Kampı · Ana fikir</span>
+    <h1>Why Are Cities Warmer?</h1>
+    <div class="by"><span>3 paragraf · 112 kelime</span><span>Kalan süre 6:12</span></div>
+    <p data-n="1">Cities are often several degrees warmer than the countryside around them. Scientists call this the urban heat island effect, and it is becoming more noticeable as cities grow.</p>
+    <p data-n="2">The main cause is not the heat produced by cars or factories, as many people assume. <mark>Rather, it is the materials cities are built from.</mark> Asphalt and concrete absorb sunlight during the day and release it slowly at night, so temperatures stay high long after sunset.</p>
+    <p data-n="3">Some cities have started to respond. Painting roofs white and planting trees along streets can lower local temperatures by several degrees.</p>
+  </article>
+  <aside class="qpanel q">
+    <span class="kick">Soru 4 / 6</span>
+    <div class="stem">According to paragraph 2, what mainly causes urban heat islands?</div>
+    <div class="opts">
+      <button class="opt"><kbd>A</kbd>Heat released by cars and factories</button>
+      <button class="opt" data-ok><kbd>B</kbd>Building materials that store and release heat</button>
+      <button class="opt"><kbd>C</kbd>A lack of trees along city streets</button>
+      <button class="opt"><kbd>D</kbd>Rising temperatures after sunset</button>
+    </div>
+    <div class="fb" data-good="Doğru. Tuzağa düşmedin." data-bad="Tuzak A şıkkıydı."><b class="fbt"></b><p>Paragraf “not the heat produced by cars” diyerek A'yı reddediyor; asıl neden metinde sarıyla işaretlenen cümlede. C üçüncü paragrafta geçiyor, D ise bir sonuç.</p><div class="row"><button class="btn ghost" data-reset>Tekrar dene</button><button class="btn" data-go="quiz">Sonraki</button></div></div>
+  </aside>
+ </div>
+</section>
+
+<!-- ============ KELİME ============ -->
+<section class="scr" id="s-quiz">
+ <div class="card q">
+  <div class="prog"><span>Kelime defteri · Pusula</span><span><i>5</i> / 12</span></div>
+  <span class="kick">Bu anlama gelen kelime hangisi?</span>
+  <div class="tr">sınırlı, sonlu</div>
+  <p class="hint">“The planet's resources are ____.”</p>
+  <div class="opts">
+    <button class="opt"><kbd>1</kbd>infinite</button>
+    <button class="opt" data-ok><kbd>2</kbd>finite</button>
+    <button class="opt"><kbd>3</kbd>definite</button>
+    <button class="opt"><kbd>4</kbd>fragile</button>
+  </div>
+  <div class="fb" style="text-align:left" data-good="Doğru: finite" data-bad="Doğrusu: finite"><b class="fbt"></b><p>“finite” sınırlı; “infinite” tam tersi. “definite” kesin, “fragile” kırılgan demek.</p><div class="row"><button class="btn ghost" data-reset>Tekrar dene</button><button class="btn" data-go="games">Sonraki kelime</button></div></div>
+ </div>
+</section>
+
+<!-- ============ OYUNLAR ============ -->
+<section class="scr" id="s-games">
+  <div class="gh"><span class="kick">Oyun Salonu</span><h1>Okumayı oyunla çalış</h1><p>Her oyun bir BUEPT becerisini çalıştırıyor. Hatalarını oyun sonunda tekrar listesi olarak alırsın.</p></div>
+  <div class="chips"><button class="on" data-chip="all">Tümü · 19</button><button data-chip="hikaye">Hikâyeli</button><button data-chip="okuma">Okuma soru tipleri</button><button data-chip="kelime">Kelime</button><button data-chip="hiz">5 dakikada</button></div>
+  <div class="glist">
+    <a class="g" href="#" data-cat="hikaye okuma"><span class="ic" style="background:#0f5e57">M</span><div><b>Metin Mimarı<em>YENİ</em></b><span>Paragraf amacı ve ilişkisi</span></div><span class="tm">15 dk</span></a>
+    <a class="g" href="#" data-cat="hikaye okuma"><span class="ic" style="background:#5b21b6">S</span><div><b>Sempozyum: Kim Ne Dedi?<em>YENİ</em></b><span>Eşleştirme, tutum çıkarımı</span></div><span class="tm">20 dk</span></a>
+    <a class="g" href="#" data-cat="hikaye okuma"><span class="ic" style="background:#1c1917">R</span><div><b>The Impostor: Ravenwood Files</b><span>Tutarsızlığı bul</span></div><span class="tm">25 dk</span></a>
+    <a class="g" href="#" data-cat="hikaye okuma"><span class="ic" style="background:#44403c">D</span><div><b>Dedektif Masası</b><span>Çıkarım soruları</span></div><span class="tm">20 dk</span></a>
+    <a class="g" href="#" data-cat="okuma hiz"><span class="ic" style="background:#b91c1c">T</span><div><b>Tuzak Laboratuvarı</b><span>Çeldirici türleri</span></div><span class="tm">5 dk</span></a>
+    <a class="g" href="#" data-cat="okuma hiz"><span class="ic" style="background:#1d4ed8">R</span><div><b>Tarama Radarı</b><span>Scanning</span></div><span class="tm">5 dk</span></a>
+    <a class="g" href="#" data-cat="kelime"><span class="ic" style="background:#15803d">T</span><div><b>Takımada</b><span>Kelime stratejisi</span></div><span class="tm">10 dk</span></a>
+    <a class="g" href="#" data-cat="okuma hiz"><span class="ic" style="background:#a16207">B</span><div><b>Bağlaç Makası</b><span>However, therefore, moreover</span></div><span class="tm">5 dk</span></a>
+  </div>
+</section>
+</div>
+<nav class="mobnav nav"><button data-go="home">Bugün</button><button data-go="read">Okuma</button><button data-go="quiz">Kelime</button><button data-go="games">Oyunlar</button><button>Daha</button></nav>
+<script src="onizleme-ortak.js"></script>
+</body>
+</html>
