@@ -35,7 +35,7 @@ const P={
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
 
 /* ---------- gezinme ---------- */
-const NAV=[['./','Bugün','home',1],['../kamp.html','Okuma','book'],['../sinav.html','Sınav','exam'],['../dinle.html','Dinle & Konuş','mic'],['../sozluk.html','Sözlük','dict'],['../oyunlar.html','Oyunlar','game']];
+const NAV=[['/yeni/','Bugün','home',1],['/kamp.html','Okuma','book'],['/sinav.html','Sınav','exam'],['/dinle.html','Dinle & Konuş','mic'],['/sozluk.html','Sözlük','dict'],['/oyunlar.html','Oyunlar','game']];
 $('#nav').innerHTML=NAV.map(([h,t,i,on])=>`<a href="${h}" class="${on?'on':''}" ${on?'aria-current="page"':''}>${ic(i)}<span>${t}</span></a>`).join('');
 $('#tabs').innerHTML=NAV.filter((_,i)=>i!==2).map(([h,t,i,on])=>`<a href="${h}" class="${on?'on':''}">${ic(i)}<span>${t.split(' ')[0]}</span></a>`).join('');
 const modeBtn=$('#modeBtn');
@@ -53,7 +53,7 @@ const MODES=[
   ['Fener','light','Paragrafı oku, özetle, feneri yak.']
 ];
 const MIN=[6,5,5,7,8,7,10];
-const openMode=i=>`../index.html#m=${i}`;
+const openMode=i=>`/index.html#m=${i}`;
 
 /* ---------- yardımcılar ---------- */
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -70,7 +70,7 @@ function render(){
 
   if(!packs.length){
     $('#main').innerHTML=`<header class="hd"><p class="date">${dateLine}</p><div class="hd-row"><h1>${greet()}</h1>${examChip}</div></header>
-    <section class="card empty"><div class="em-ic">${ic('plus')}</div><h2>İlk kelime listeni ekle</h2><p>Kelimeleri yapıştır ya da PDF, Word veya fotoğraf yükle. Anlamlar, örnek cümleler ve paragraflar senin listen için hazırlanır.</p><div class="row"><a class="btn primary" href="../index.html">Liste oluştur ${ic('arrow')}</a></div></section>`;
+    <section class="card empty"><div class="em-ic">${ic('plus')}</div><h2>İlk kelime listeni ekle</h2><p>Kelimeleri yapıştır ya da PDF, Word veya fotoğraf yükle. Anlamlar, örnek cümleler ve paragraflar senin listen için hazırlanır.</p><div class="row"><a class="btn primary" href="/index.html">Liste oluştur ${ic('arrow')}</a></div></section>`;
     $('#side').innerHTML='';return;
   }
   const aid=KA.activeId(),cur=packs.find(p=>p.id===aid)||packs[0];
@@ -82,8 +82,8 @@ function render(){
   /* bugünün planı */
   const plan=[
     {t:'Kelime tekrarı',s:`${MODES[nx][0]} · 20 XP topla`,ok:day.kelime>=20,pr:Math.min(1,(day.kelime||0)/20),h:openMode(nx),i:MODES[nx][1],m:MIN[nx]},
-    {t:'Bir metin oku',s:'Okuma Kampı ya da Dergi',ok:day.okuma>0,pr:day.okuma>0?1:0,h:'../kamp.html',i:'book',m:8},
-    {t:'Biraz konuş',s:'Konuşma Koçu ya da dinleme',ok:day.konus>0,pr:day.konus>0?1:0,h:'../konus.html',i:'mic',m:4}
+    {t:'Bir metin oku',s:'Okuma Kampı ya da Dergi',ok:day.okuma>0,pr:day.okuma>0?1:0,h:'/kamp.html',i:'book',m:8},
+    {t:'Biraz konuş',s:'Konuşma Koçu ya da dinleme',ok:day.konus>0,pr:day.konus>0?1:0,h:'/konus.html',i:'mic',m:4}
   ];
   const done=plan.filter(x=>x.ok).length,nextI=plan.findIndex(x=>!x.ok),next=plan[nextI<0?0:nextI];
   const leftMin=plan.filter(x=>!x.ok).reduce((a,x)=>a+x.m,0);
@@ -100,7 +100,7 @@ function render(){
     <ol class="path">${MODES.map(([n,k,d],i)=>{const ok=!!st[i],isN=i===nx&&!ok;return `<li class="${ok?'ok':''} ${isN?'nx':''}"><a href="${openMode(i)}"><span class="node">${ok?ic('check'):ic(k)}</span><span class="p-tx"><b>${n}</b><small>${isN?'Sıradaki durak · ':''}${d}</small></span>${isN?`<span class="go">Başla</span>`:ok?'<span class="tag ok">Bitti</span>':''}</a></li>`}).join('')}</ol></section>`;
 
   /* çalış */
-  const work=[['../kamp.html','book','Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['../sinav.html','exam','Sınav Odası','PDF sınavını yükle ve çöz'],['../deneme.html','target','Deneme sınavı','Süreli, tam reading'],['../haber.html','book','Dergi','Gündem ve araştırma yazıları'],['../dinle.html','sound','Dinleme','Dikte, ders salonu, sohbet'],['../konus.html','mic','Konuşma Koçu','IELTS tarzı konuşma'],['../sozluk.html','dict','Sözlük','Kelimeyi bağlamıyla öğren'],['../oyunlar.html','game','Oyun Salonu','19 oyun']];
+  const work=[['/kamp.html','book','Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['/sinav.html','exam','Sınav Odası','PDF sınavını yükle ve çöz'],['/deneme.html','target','Deneme sınavı','Süreli, tam reading'],['/haber.html','book','Dergi','Gündem ve araştırma yazıları'],['/dinle.html','sound','Dinleme','Dikte, ders salonu, sohbet'],['/konus.html','mic','Konuşma Koçu','IELTS tarzı konuşma'],['/sozluk.html','dict','Sözlük','Kelimeyi bağlamıyla öğren'],['/oyunlar.html','game','Oyun Salonu','19 oyun']];
   const workHtml=`<section class="work"><div class="sec-hd"><h3>Çalış</h3></div><div class="wgrid">${work.map(([h,i,t,s])=>`<a class="witem" href="${h}"><span class="wi">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span></a>`).join('')}</div></section>`;
 
   $('#main').innerHTML=`<header class="hd"><p class="date">${dateLine}</p><div class="hd-row"><h1>${greet()}</h1>${examChip}</div></header>${hero}<div class="cols">${planHtml}${path}</div>${workHtml}`;
@@ -118,7 +118,7 @@ function render(){
       <dl class="kv"><div><dt>${ic('flame')}Seri</dt><dd>${streak} gün</dd></div><div><dt>${ic('bolt')}XP</dt><dd>${xp}</dd></div><div><dt>${ic('target')}İsabet</dt><dd>${acc==null?'—':'%'+acc}</dd></div></dl>
       <div class="week">${week}</div></section>
     ${w?`<section class="card wod"><span class="lab">Günün kelimesi</span><div class="wd-row"><b>${esc(w.en)}</b><button class="icb" data-say="${esc(w.en)}" aria-label="Dinle">${ic('sound')}</button></div><p>${esc(w.tr)}</p>${w.s?`<blockquote>${esc(w.s)}</blockquote>`:''}</section>`:''}
-    <section class="card lists"><div class="card-hd"><h3>Listelerin</h3><a class="link" href="../index.html">Yeni</a></div>${packs.slice(0,5).map(p=>{const n=p.items.length,l=p.items.filter(x=>(p.prog.box[x.en]||1)>=3).length;return `<button class="li ${p.id===cur.id?'on':''}" data-pack="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${n} kelime · ${l} öğrenildi</small></span><span class="mini"><i style="width:${n?l/n*100:0}%"></i></span></button>`}).join('')}</section>`;
+    <section class="card lists"><div class="card-hd"><h3>Listelerin</h3><a class="link" href="/index.html">Yeni</a></div>${packs.slice(0,5).map(p=>{const n=p.items.length,l=p.items.filter(x=>(p.prog.box[x.en]||1)>=3).length;return `<button class="li ${p.id===cur.id?'on':''}" data-pack="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${n} kelime · ${l} öğrenildi</small></span><span class="mini"><i style="width:${n?l/n*100:0}%"></i></span></button>`}).join('')}</section>`;
 }
 
 document.addEventListener('click',e=>{

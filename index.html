@@ -342,7 +342,7 @@ const MIC={
 const mic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MIC[k]}</svg>`;
 addEventListener('ka-exam',()=>{try{if(mode<0)renderHome()}catch(e){}});
 /* yeni tasarım önizlemesinden (/yeni/) bir durak açılırsa: #m=N; ders bitince yeni ana sayfaya dön */
-addEventListener('load',()=>{const m=/^#m=(\d)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{openMode(+m[1]);sessionStorage.setItem('ka_ret','yeni/')}catch(e){}},350)});
+addEventListener('load',()=>{const m=/^#m=(\d)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{openMode(+m[1]);sessionStorage.setItem('ka_ret','/yeni/')}catch(e){}},350)});
 const MODES=[
   {k:'kart',n:'Liman',d:'Yolculuk burada başlar. Kelimeyi örnek cümlesiyle gör, ne kadar emin olduğunu söyle, fener anlamı aydınlatsın. Bilmediklerin geri döner.',x:15},
   {k:'esle',n:'Pusula',d:'Ortadaki anlamın kelimesini pusuladan seç. Altı yön yanınca pusula döner.',x:20},
