@@ -72,7 +72,7 @@ function hub(){
     <h2 class="hs">Dört soru tipi daha</h2>
     <div class="more four">${[['det','Bağlam Dedektifi','Bilmediğin kelimeyi cümleden çöz'],['par','Paraphrase Avı','Doğru / Yanlış / Parçada yok'],['iz','İz Sürücü','it, they, this neyi gösteriyor?'],['fam','Kelime Ailesi','analyse, analysis, analytical…']].map(([k,n,d],i)=>`<a href="/atolye.html#${k}"><span class="stk s-no">0${i+4}</span><b>${n}</b><small>${d}</small></a>`).join('')}</div>
     <h2 class="hs">Daha fazla okuma</h2>
-    <div class="more"><a href="/deneme.html"><b>Deneme sınavı</b><small>Süreli, tam reading</small></a><a href="/sinav.html"><b>PDF sınavını çöz</b><small>Kendi sınavını yükle</small></a><a href="/haber.html"><b>Dergi</b><small>Gündem ve araştırma</small></a><a href="/oyunlar.html"><b>Oyun Salonu</b><small>Mimar, Sempozyum, Tuzak…</small></a></div>
+    <div class="more"><a href="/akis/sinav/"><b>Deneme sınavı</b><small>Süreli, tam reading</small></a><a href="/sinav.html"><b>PDF sınavını çöz</b><small>Kendi sınavını yükle</small></a><a href="/haber.html"><b>Dergi</b><small>Gündem ve araştırma</small></a><a href="/oyunlar.html"><b>Oyun Salonu</b><small>Mimar, Sempozyum, Tuzak…</small></a></div>
   </div>`;
   $('#stage').scrollTop=0;
 }
