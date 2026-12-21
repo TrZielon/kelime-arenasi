@@ -64,13 +64,15 @@ function hub(){
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Akışa dön">${X}</a><span class="stk s-mode">Okuma Kampı</span><span></span>`;
   $('#bar').className='lb';$('#bar').innerHTML='';
   $('#stage').innerHTML=`<div class="hub in">
-    <h1 class="hh">BUEPT'in en sık<br><span>üç soru tipi.</span></h1>
+    <h1 class="hh">BUEPT'in<br><span>soru tipleri.</span></h1>
     <p class="hp">20 Boğaziçi deneme sınavından çıkarılan kalıplar. Paragraflar senin kelimelerinle sıfırdan yazılır, her tur yeni.</p>
     <div class="mcs">${Object.entries(MODES).map(([k,m],i)=>`<button class="mc mc-${k}" data-go="${k}" style="--r:${[-1,1,-.5][i]}deg">
       <span class="stk s-no">0${i+1}</span>${ART[k]}<b>${esc(m.n)}</b><p>${esc(m.d)}</p>
       <span class="mc-f"><span class="stk s-tag">${esc(TAG[k])}</span>${b[k]!=null?`<span class="stk s-best">En iyi ${esc(b[k])}</span>`:''}</span><span class="go">${AR}</span></button>`).join('')}</div>
+    <h2 class="hs">Dört soru tipi daha</h2>
+    <div class="more four">${[['det','Bağlam Dedektifi','Bilmediğin kelimeyi cümleden çöz'],['par','Paraphrase Avı','Doğru / Yanlış / Parçada yok'],['iz','İz Sürücü','it, they, this neyi gösteriyor?'],['fam','Kelime Ailesi','analyse, analysis, analytical…']].map(([k,n,d],i)=>`<a href="/atolye.html#${k}"><span class="stk s-no">0${i+4}</span><b>${n}</b><small>${d}</small></a>`).join('')}</div>
     <h2 class="hs">Daha fazla okuma</h2>
-    <div class="more"><a href="/sinav.html"><b>Sınav Odası</b><small>Hazır BUEPT tarzı sınavlar</small></a><a href="/deneme.html"><b>Deneme sınavı</b><small>Süreli, tam reading</small></a><a href="/haber.html"><b>Dergi</b><small>Gündem ve araştırma</small></a><a href="/lab.html"><b>Okuma oyunları</b><small>Mimar, Sempozyum, Tuzak</small></a></div>
+    <div class="more"><a href="/deneme.html"><b>Deneme sınavı</b><small>Süreli, tam reading</small></a><a href="/sinav.html"><b>PDF sınavını çöz</b><small>Kendi sınavını yükle</small></a><a href="/haber.html"><b>Dergi</b><small>Gündem ve araştırma</small></a><a href="/oyunlar.html"><b>Oyun Salonu</b><small>Mimar, Sempozyum, Tuzak…</small></a></div>
   </div>`;
   $('#stage').scrollTop=0;
 }

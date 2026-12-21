@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=65">
+<link rel="stylesheet" href="ortak.css?v=66">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=65"></script><script src="ortak.js?v=65"></script>
+<script src="firebase-config.js?v=66"></script><script src="ortak.js?v=66"></script>
 <script>
 (function(){
 'use strict';
@@ -539,7 +539,7 @@ function todayHtml(nx){
 // başka cihazdan gelen değişiklikler: sayfayı yeniden yüklemeden ana ekranı tazele (çalışma sırasında dokunma)
 KA.onPulled=()=>{if(mode<0&&!BUSY&&!document.querySelector('.ka-modal-bg,.ka-modal')){try{renderHome()}catch(e){}}return true};
 function renderHome(){
-  try{const r=sessionStorage.getItem('ka_ret')||(KA.yeni&&'/akis/');if(r&&mode>=0){sessionStorage.removeItem('ka_ret');location.href=r;return}}catch(e){}
+  try{const r=sessionStorage.getItem('ka_ret');if(r&&mode>=0){sessionStorage.removeItem('ka_ret');location.href=r;return}}catch(e){}
   mode=-1;$('#act').hidden=true;const H=$('#home');H.hidden=false;KA.closeLookup();
   packs=KA.listPacks().map(KA.normPack);
   if(!packs.length){
@@ -581,24 +581,9 @@ function renderHome(){
   <section class="card box" style="margin-top:16px"><span class="eyebrow">Rozetler</span><div class="badges">${badges.map(([n,k,on])=>`<div class="badge ${on?'on':''}"><div>${k==='flame'?ic('flame'):mic(k)}</div>${n}</div>`).join('')}</div></section>
   </details>
   ${pwaHtml()}`;
-  if(document.documentElement.dataset.tema==='rota')rotaHome(H);
 }
 /* Rota tasarımı: ana sayfayı iki sütuna yeniden diz (öğeler taşınır, işlevler aynı kalır) */
-function rotaHome(H){try{
-  const q=s=>H.querySelector(':scope>'+s),secs=[...H.querySelectorAll(':scope>.sec-h')];
-  const mk=(c,h='')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;return d};
-  const top=mk('r-top'),grid=mk('r-grid'),L=mk('r-l'),R=mk('r-r','<div class="sec-h"><h2>İlerlemen</h2></div>'),B=mk('r-bento');
-  [q('.hello'),q('.today')].forEach(e=>e&&top.appendChild(e));
-  const road=q('.road');[secs[0],...H.querySelectorAll(':scope>.prep'),road].forEach(e=>e&&L.appendChild(e));
-  const st=q('.stats'),xr=q('.xrow');
-  [...(st?st.children:[])].forEach(e=>B.appendChild(e));
-  const wod=xr&&xr.querySelector('.wod'),dk=xr&&xr.querySelector('.decksbox');if(wod)B.appendChild(wod);
-  B.insertAdjacentHTML('beforeend',`<button class="card r-storm" data-m="4"><span class="eyebrow">Fırtına</span><b>Zayıf kelimelerin</b><small>En çok zorlandıkların dalga dalga gelir. 3 canın var.</small><i>Fırtınaya gir →</i></button>`);
-  if(dk)B.appendChild(dk);st&&st.remove();xr&&xr.remove();
-  R.appendChild(B);grid.append(L,R);
-  H.prepend(top);top.after(grid);
-  const hub=q('.hubg');if(secs[1])secs[1].classList.add('r-hubh');
-}catch(e){console.warn('rotaHome',e)}}
+
 function roadHtml(st,nx){
   const H=[],V=[];for(let i=0;i<7;i++){H.push([80+i*156.67,i%2?186:102]);V.push([i%2?246:84,48+i*88])}
   const seg=(P,i,vert)=>{const a=P[i],b=P[i+1];return vert?`M${a[0]} ${a[1]} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b[0]} ${b[1]}`:`M${a[0]} ${a[1]} C${(a[0]+b[0])/2} ${a[1]} ${(a[0]+b[0])/2} ${b[1]} ${b[0]} ${b[1]}`};
@@ -631,7 +616,7 @@ function ringMeta0(i){
   return n+' kelime';
 }
 function hubHtml(){
-  const L=[['kamp.html','read','BUEPT Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['deneme.html','exam','Sınav oluştur','Süreli, tam reading denemesi'],['konus.html','chat','Konuşma koçu','IELTS tarzı sınav ya da sohbet'],['dinle.html','ear','Dinleme','Ders salonu, kampüs sohbeti, dikte'],['haber.html','news','Dergi','Gündem, araştırma ve kavram yazıları'],['lab.html','spark','Okuma Oyunları','Mimar, Sempozyum, Tuzak, Radar, Bütçe']];
+  const L=[['kamp.html','read','BUEPT Okuma Kampı','Cümle yerleştirme, vaka, ana fikir'],['deneme.html','exam','Sınav oluştur','Süreli, tam reading denemesi'],['konus.html','chat','Konuşma koçu','IELTS tarzı sınav ya da sohbet'],['dinle.html','ear','Dinleme','Ders salonu, kampüs sohbeti, dikte'],['haber.html','news','Dergi','Gündem, araştırma ve kavram yazıları'],['oyunlar.html','spark','Oyun Salonu','Hikâyeli maceralar ve hızlı oyunlar']];
   return `<div class="sec-h"><h2 class="ka-ray">${ic('ray','ry')}Çalışma merkezi</h2><span class="mut ka-hide-sm" style="font-size:13.5px;font-weight:700">Kelimenin ötesinde: okuma, sınav, dinleme, konuşma</span></div><nav class="hubg" aria-label="Çalışma bölümleri">${L.map(([h,i,n,d])=>`<a class="card" href="${h}"><span class="hi">${ic(i)}</span><span><b>${n}</b><small>${d}</small></span></a>`).join('')}</nav>`;
 }
 function pwaHtml(){

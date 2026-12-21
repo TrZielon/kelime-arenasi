@@ -1174,3 +1174,6 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
 .aiw-steps.simple{margin-top:10px}
 @media (max-width:520px){.aiw-paths{grid-template-columns:1fr}}
 body:has(#act:not([hidden])) .aiw-ban{display:none}
+.ka-sub{display:flex;gap:4px;width:min(1120px,calc(100% - 28px));margin:12px auto 0;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.ka-sub a{flex:1;text-align:center;padding:10px 12px;border-radius:11px;font-weight:800;font-size:14px;color:var(--mut);text-decoration:none}
+.ka-sub a.on{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}

@@ -161,7 +161,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
 
 /* ---------- üst çubuk, sayfalar, yan paneller ---------- */
 const ST=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'];
-const SEC=[['/akis/kamp/','Okuma Kampı','Soru tipleri, vaka, ana fikir'],['/sinav.html','Sınav Odası','PDF sınavını yükle, çöz'],['/deneme.html','Deneme sınavı','Süreli tam reading'],['/haber.html','Dergi','Gündem ve araştırma yazıları'],['/dinle.html','Dinle & Konuş','Dikte, ders salonu'],['/konus.html','Konuşma Koçu','IELTS tarzı konuşma'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/oyunlar.html','Oyun Salonu','19 oyun']];
+const SEC=[['/akis/kamp/','Okuma Kampı','7 BUEPT soru tipi'],['/sinav.html','Sınav','Deneme oluştur ya da PDF sınavını çöz'],['/haber.html','Dergi','Gündem ve araştırma yazıları'],['/dinle.html','Dinle & Konuş','Dikte, ders salonu, konuşma koçu'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/oyunlar.html','Oyun Salonu','Hikâyeli ve hızlı oyunlar']];
 function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():null;
   $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg" alt="" width="34" height="34"></a>
   <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button><button data-tab="bolum">Bölümler</button></nav>

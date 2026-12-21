@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f766e">
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=65">
+<link rel="stylesheet" href="ortak.css?v=66">
 <style>
 .intro{padding:22px 24px}
 .intro h1{font-size:clamp(26px,4vw,38px);margin:6px 0}
@@ -139,14 +139,14 @@
   <section class="card intro">
     <span class="eyebrow">Reading Atölyesi</span>
     <h1>Sınavda puan getiren dört beceri</h1>
-    <p style="margin-bottom:8px"><a href="oyunlar.html" style="font-weight:800;color:var(--p)">← Oyun Salonu</a></p><p>Her biri BUEPT reading bölümündeki gerçek bir soru tipine karşılık geliyor. Hazır örneklerle anında çalışır; istersen kendi kelime listenle yeni setler hazırlatabilirsin.</p>
+    <p style="margin-bottom:8px"><a href="/akis/kamp/" style="font-weight:800;color:var(--p)">← Okuma Kampı</a></p><p>Her biri BUEPT reading bölümündeki gerçek bir soru tipine karşılık geliyor. Hazır örneklerle anında çalışır; istersen kendi kelime listenle yeni setler hazırlatabilirsin.</p>
     <div class="ftabs" id="ftabs"></div>
     <div class="why" id="why"></div>
   </section>
   <div id="wsrc"></div>
   <div class="pane" id="pane"></div>
 </main>
-<script src="firebase-config.js?v=65"></script><script src="ortak.js?v=65"></script>
+<script src="firebase-config.js?v=66"></script><script src="ortak.js?v=66"></script>
 <script>
 (function(){
 'use strict';
@@ -424,7 +424,7 @@ document.addEventListener('click',e=>{
 });
 function finishP(){const qq=PQ[P.i],ok=P.pick===qq.a;let s=(ok?1:0)+(qq.a==='N'?(ok?1:0):(P.evOk?1:0));P.score+=s;if(s)KA.addXp(s*2,'atolye');P.res.push(s+'/2');ok?KA.sfx.ok():KA.sfx.bad()}
 addEventListener('resize',()=>{if(TAB==='iz'&&Z.st==='done')drawIz()});
-KA.nav('oyunlar.html');
+KA.nav('kamp.html');
 ['det','par','iz','fam'].forEach(aRestore);
 draw();
 })();

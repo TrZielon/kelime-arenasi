@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Okuma Oyunları · Pharos</title>
-<meta name="description" content="BUEPT reading için beş oyun: Metin Mimarı, Sempozyum, Tuzak Laboratuvarı, Tarama Radarı, Kelime Bütçesi. Can, kombo, jeton, güçlendiriciler ve kendi kelimelerinle sonsuz içerik.">
+<meta name="description" content="BUEPT reading için beş oyun: Metin Mimarı, Sempozyum, Tuzak Laboratuvarı, Tarama Radarı, Kelime Bütçesi. Can, kombo, güçlendiriciler ve kendi kelimelerinle sonsuz içerik.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=65">
+<link rel="stylesheet" href="ortak.css?v=66">
 <style>
 :root{--sans:"Plus Jakarta Sans",system-ui,sans-serif}
 .lh{padding:24px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
@@ -147,7 +147,7 @@ mark.cue{background:color-mix(in srgb,var(--acc) 45%,transparent);color:inherit;
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=65"></script><script src="ortak.js?v=65"></script>
+<script src="firebase-config.js?v=66"></script><script src="ortak.js?v=66"></script>
 <script>
 (()=>{
 const {$,esc,shuf}=KA,ic=KA.ic;
@@ -224,11 +224,11 @@ function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidt
 function confetti(){try{KA.confetti&&KA.confetti(innerWidth/2,innerHeight/3,60,Math.PI)}catch(e){}}
 
 /* ---------- Ortak oyun durumu ---------- */
-function newG(k,data){const d=DIFF[DK],p=P();G={k,data,dk:DK,d,hp:d.hp,maxhp:d.hp,score:0,combo:0,maxc:0,coins:0,ok:0,n:0,mist:[],shield:false,frz:false,t0:Date.now(),fast:false,usedPu:0};return G}
+function newG(k,data){const d=DIFF[DK],p=P();p.pu={fifty:1,hint:1,shield:1,time:1};putP(p);G={k,data,dk:DK,d,hp:d.hp,maxhp:d.hp,score:0,combo:0,maxc:0,coins:0,ok:0,n:0,mist:[],shield:false,frz:false,t0:Date.now(),fast:false,usedPu:0};return G}
 function hud(){
   const h=$('#hud');if(!h||!G)return;const p=P(),g=G;
   const hearts=g.k==='radar'?'':`<span class="hp" title="Can">${'❤️'.repeat(Math.max(0,g.hp))}<span class="x">${'❤️'.repeat(Math.max(0,g.maxhp-g.hp))}</span></span>`;
-  h.innerHTML=`${hearts}<span class="h" title="Puan">⭐ ${g.score}</span><span class="h" title="Jeton">🪙 ${p.coins+g.coins}</span>${g.combo>=2?`<span class="h cb" title="Kombo">🔥 x${g.combo}</span>`:''}${g.shield?'<span class="h" title="Kalkan aktif">🛡️</span>':''}<span class="pus">${Object.entries(PU).map(([k,u])=>`<button data-pu="${k}" title="${u.n}: ${u.d}" ${(p.pu[k]||0)<1||!puOk(k)?'disabled':''} class="${k==='shield'&&g.shield?'act':''}">${u.e}<span>${p.pu[k]||0}</span></button>`).join('')}</span>`;
+  h.innerHTML=`${hearts}<span class="h" title="Puan">⭐ ${g.score}</span>${g.combo>=2?`<span class="h cb" title="Kombo">🔥 x${g.combo}</span>`:''}${g.shield?'<span class="h" title="Kalkan aktif">🛡️</span>':''}<span class="pus">${Object.entries(PU).map(([k,u])=>`<button data-pu="${k}" title="${u.n}: ${u.d}" ${(p.pu[k]||0)<1||!puOk(k)?'disabled':''} class="${k==='shield'&&g.shield?'act':''}">${u.e}<span>${p.pu[k]||0}</span></button>`).join('')}</span>`;
 }
 const mult=()=>G.d.m*(1+Math.min(G.combo-1,5)*.2);
 function good(el,base,bonus){
@@ -254,10 +254,10 @@ const puOk=k=>{const f=PUF[G&&G.k];return !!(f&&f[k]&&f[k].ok())||k==='shield'};
 const applyPu=k=>{const f=PUF[G.k];return f&&f[k]&&f[k].go()!==false};
 
 /* ---------- Ana ekran ---------- */
-function hub(){
+function hub(){location.replace('oyunlar.html');return;
   stopTick();G=null;if(location.hash)history.replaceState(null,'',location.pathname);const p=P();
   const best=k=>p.best[k]||{};
-  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="oyunlar.html">${ic('back')}Oyun Salonu</a></div><section class="card lh"><div><span class="eyebrow">Oyun Salonu · Okuma Oyunları</span><h1>BUEPT okumasını oynayarak öğren</h1><p>Her oyun reading'de puan kaybettiren bir beceriye odaklanır. Can, kombo, jeton, güçlendiriciler ve zorluk seviyeleri var; "Kendi kelimelerim" ile her seferinde yeni içerik gelir.</p></div>
+  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="oyunlar.html">${ic('back')}Oyun Salonu</a></div><section class="card lh"><div><span class="eyebrow">Oyun Salonu · Okuma Oyunları</span><h1>BUEPT okumasını oynayarak öğren</h1><p>Her oyun reading'de puan kaybettiren bir beceriye odaklanır. Can, kombo, güçlendiriciler ve zorluk seviyeleri var; "Kendi kelimelerim" ile her seferinde yeni içerik gelir.</p></div>
    <div class="prof"><div class="pchip"><b>🪙 ${p.coins}</b><small>jeton</small></div><div class="pchip"><b>🏅 ${p.ach.length}/${Object.keys(ACH).length}</b><small>başarım</small></div><div class="pchip"><b>🏙️ ${p.city.length}</b><small>bina</small></div><div class="pchip"><b>${rankOf(p.career).n.split(' ')[0]}</b><small>muhabirlik</small></div></div></section>
   <div class="lgrid">${Object.entries(GAMES).map(([k,g])=>{const b=best(k);return `<button class="card lcard" data-go="${k}" style="--g:${g.g}"><span class="art">${g.e}</span><span class="bd"><b>${g.n}</b><p>${g.d}</p><span class="tags">${g.big?'<span class="big">Kapsamlı</span>':''}${g.k.map(x=>`<span>${x}</span>`).join('')}</span>${b.s!=null?`<span class="row" style="justify-content:space-between"><span class="stars">${'★'.repeat(b.st||0)}${'☆'.repeat(3-(b.st||0))}</span><small class="mut" style="font-weight:700">En iyi: ${b.s}</small></span>`:''}</span></button>`}).join('')}</div>
   <section class="sec"><h2>Güçlendirici dükkânı</h2><div class="shop">${Object.entries(PU).map(([k,u])=>`<div class="pu"><span class="e">${u.e}</span><b>${u.n} <span class="mut" style="font-weight:700">· elinde ${p.pu[k]||0}</span></b><small>${u.d}</small><div class="row"><span style="font-weight:800">🪙 ${u.c}</span><button class="btn btn-ghost btn-sm" data-buy="${k}" ${p.coins<u.c?'disabled':''}>Satın al</button></div></div>`).join('')}</div></section>
@@ -272,10 +272,10 @@ function buy(k){const p=P(),u=PU[k];if(p.coins<u.c)return;p.coins-=u.c;p.pu[k]=(
 /* ---------- Brifing: kurallar, zorluk, kaynak, dükkân ---------- */
 function brief(k){
   stopTick();G={k,ph:'brief'};PEND=null;location.hash=k;const g=GAMES[k],p=P();
-  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><button class="btn btn-ghost btn-sm" data-a="hub">${ic('back')}Okuma Oyunları</button><span class="t">${g.e} ${g.n}</span><span class="h" style="font-weight:800">🪙 ${p.coins}</span></div>
+  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="oyunlar.html">${ic('back')}Oyun Salonu</a><span class="t">${g.e} ${g.n}</span></div>
   <section class="card stg"><div class="brief"><div><div class="lbl">Nasıl oynanır</div><div class="how">${HOW[k].map(([e,t])=>`<div><i>${e}</i><span>${t}</span></div>`).join('')}</div></div>
   <div><div class="lbl">Zorluk</div><div class="diff">${Object.entries(DIFF).map(([dk,d])=>`<button data-dk="${dk}" class="${DK===dk?'on':''}">${d.n}<small>${k==='radar'?Math.floor(d.rd/60)+':'+String(d.rd%60).padStart(2,'0')+' süre':k==='tuzak'?(d.tz?d.tz+' sn/ifade':'süre yok')+' · '+d.hp+' can':d.d}</small></button>`).join('')}</div>
-  <div class="lbl">Güçlendiriciler</div><div class="minishop">${Object.entries(PU).map(([pk,u])=>`<button data-buy="${pk}" title="${u.d}" ${p.coins<u.c?'disabled':''}>${u.e} ${p.pu[pk]||0} · +1 🪙${u.c}</button>`).join('')}</div>
+  <div class="lbl">Güçlendiriciler</div><p class="mut" style="margin:0 0 14px;font-size:13.5px">Her oyunda birer tane: ${Object.values(PU).map(u=>u.e+' '+u.n).join(' · ')}</p>
   <div class="lbl">İçerik</div><div id="wsrc"></div>
   <button class="btn btn-p btn-lg" data-a="start" id="gostart" style="width:100%;margin-top:12px" disabled>${ic('play')}Oyuna başla</button></div></div></section>`;
   BAR=KA.src.bar('#wsrc',{game:'lab_'+k,need:NEED[k],min:6,title:'yeni '+g.n+' içeriği',hint:'Metinler BUEPT üslubunda, senin kelimelerinle sıfırdan yazılır.',gen:ws=>KA.src.ask(GEN[k],inpOf(ws),CHK[k],{ai:{tier:'long',ms:110000}}),
@@ -304,15 +304,15 @@ function finish(win,extra){
   putP(p);try{KA.addXp(Math.round(g.score/6))}catch(e){}
   if(st>=2){KA.sfx.win();confetti()}
   const rk=g.k==='sempo'?rankOf(p.career):null;
-  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><button class="btn btn-ghost btn-sm" data-a="hub">${ic('back')}Okuma Oyunları</button><span class="t">${GAMES[g.k].e} ${GAMES[g.k].n}</span></div>
+  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="oyunlar.html">${ic('back')}Oyun Salonu</a><span class="t">${GAMES[g.k].e} ${GAMES[g.k].n}</span></div>
   <section class="card end"><div class="lbl">${!alive?'Canların bitti':win?'Tur tamamlandı':'Süre doldu'}</div><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${g.score}</div><p class="mut" style="margin:0">puan · %${Math.round(acc*100)} isabet · en uzun kombo ${g.maxc}</p>
-  <div class="gain"><span>🪙 +${g.coins+st*5} jeton</span><span>✦ +${Math.round(g.score/6)} XP</span>${g.usedPu?`<span>⚡ ${g.usedPu} güçlendirici</span>`:''}</div>
+  <div class="gain"><span>✦ +${Math.round(g.score/6)} XP</span>${g.usedPu?`<span>⚡ ${g.usedPu} güçlendirici</span>`:''}</div>
   ${got.map(k=>`<span class="newach">${ACH[k][0]} Yeni başarım: ${ACH[k][1]}</span>`).join('')}
   ${extra||''}
   ${rk?`<p style="margin:10px 0 0"><b>${rk.n}</b>${rk.nx?` · ${rk.nx[1]} unvanına ${rk.nx[0]-p.career} puan`:''}</p>`:''}
   ${g.k==='mimar'&&p.city.length?cityHtml(p.city):''}
   ${g.mist.length?`<div class="rev"><div style="background:var(--soft)"><b>Tekrar et: ${g.mist.length} hata</b>Her birinin doğrusu ve nedeni aşağıda.</div>${g.mist.map(m=>`<div><b>${esc(m.q)}</b>Doğrusu: ${esc(m.a)}${m.why?'<br>'+esc(m.why):''}</div>`).join('')}</div>`:''}
-  <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-p" data-a="again">${ic('reset')}Tekrar oyna</button><button class="btn btn-ghost" data-go="${g.k}">Yeni içerik / zorluk</button><button class="btn btn-ghost" data-a="hub">Okuma Oyunları</button></div></section>`;
+  <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-p" data-a="again">${ic('reset')}Tekrar oyna</button><button class="btn btn-ghost" data-go="${g.k}">Yeni içerik / zorluk</button><a class="btn btn-ghost" href="oyunlar.html">Oyun Salonu</a></div></section>`;
 }
 
 /* ===== 1. METİN MİMARI ===== */

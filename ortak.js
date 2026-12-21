@@ -57,72 +57,8 @@ if(/^#kamig2?=/.test(location.hash)){
   else clean();
 }
 const KA=window.KA={};
-/* Yeni tasarım (önizleme): /yeni/ ziyaret edilince bütün bölümler yeni tasarım diliyle açılır; /?yeni=0 kapatır */
-(function(){try{const L=localStorage,q=new URLSearchParams(location.search).get('yeni');
-  /* önizleme kapatıldı: eski bayrağı temizle, hiçbir sayfayı yönlendirme ya da değiştirme */
-  if(q!=='1'){L.removeItem('ka_yeni');return}
-  if(q==='0')L.removeItem('ka_yeni');if(q==='1')L.setItem('ka_yeni','1');
-  if(/^\/yeni(\/|\.html)?/.test(location.pathname)){L.setItem('ka_yeni','1');return}
-  if(/^\/ders\.html/.test(location.pathname))return;
-  if(L.getItem('ka_yeni')!=='1')return;
-  const P=location.pathname,isHome=P==='/'||P==='/index.html';
-  if(isHome&&!location.hash&&!/[?&](liste|ev)=/.test(location.search)){location.replace('/yeni/');return}
-  const H=document.documentElement;H.classList.add('yv');
-  const l=document.createElement('link');l.rel='stylesheet';l.href='/yeni/ders.css?v=2';document.head.appendChild(l);
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}
-    if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html')&&!u.hash&&!u.search){e.preventDefault();e.stopImmediatePropagation();location.href='/yeni/'}},true);
-  KA.yeni=true;
-  /* sayfaların kendi Fraunces kullanımları: başlıklar Geist'e, okuma metinleri Source Serif'e */
-  addEventListener('DOMContentLoaded',()=>{const q=new Set();let r=0;
-    const one=el=>{if(!el||el.nodeType!==1||el.classList.contains('t-sans')||el.classList.contains('t-read'))return;const cs=getComputedStyle(el);if(!/Fraunces/i.test(cs.fontFamily))return;
-      const tx=(el.textContent||'').trim(),fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
-      el.classList.add(/^(H[1-6]|B|STRONG|BUTTON|LABEL|SUMMARY|LEGEND)$/.test(el.tagName)||fw>=650||(tx.length<70&&fs>=22)||(tx.length<40&&!/[.!?]$/.test(tx))?'t-sans':'t-read')};
-    const scan=n=>{one(n);if(n.querySelectorAll)n.querySelectorAll('*').forEach(one)};
-    const flush=()=>{r=0;q.forEach(scan);q.clear()};
-    new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)q.add(n)}));if(!r)r=requestAnimationFrame(flush)}).observe(document.body,{childList:true,subtree:true});
-    q.add(document.body);flush()});
-}catch(e){}})();
-/* Tasarım denemeleri: ?tema=gece|defter|kil|grid açar, ?tema=eski kapatır; sağ üstteki seçiciyle anında değiştirilir */
-(function(){try{
-  const T={rota:['Rota','Önerilen · oyunsu yapı, kitap gibi okuma'],gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],okyanus:['Okyanus 3B','Yeni · gerçek zamanlı 3B dalgalar'],cam:['Sıvı Cam','Yeni · ışığı büken cam paneller'],piksel:['Piksel Fener','Yeni · 8-bit oyun dünyası'],eski:['Şu anki tasarım','Değişiklik yok']};
-  let q=new URLSearchParams(location.search).get('tema'),L=localStorage;if(q==='yeni')q='gece';
-  if(q&&T[q]){L.setItem('ka_tema',q);L.setItem('ka_tema_seen','1')}
-  if(!L.getItem('ka_tema_seen'))return;
-  const H=document.documentElement;let fx=null;
-  const sc=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
-  const bg=t=>{if(!document.body)return;let d=document.getElementById('t-bg');if(fx){try{fx.destroy()}catch(e){}fx=null}
-    if(!['okyanus','cam'].includes(t)){if(d)d.remove();return}
-    if(!d){d=document.createElement('div');d.id='t-bg';document.body.prepend(d)}d.innerHTML='';
-    if(t==='cam'){d.innerHTML='<i></i><i></i><i></i><i></i><svg width="0" height="0" style="position:absolute"><filter id="t-lg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';return}
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    sc('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js').then(()=>sc('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js')).then(()=>{if(H.dataset.tema!=='okyanus'||!window.VANTA)return;
-      fx=VANTA.WAVES({el:d,mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x0a3d4d,shininess:42,waveHeight:16,waveSpeed:.55,zoom:.82})}).catch(()=>{})};
-  const set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski');bg(t)};
-  set(L.getItem('ka_tema')==='yeni'?'gece':L.getItem('ka_tema'));
-  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=6';document.head.appendChild(ln);
-  addEventListener('DOMContentLoaded',()=>{
-    const w=document.createElement('div');w.className='t-sw';
-    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v],i)=>({rota:'<div class="t-h">Önerilen</div>',gece:'<div class="t-h">Önceki denemeler</div>',eski:'<div class="t-h">Karşılaştır</div>'}[k]||'')+`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
-    bg(H.dataset.tema);draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);location.reload();return}w.classList.toggle('on')});
-    document.addEventListener('click',e=>{if(!w.contains(e.target))w.classList.remove('on')});
-    document.body.appendChild(w);
-    document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='gece')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('t-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
-    const reveal=()=>{if(!H.dataset.tema||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('t-in');io.unobserve(en.target)}}),{threshold:.1});
-      document.querySelectorAll('.ka-wrap .card:not(.t-in)').forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add('t-rv');io.observe(c)}})};
-    setTimeout(reveal,700);
-    /* Rota: başlıklar düz yazı tipine, okuma metinleri kitap yazı tipine (sayfaların kendi Fraunces kullanımları otomatik sınıflanır) */
-    const fq=new Set();let fr=0;
-    const fcls=el=>{if(!el||el.nodeType!==1||el.classList.contains('t-sans')||el.classList.contains('t-read'))return;const cs=getComputedStyle(el);if(!/Fraunces/i.test(cs.fontFamily))return;
-      const tx=(el.textContent||'').trim(),fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
-      const head=/^(H[1-6]|B|STRONG|BUTTON|LABEL|SUMMARY|LEGEND)$/.test(el.tagName)||fw>=650||(tx.length<70&&fs>=22)||(tx.length<40&&!/[.!?]$/.test(tx));
-      el.classList.add(head?'t-sans':'t-read')};
-    const fscan=r=>{fcls(r);if(r.querySelectorAll)r.querySelectorAll('*').forEach(fcls)};
-    const fflush=()=>{fr=0;if(H.dataset.tema!=='rota'){fq.clear();return}fq.forEach(fscan);fq.clear()};
-    new MutationObserver(ms=>{if(H.dataset.tema!=='rota')return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fq.add(n)}));if(!fr)fr=requestAnimationFrame(fflush)}).observe(document.body,{childList:true,subtree:true});
-    const fall=()=>{if(H.dataset.tema==='rota'){fq.add(document.body);fflush()}};fall();
-    w.addEventListener('click',()=>setTimeout(fall,30));
-  });
-}catch(e){}})();
+/* eski tasarım denemelerinin bayraklarını temizle (önizleme ve tema seçici kaldırıldı) */
+try{['ka_yeni','ka_tema','ka_tema_seen'].forEach(k=>localStorage.removeItem(k))}catch(e){}
 const $=KA.$=(s,r)=>(r||document).querySelector(s);
 const esc=KA.esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 KA.shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -443,12 +379,11 @@ const FIND=[
 ['Konuşma Koçu','speaking konuşma ielts sohbet','IELTS tarzı sınav ya da sohbet','konus.html'],
 ['Sözlük','dictionary kelime ara anlam','Kelimeyi bağlamıyla öğren','sozluk.html'],
 ['Oyun Salonu','oyunlar games','Bütün oyunlar','oyunlar.html'],
-['Okuma Oyunları','lab laboratuvar','Mimar, Sempozyum, Tuzak, Radar, Bütçe','lab.html'],
-['Metin Mimarı','paragraf yapısı','Okuma Oyunları','lab.html#mimar'],
-['Sempozyum: Kim Ne Dedi?','eşleştirme tutum','Okuma Oyunları','lab.html#sempo'],
-['Tuzak Laboratuvarı','çeldirici','Okuma Oyunları','lab.html#tuzak'],
-['Tarama Radarı','scanning','Okuma Oyunları','lab.html#radar'],
-['Kelime Bütçesi','kısa cevap kelime sınırı','Okuma Oyunları','lab.html#butce'],
+['Metin Mimarı','paragraf yapısı','Oyun Salonu','lab.html#mimar'],
+['Sempozyum: Kim Ne Dedi?','eşleştirme tutum','Oyun Salonu','lab.html#sempo'],
+['Tuzak Laboratuvarı','çeldirici','Oyun Salonu','lab.html#tuzak'],
+['Tarama Radarı','scanning','Oyun Salonu','lab.html#radar'],
+['Kelime Bütçesi','kısa cevap kelime sınırı','Oyun Salonu','lab.html#butce'],
 ['Takımada','arena fethi arena fetih harita ada','Kelime strateji oyunu (eski adı Arena Fethi)','fetih.html'],
 ['Dedektif Masası','dava','Hikâyeli okuma oyunu','dava.html'],
 ['ARI\'yı Eğit','arı ari','Hikâyeli okuma oyunu','ari.html'],
@@ -1313,3 +1248,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-ka-snd]')){KA.muted(!muted);const l=document.querySelector('.ka-menu [data-ka-snd] + small');return}
 });
 })();
+
+/* Birleşik bölümler: Sınav (oluştur + PDF) ve Dinle & Konuş (dinle + koç) tek bölüm gibi sekmeli */
+(function(){const G={'sinav.html':[['deneme.html','Deneme oluştur'],['sinav.html','PDF sınavını çöz']],'deneme.html':[['deneme.html','Deneme oluştur'],['sinav.html','PDF sınavını çöz']],'dinle.html':[['dinle.html','Dinle'],['konus.html','Konuşma Koçu']],'konus.html':[['dinle.html','Dinle'],['konus.html','Konuşma Koçu']]};
+const f=(location.pathname.split('/').pop()||'');const T=G[f];if(!T)return;
+const put=()=>{const m=document.getElementById('main')||document.querySelector('main');if(!m||document.querySelector('.ka-sub'))return;const d=document.createElement('nav');d.className='ka-sub';d.setAttribute('aria-label','Bölüm sekmeleri');d.innerHTML=T.map(([h,t])=>`<a href="${h}" class="${h===f?'on':''}" ${h===f?'aria-current="page"':''}>${t}</a>`).join('');m.parentNode.insertBefore(d,m)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();

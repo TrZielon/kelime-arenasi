@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f766e">
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=65">
+<link rel="stylesheet" href="ortak.css?v=66">
 <style>
 .hub-h{padding:24px 26px;position:relative;overflow:hidden}
 .hub-h h1{font-size:clamp(28px,4.4vw,42px);margin:6px 0}
@@ -130,7 +130,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="view"></div></main>
-<script src="firebase-config.js?v=65"></script><script src="ortak.js?v=65"></script>
+<script src="firebase-config.js?v=66"></script><script src="ortak.js?v=66"></script>
 <script>
 (function(){
 'use strict';
@@ -191,7 +191,7 @@ const MINI=[
  ['sinavodasi','Kendi sınavını çöz','PDF sınavını yükle, optik formla puanla','sinav.html',['sinav']]
 ];
 const CATN=Object.fromEntries(CATS);
-let FCAT=(()=>{try{const v=localStorage.getItem('ka_gcat');return CATN[v]?v:'all'}catch(e){return 'all'}})();
+let FCAT='all';
 function bigCard([k,n,d,sk,col,nw]){const b=best(k);return `<article class="gcard" style="--g:${col}"><div class="gart">${ART[k]}${nw?'<span class="nw">YENİ</span>':''}${b!=null?`<span class="pb">En iyi: ${b}</span>`:''}</div><div class="gbody"><div class="gcats">${(CAT[k]||[]).map(c=>`<span>${CATN[c]}</span>`).join('')}</div><h3>${n}</h3><p>${d}</p><div class="skills">${sk.map(s=>`<span>${s}</span>`).join('')}</div><button class="btn btn-p" data-go="${k}">Oyna ${ic('arrow')}</button></div></article>`}
 const miniGrid=L=>`<div class="atl">${L.map(([k,n,d,h])=>`<a href="${h}"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`;
 function hub(){
@@ -201,9 +201,7 @@ function hub(){
   if(FCAT==='all'){
     body=sec('Hikâyeli maceralar','15–25 dakikalık, uzun soluklu oyunlar',`<div class="games big">${BIG.map(bigCard).join('')}</div>`)
      +sec('Hızlı oyunlar','3–5 dakikalık turlar',`<div class="games">${GAMES.map(bigCard).join('')}</div>`)
-     +sec('Okuma soru tipleri','Her biri BUEPT reading\'deki bir soru tipine karşılık gelir',miniGrid(MINI.filter(m=>m[4][0]==='okuma')))
-     +sec('Kelime ve anlam','Bağlam, kelime ailesi ve anlam ayrımı',miniGrid(MINI.filter(m=>m[4][0]==='kelime')))
-     +sec('Sınav provası','Süreli, tam sınav deneyimi',miniGrid(MINI.filter(m=>m[4][0]==='sinav')));
+     +sec('Soru tipi alıştırmaları','Oyun değil, doğrudan sınav pratiği',miniGrid([['','Okuma Kampı','Cümle yerleştirme, ana fikir, paraphrase, zamir ve daha fazlası','/akis/kamp/'],['','Sınav','Süreli deneme ya da kendi PDF sınavın','sinav.html']]));
   }else{
     const B=BIG.filter(g=>has(g[0],FCAT)),Q=GAMES.filter(g=>has(g[0],FCAT)),M=MINI.filter(m=>m[4].includes(FCAT));
     body=(B.length?`<div class="games big">${B.map(bigCard).join('')}</div>`:'')+(Q.length?`<div class="games">${Q.map(bigCard).join('')}</div>`:'')+(M.length?sec(B.length||Q.length?'Kısa alıştırmalar':CATN[FCAT],'Tek bir beceriye odaklı',miniGrid(M)):'');
@@ -211,7 +209,7 @@ function hub(){
   const cnt=c=>c==='all'?BIG.length+GAMES.length+MINI.length:BIG.filter(g=>has(g[0],c)).length+GAMES.filter(g=>has(g[0],c)).length+MINI.filter(m=>m[4].includes(c)).length;
   $('#view').innerHTML=`<section class="card hub-h"><svg class="arcs" viewBox="0 0 200 200"><path d="M70 70L200 20V130Z" fill="var(--acc)" opacity=".9"/><path d="M58 190l6-110h16l6 110z" fill="currentColor"/><rect x="60" y="56" width="24" height="18" rx="3" fill="var(--acc)"/><path d="M56 56h32l-16-14z" fill="currentColor"/><path d="M0 186c20-8 40-8 60 0s40 8 60 0 40-8 60 0 30 6 40 2" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
    <span class="eyebrow">Oyunlar</span><h1>Oyun Salonu</h1><p>Her oyun reading ve kelime becerilerinden birini çalıştırıyor. Kısa turlar, anında sonuç; hatalarını oyun sonunda tekrar listesi olarak alırsın.</p></section>
-   <div class="gcatbar" role="tablist" aria-label="Kategoriler">${CATS.map(([c,n])=>`<button role="tab" aria-selected="${FCAT===c}" class="${FCAT===c?'on':''}" data-gcat="${c}">${n}<i>${cnt(c)}</i></button>`).join('')}</div>
+
    ${body}`;
 }
 function head(n,extra){return `<div class="gtop"><button class="btn btn-ghost btn-sm" data-go="hub">← Oyun Salonu</button><div class="hud">${extra||''}</div></div>`}
