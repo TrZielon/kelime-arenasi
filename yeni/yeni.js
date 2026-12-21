@@ -70,7 +70,7 @@ function render(){
 
   if(!packs.length){
     $('#main').innerHTML=`<header class="hd"><p class="date">${dateLine}</p><div class="hd-row"><h1>${greet()}</h1>${examChip}</div></header>
-    <section class="card empty"><div class="em-ic">${ic('plus')}</div><h2>İlk kelime listeni ekle</h2><p>Kelimeleri yapıştır ya da PDF, Word veya fotoğraf yükle. Anlamlar, örnek cümleler ve paragraflar senin listen için hazırlanır.</p><div class="row"><a class="btn primary" href="/index.html">Liste oluştur ${ic('arrow')}</a></div></section>`;
+    <section class="card empty"><div class="em-ic">${ic('plus')}</div><h2>İlk kelime listeni ekle</h2><p>Kelimeleri yapıştır ya da PDF, Word veya fotoğraf yükle. Anlamlar, örnek cümleler ve paragraflar senin listen için hazırlanır.</p><div class="row"><a class="btn primary" href="/index.html?liste=1">Liste oluştur ${ic('arrow')}</a></div></section>`;
     $('#side').innerHTML='';return;
   }
   const aid=KA.activeId(),cur=packs.find(p=>p.id===aid)||packs[0];
@@ -118,7 +118,7 @@ function render(){
       <dl class="kv"><div><dt>${ic('flame')}Seri</dt><dd>${streak} gün</dd></div><div><dt>${ic('bolt')}XP</dt><dd>${xp}</dd></div><div><dt>${ic('target')}İsabet</dt><dd>${acc==null?'—':'%'+acc}</dd></div></dl>
       <div class="week">${week}</div></section>
     ${w?`<section class="card wod"><span class="lab">Günün kelimesi</span><div class="wd-row"><b>${esc(w.en)}</b><button class="icb" data-say="${esc(w.en)}" aria-label="Dinle">${ic('sound')}</button></div><p>${esc(w.tr)}</p>${w.s?`<blockquote>${esc(w.s)}</blockquote>`:''}</section>`:''}
-    <section class="card lists"><div class="card-hd"><h3>Listelerin</h3><a class="link" href="/index.html">Yeni</a></div>${packs.slice(0,5).map(p=>{const n=p.items.length,l=p.items.filter(x=>(p.prog.box[x.en]||1)>=3).length;return `<button class="li ${p.id===cur.id?'on':''}" data-pack="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${n} kelime · ${l} öğrenildi</small></span><span class="mini"><i style="width:${n?l/n*100:0}%"></i></span></button>`}).join('')}</section>`;
+    <section class="card lists"><div class="card-hd"><h3>Listelerin</h3><a class="link" href="/index.html?liste=1">Yeni</a></div>${packs.slice(0,5).map(p=>{const n=p.items.length,l=p.items.filter(x=>(p.prog.box[x.en]||1)>=3).length;return `<button class="li ${p.id===cur.id?'on':''}" data-pack="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>${n} kelime · ${l} öğrenildi</small></span><span class="mini"><i style="width:${n?l/n*100:0}%"></i></span></button>`}).join('')}</section>`;
 }
 
 document.addEventListener('click',e=>{

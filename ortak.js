@@ -57,6 +57,28 @@ if(/^#kamig2?=/.test(location.hash)){
   else clean();
 }
 const KA=window.KA={};
+/* Yeni tasarım (önizleme): /yeni/ ziyaret edilince bütün bölümler yeni tasarım diliyle açılır; /?yeni=0 kapatır */
+(function(){try{const L=localStorage,q=new URLSearchParams(location.search).get('yeni');
+  if(q==='0')L.removeItem('ka_yeni');if(q==='1')L.setItem('ka_yeni','1');
+  if(/^\/yeni(\/|\.html)?/.test(location.pathname)){L.setItem('ka_yeni','1');return}
+  if(L.getItem('ka_yeni')!=='1')return;
+  const P=location.pathname,isHome=P==='/'||P==='/index.html';
+  if(isHome&&!location.hash&&!/[?&]liste=/.test(location.search)){location.replace('/yeni/');return}
+  const H=document.documentElement;H.classList.add('yv');
+  const l=document.createElement('link');l.rel='stylesheet';l.href='/yeni/ders.css?v=1';document.head.appendChild(l);
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}
+    if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html')&&!u.hash&&!u.search){e.preventDefault();e.stopImmediatePropagation();location.href='/yeni/'}},true);
+  KA.yeni=true;
+  /* sayfaların kendi Fraunces kullanımları: başlıklar Geist'e, okuma metinleri Source Serif'e */
+  addEventListener('DOMContentLoaded',()=>{const q=new Set();let r=0;
+    const one=el=>{if(!el||el.nodeType!==1||el.classList.contains('t-sans')||el.classList.contains('t-read'))return;const cs=getComputedStyle(el);if(!/Fraunces/i.test(cs.fontFamily))return;
+      const tx=(el.textContent||'').trim(),fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
+      el.classList.add(/^(H[1-6]|B|STRONG|BUTTON|LABEL|SUMMARY|LEGEND)$/.test(el.tagName)||fw>=650||(tx.length<70&&fs>=22)||(tx.length<40&&!/[.!?]$/.test(tx))?'t-sans':'t-read')};
+    const scan=n=>{one(n);if(n.querySelectorAll)n.querySelectorAll('*').forEach(one)};
+    const flush=()=>{r=0;q.forEach(scan);q.clear()};
+    new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)q.add(n)}));if(!r)r=requestAnimationFrame(flush)}).observe(document.body,{childList:true,subtree:true});
+    q.add(document.body);flush()});
+}catch(e){}})();
 /* Tasarım denemeleri: ?tema=gece|defter|kil|grid açar, ?tema=eski kapatır; sağ üstteki seçiciyle anında değiştirilir */
 (function(){try{
   const T={rota:['Rota','Önerilen · oyunsu yapı, kitap gibi okuma'],gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],okyanus:['Okyanus 3B','Yeni · gerçek zamanlı 3B dalgalar'],cam:['Sıvı Cam','Yeni · ışığı büken cam paneller'],piksel:['Piksel Fener','Yeni · 8-bit oyun dünyası'],eski:['Şu anki tasarım','Değişiklik yok']};
