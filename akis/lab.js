@@ -75,10 +75,14 @@ function confetti(){try{KA.confetti&&KA.confetti(innerWidth/2,innerHeight/3,60,M
 
 /* ---------- Ortak oyun durumu ---------- */
 function newG(k,data){const d=DIFF[DK],p=P();p.pu={fifty:1,hint:1,shield:1,time:1};putP(p);G={k,data,dk:DK,d,hp:d.hp,maxhp:d.hp,score:0,combo:0,maxc:0,coins:0,ok:0,n:0,mist:[],shield:false,frz:false,t0:Date.now(),fast:false,usedPu:0};return G}
+const GC={mimar:'#ffd23f',sempo:'#c4b5fd',tuzak:'#ff8fab',radar:'#b9e3ff',butce:'#c6f36b'};
+const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const HEART=on=>`<svg class="ht ${on?'':'off'}" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="${on?'#ff5a5a':'#fff'}" stroke="#0b0b0b" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+function setTop(inner){document.body.dataset.g=G&&G.k||'';document.body.style.setProperty('--c',GC[G&&G.k]||'#ffd23f');$('#top').innerHTML=inner}
 function hud(){
-  const h=$('#hud');if(!h||!G)return;const p=P(),g=G;
-  const hearts=g.k==='radar'?'':`<span class="hp" title="Can">${'❤️'.repeat(Math.max(0,g.hp))}<span class="x">${'❤️'.repeat(Math.max(0,g.maxhp-g.hp))}</span></span>`;
-  h.innerHTML=`${hearts}<span class="h" title="Puan">⭐ ${g.score}</span>${g.combo>=2?`<span class="h cb" title="Kombo">🔥 x${g.combo}</span>`:''}${g.shield?'<span class="h" title="Kalkan aktif">🛡️</span>':''}<span class="pus">${Object.entries(PU).map(([k,u])=>`<button data-pu="${k}" title="${u.n}: ${u.d}" ${(p.pu[k]||0)<1||!puOk(k)?'disabled':''} class="${k==='shield'&&g.shield?'act':''}">${u.e}<span>${p.pu[k]||0}</span></button>`).join('')}</span>`;
+  const g=G;if(!g||!$('#hud'))return;const p=P();
+  $('#hud').innerHTML=`${g.k==='radar'?'':`<span class="hts">${Array.from({length:g.maxhp},(_,i)=>HEART(i<g.hp)).join('')}</span>`}<span class="stk sc-s">${g.score}<small>puan</small></span>${g.combo>=2?`<span class="stk cb-s">x${g.combo} kombo</span>`:''}${g.shield?'<span class="stk sh-s">🛡️ kalkan</span>':''}`;
+  const d=$('#dock');if(d)d.innerHTML=Object.entries(PU).map(([k,u])=>`<button data-pu="${k}" ${(p.pu[k]||0)<1||!puOk(k)?'disabled':''} class="${k==='shield'&&g.shield?'act':''}" aria-label="${u.n}: ${u.d}"><i>${u.e}</i><span>${u.n}</span><b>${p.pu[k]||0}</b></button>`).join('');
 }
 const mult=()=>G.d.m*(1+Math.min(G.combo-1,5)*.2);
 function good(el,base,bonus){
@@ -121,13 +125,16 @@ function buy(k){const p=P(),u=PU[k];if(p.coins<u.c)return;p.coins-=u.c;p.pu[k]=(
 
 /* ---------- Brifing: kurallar, zorluk, kaynak, dükkân ---------- */
 function brief(k){
-  stopTick();G={k,ph:'brief'};PEND=null;location.hash=k;const g=GAMES[k],p=P();
-  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="/akis/oyunlar/">${ic('back')}Oyun Salonu</a><span class="t">${g.e} ${g.n}</span></div>
-  <section class="card stg"><div class="brief"><div><div class="lbl">Nasıl oynanır</div><div class="how">${HOW[k].map(([e,t])=>`<div><i>${e}</i><span>${t}</span></div>`).join('')}</div></div>
-  <div><div class="lbl">Zorluk</div><div class="diff">${Object.entries(DIFF).map(([dk,d])=>`<button data-dk="${dk}" class="${DK===dk?'on':''}">${d.n}<small>${k==='radar'?Math.floor(d.rd/60)+':'+String(d.rd%60).padStart(2,'0')+' süre':k==='tuzak'?(d.tz?d.tz+' sn/ifade':'süre yok')+' · '+d.hp+' can':d.d}</small></button>`).join('')}</div>
-  <div class="lbl">Güçlendiriciler</div><p class="mut" style="margin:0 0 14px;font-size:13.5px">Her oyunda birer tane: ${Object.values(PU).map(u=>u.e+' '+u.n).join(' · ')}</p>
-  <div class="lbl">İçerik</div><div id="wsrc"></div>
-  <button class="btn btn-p btn-lg" data-a="start" id="gostart" style="width:100%;margin-top:12px" disabled>${ic('play')}Oyuna başla</button></div></div></section>`;
+  stopTick();G={k,ph:'brief'};PEND=null;location.hash=k;const g=GAMES[k];
+  setTop(`<a class="lx" href="/akis/oyunlar/" aria-label="Oyun Salonu">${XI}</a><span class="stk gname">${esc(g.n)}</span><span class="sp"></span>`);
+  $('#dock').innerHTML='';$('#dock').hidden=true;
+  $('#main').innerHTML=`<div class="bf in">
+   <h1 class="gh">${esc(g.n)}</h1><p class="gd">${esc(g.d)}</p>
+   <div class="lab2">Nasıl oynanır</div><ol class="how2">${HOW[k].map(([e,t],i)=>`<li style="--r:${i%2?.6:-.6}deg"><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>
+   <div class="lab2">Zorluk</div><div class="diff2">${Object.entries(DIFF).map(([dk,d])=>`<button data-dk="${dk}" class="${DK===dk?'on':''}"><b>${d.n}</b><small>${k==='radar'?Math.floor(d.rd/60)+':'+String(d.rd%60).padStart(2,'0')+' süre':k==='tuzak'?(d.tz?d.tz+' sn/ifade':'süre yok')+' · '+d.hp+' can':d.d}</small></button>`).join('')}</div>
+   <div class="lab2">İçerik</div><div id="wsrc"></div>
+   <p class="pun">Her oyunda birer güçlendirici: ${Object.values(PU).map(u=>u.e+' '+u.n).join(' · ')}</p>
+   <div class="cta"><button class="pill yes" data-a="start" id="gostart" disabled>Oyuna başla →</button></div></div>`;
   BAR=KA.src.bar('#wsrc',{game:'lab_'+k,need:NEED[k],min:6,title:'yeni '+g.n+' içeriği',hint:'Metinler BUEPT üslubunda, senin kelimelerinle sıfırdan yazılır.',gen:ws=>KA.src.ask(GEN[k],inpOf(ws),CHK[k],{ai:{tier:'long',ms:110000}}),
     onData:d=>{PEND=d;const b=$('#gostart');if(b)b.disabled=false},onDemo:()=>{PEND=demoOf(k);const b=$('#gostart');if(b)b.disabled=false}});
 }
@@ -136,7 +143,11 @@ function demoOf(k){
   if(k==='sempo')return D.sempo;if(k==='tuzak')return D.tuzak;if(k==='radar')return D.radar;return D.butce;
 }
 function start(){const k=G&&G.k;if(!k||!PEND)return;const data=PEND;newG(k,data);({mimar:mStart,sempo:sStart,tuzak:tStart,radar:rStart,butce:bStart})[k]();scrollTo({top:0})}
-function frame(inner){const g=GAMES[G.k];const m=$('#main');m.classList.toggle('ing',!!$('#hud'));m.innerHTML=`<div class="gt"><button class="btn btn-ghost btn-sm" data-a="quit">${ic('back')}${g.n}</button><span class="t">${g.e} ${DIFF[G.dk].n}</span></div><div class="hud" id="hud"></div>${inner}`;hud();const fbs=m.querySelectorAll('.fb');const fb=fbs[fbs.length-1];if(fb&&innerWidth<860){const r=fb.getBoundingClientRect();if(r.bottom>innerHeight-110)setTimeout(()=>scrollBy({top:r.bottom-innerHeight+170,behavior:'smooth'}),40)}}
+function frame(inner){const g=GAMES[G.k];
+  setTop(`<button class="lx" data-a="quit" aria-label="Oyundan çık">${XI}</button><div id="hud" class="hud2"></div>`);
+  const d=$('#dock');d.hidden=false;
+  const m=$('#main');m.innerHTML=`<div class="play">${inner}</div>`;hud();
+  const fbs=m.querySelectorAll('.fb');const fb=fbs[fbs.length-1];if(fb){const r=fb.getBoundingClientRect();if(r.bottom>innerHeight-120)setTimeout(()=>scrollBy({top:r.bottom-innerHeight+150,behavior:'smooth'}),40)}}
 let TICK=null;const stopTick=()=>{clearInterval(TICK);TICK=null};
 
 /* ---------- Sonuç ---------- */
@@ -154,15 +165,18 @@ function finish(win,extra){
   putP(p);try{KA.addXp(Math.round(g.score/6))}catch(e){}
   if(st>=2){KA.sfx.win();confetti()}
   const rk=g.k==='sempo'?rankOf(p.career):null;
-  $('#main').classList.remove('ing');$('#main').innerHTML=`<div class="gt"><a class="btn btn-ghost btn-sm" href="/akis/oyunlar/">${ic('back')}Oyun Salonu</a><span class="t">${GAMES[g.k].e} ${GAMES[g.k].n}</span></div>
-  <section class="card end"><div class="lbl">${!alive?'Canların bitti':win?'Tur tamamlandı':'Süre doldu'}</div><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${g.score}</div><p class="mut" style="margin:0">puan · %${Math.round(acc*100)} isabet · en uzun kombo ${g.maxc}</p>
-  <div class="gain"><span>✦ +${Math.round(g.score/6)} XP</span>${g.usedPu?`<span>⚡ ${g.usedPu} güçlendirici</span>`:''}</div>
-  ${got.map(k=>`<span class="newach">${ACH[k][0]} Yeni başarım: ${ACH[k][1]}</span>`).join('')}
+  setTop(`<a class="lx" href="/akis/oyunlar/" aria-label="Oyun Salonu">${XI}</a><span class="stk gname">${esc(GAMES[g.k].n)}</span><span class="sp"></span>`);$('#dock').hidden=true;
+  $('#main').innerHTML=`<div class="end2 in"><span class="stk res-s ${!alive?'bad':win?'ok':'mid'}">${!alive?'Canların bitti':win?'Tur tamamlandı':'Süre doldu'}</span>
+  <div class="stars2">${[0,1,2].map(i=>`<span class="${i<st?'on':''}">★</span>`).join('')}</div>
+  <div class="big2">${g.score}<small>puan</small></div>
+  <div class="stats2"><span class="stk" style="--r:-2deg">%${Math.round(acc*100)} isabet</span><span class="stk" style="--r:1.5deg">en uzun kombo ${g.maxc}</span><span class="stk xp" style="--r:-1deg">+${Math.round(g.score/6)} XP</span></div>
+  ${got.map(k=>`<span class="stk ach">${ACH[k][0]} Yeni başarım: ${ACH[k][1]}</span>`).join('')}
   ${extra||''}
-  ${rk?`<p style="margin:10px 0 0"><b>${rk.n}</b>${rk.nx?` · ${rk.nx[1]} unvanına ${rk.nx[0]-p.career} puan`:''}</p>`:''}
+  ${rk?`<p class="rk"><b>${rk.n}</b>${rk.nx?` · ${rk.nx[1]} unvanına ${rk.nx[0]-p.career} puan`:''}</p>`:''}
   ${g.k==='mimar'&&p.city.length?cityHtml(p.city):''}
-  ${g.mist.length?`<div class="rev"><div style="background:var(--soft)"><b>Tekrar et: ${g.mist.length} hata</b>Her birinin doğrusu ve nedeni aşağıda.</div>${g.mist.map(m=>`<div><b>${esc(m.q)}</b>Doğrusu: ${esc(m.a)}${m.why?'<br>'+esc(m.why):''}</div>`).join('')}</div>`:''}
-  <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-p" data-a="again">${ic('reset')}Tekrar oyna</button><button class="btn btn-ghost" data-go="${g.k}">Yeni içerik / zorluk</button><a class="btn btn-ghost" href="/akis/oyunlar/">Oyun Salonu</a></div></section>`;
+  ${g.mist.length?`<h3 class="mh">Tekrar et · ${g.mist.length} hata</h3><div class="rev2">${g.mist.map((m,i)=>`<div style="--r:${i%2?.5:-.5}deg"><b>${esc(m.q)}</b><span>Doğrusu: ${esc(m.a)}</span>${m.why?`<small>${esc(m.why)}</small>`:''}</div>`).join('')}</div>`:''}
+  <div class="cta"><button class="pill" data-go="${g.k}">Yeni içerik</button><button class="pill yes" data-a="again">Tekrar oyna</button></div></div>`;
+  scrollTo({top:0});
 }
 
 /* ===== 1. METİN MİMARI ===== */
