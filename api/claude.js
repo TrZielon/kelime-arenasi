@@ -14,7 +14,6 @@ const MODEL_QUALITY = process.env.GEMINI_MODEL_QUALITY || 'gemini-3.5-flash-lite
 const MODEL_FAST = process.env.GEMINI_MODEL_FAST || 'gemini-3.5-flash-lite';
 const FALLBACK_MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 const MAX_PROMPT = 60000;
-const hits = new Map();
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const GROQ_MODEL_FAST = process.env.GROQ_MODEL_FAST || 'openai/gpt-oss-20b';
 
@@ -42,19 +41,25 @@ async function groq(model, key, prompt, maxTokens, wantJson, deadline) {
 function send(res, code, obj) { res.status(code).json(obj); }
 
 function originOk(req) {
+  // Yalnızca bu sitenin sayfalarından gelen isteklere izin ver (tarayıcılar POST isteğinde Origin gönderir).
   const list = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   const origin = req.headers.origin;
-  if (!origin || !list.length) return true;
+  if (!origin) return false;
   return list.includes(origin) || origin === 'https://' + req.headers.host;
 }
 
-function limited(ip) {
-  const now = Date.now();
+const hits = new Map(), daily = new Map();
+// Aynı IP'den dakikada ve günde en fazla bu kadar istek (sunucu örneği başına; kötüye kullanıma karşı ilk set).
+function limited(ip, perMin, perDay) {
+  const now = Date.now(), day = new Date().toISOString().slice(0, 10);
   const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
-  arr.push(now);
-  hits.set(ip, arr);
-  return arr.length > 40;
+  arr.push(now); hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  const d = daily.get(ip); const n = d && d.day === day ? d.n + 1 : 1; daily.set(ip, { day, n });
+  if (daily.size > 20000) daily.clear();
+  return arr.length > perMin || n > perDay;
 }
+const ipOf = req => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
 
 // Vercel fonksiyonu 60 sn'de kesilir; tarayıcı (özellikle Safari) bağlantıyı "Load failed" diye düşürür.
 // Bu yüzden toplam süreyi 50 sn'de tutuyoruz ve süre kalmadıysa yeni deneme başlatmıyoruz.
@@ -109,7 +114,7 @@ export default async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return send(res, 500, { error: 'server_config' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
-  if (limited(ip)) return send(res, 429, { error: 'rate' });
+  if (limited(ip, 40, 400)) return send(res, 429, { error: 'rate' });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }

@@ -17,16 +17,30 @@ const BASES = {
 const PATHS = new Set(['/chat/completions', '/models', '/messages']);
 
 function originOk(req) {
+  // Yalnızca bu sitenin sayfalarından gelen isteklere izin ver (tarayıcılar POST isteğinde Origin gönderir).
   const list = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   const origin = req.headers.origin;
-  if (!origin || !list.length) return true;
+  if (!origin) return false;
   return list.includes(origin) || origin === 'https://' + req.headers.host;
 }
+const hits = new Map(), daily = new Map();
+// Aynı IP'den dakikada ve günde en fazla bu kadar istek (sunucu örneği başına; kötüye kullanıma karşı ilk set).
+function limited(ip, perMin, perDay) {
+  const now = Date.now(), day = new Date().toISOString().slice(0, 10);
+  const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
+  arr.push(now); hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  const d = daily.get(ip); const n = d && d.day === day ? d.n + 1 : 1; daily.set(ip, { day, n });
+  if (daily.size > 20000) daily.clear();
+  return arr.length > perMin || n > perDay;
+}
+const ipOf = req => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.statusCode = 405; return res.end('{}'); }
   if (!originOk(req)) { res.statusCode = 403; return res.end(JSON.stringify({ error: { message: 'origin' } })); }
+  if (limited(ipOf(req), 60, 2000)) { res.statusCode = 429; return res.end(JSON.stringify({ error: { message: 'Çok sık istek gönderildi, biraz bekle.' } })); }
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== 'object') { res.statusCode = 400; return res.end(JSON.stringify({ error: { message: 'bad request' } })); }

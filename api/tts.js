@@ -6,8 +6,31 @@ const MODELS = [
   'gemini-2.5-flash-tts'
 ];
 
+function originOk(req) {
+  // Yalnızca bu sitenin sayfalarından gelen isteklere izin ver (tarayıcılar POST isteğinde Origin gönderir).
+  const list = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  return list.includes(origin) || origin === 'https://' + req.headers.host;
+}
+const hits = new Map(), daily = new Map();
+// Aynı IP'den dakikada ve günde en fazla bu kadar istek (sunucu örneği başına; kötüye kullanıma karşı ilk set).
+function limited(ip, perMin, perDay) {
+  const now = Date.now(), day = new Date().toISOString().slice(0, 10);
+  const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
+  arr.push(now); hits.set(ip, arr);
+  if (hits.size > 5000) hits.clear();
+  const d = daily.get(ip); const n = d && d.day === day ? d.n + 1 : 1; daily.set(ip, { day, n });
+  if (daily.size > 20000) daily.clear();
+  return arr.length > perMin || n > perDay;
+}
+const ipOf = req => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
+
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  if (!originOk(req)) return res.status(403).json({ error: 'origin' });
+  if (limited(ipOf(req), 30, 300)) return res.status(429).json({ error: 'rate' });
   const text = req.body && req.body.text;
   if (typeof text !== 'string' || !text.trim() || text.length > 2000) {
     return res.status(400).json({ error: 'bad input' });
@@ -51,7 +74,8 @@ export default async function handler(req, res) {
     res.setHeader('x-tts-model', model);
     return res.status(200).send(pcmToWav(pcm, 24000));
   }
-  return res.status(502).json({ error: 'hiçbir model çalışmadı', errors });
+  console.error('tts', JSON.stringify(errors).slice(0, 1500));
+  return res.status(502).json({ error: 'Ses şu an üretilemedi' });
 }
 
 function pcmToWav(pcm, rate) {

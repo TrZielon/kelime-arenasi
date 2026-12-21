@@ -685,7 +685,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|clau
 
 /* ---------- Kendi yapay zekân (kullanıcı anahtarı) ---------- */
 (function(){
-const K='ka_ai',QK='ka_aiq',LIM=20;
+const K='ka_ai',QK='ka_aiq',LIM=10;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const wr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -870,7 +870,7 @@ KA.ai=async(p,o={})=>{
   const r=await base(p,o);
   const Q2=quota();Q2.n++;wr(QK,Q2);chip();
   const left=LIM-Q2.n;
-  if(left===5)KA.toast&&KA.toast('5 deneme hakkın kaldı. Kendi yapay zekânı bağlarsan sınırsız olur.');
+  if(left===3)KA.toast&&KA.toast('3 deneme hakkın kaldı. Kendi yapay zekânı bağlarsan sınırsız olur.');
   return r;
 };
 /* ---------- üst çubuktaki gösterge ---------- */
