@@ -15,7 +15,8 @@ const LH=`<svg viewBox="0 0 60 90" class="lh" aria-hidden="true"><path d="M18 86
 const packs=KA.listPacks().map(KA.normPack);
 let cur=packs.find(p=>p.id===KA.activeId())||packs[0]||null;
 const bx=x=>cur.prog.box[x.en]||1;
-const save=now=>cur&&KA.savePack(cur,now);
+let PREP=false;
+const save=now=>!PREP&&cur&&KA.savePack(cur,now);
 function addXp(n){cur.prog.xp=(cur.prog.xp||0)+n;KA.markDay();KA.logDay(n,'kelime');save()}
 function tally(ok){const m=KA.meta();m.tot=(m.tot||0)+1;if(ok)m.ok=(m.ok||0)+1;KA.saveMeta(m)}
 const tr1=x=>String(x.tr||'').split(/[,;]/)[0].trim();
@@ -66,6 +67,7 @@ function cardHtml(c,id){
         <div class="stk s-streak">${ic('flame')}<b>${st}</b><span>gün seri</span></div>
       </div>
       <div class="goal"><div class="goal-t"><span>Günlük hedef</span><b>${Math.min(20,d.kelime||0)}/20 XP</b></div><div class="goal-b"><i style="width:${g*100}%"></i></div></div>
+      ${(()=>{const m=missingOf(cur);return m.tr+m.s+m.g?`<button class="miss" data-prep><b>Listen yarım kalmış</b><span>${[m.tr&&m.tr+' anlam',m.s&&m.s+' cümle',m.g&&m.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik · Tamamla</span></button>`:''})()}
       <div class="lhwrap">${LH}</div>
       <div class="swipe">${ic('up')}<span>Yukarı kaydır, ilk kart geliyor</span></div></div></section>`}
   if(c.k==='flip')return `<section class="card c-flip" data-id="${id}"><div class="in">
@@ -134,6 +136,8 @@ document.addEventListener('click',e=>{
   const sf=e.target.closest('[data-self]');if(sf&&!card.classList.contains('done')){const ok=sf.dataset.self==='1';card.classList.add('done',ok?'ok':'bad');tally(ok);if(ok)addXp(3);KA.logDay(1,'okuma');sf.parentElement.innerHTML=`<span class="stk s-stamp ${ok?'ok':'bad'}">${ok?'+3 XP':'Bir sonrakinde'}</span>`;done(ok,null,3,card);next(card,700);return}
   const tb=e.target.closest('[data-tab]');if(tb){openSheet(tb.dataset.tab);return}
   if(e.target.id==='sheet'||e.target.closest('[data-close]')){$('#sheet').hidden=true;return}
+  if(e.target.closest('[data-prep]')){runPrep(false);return}
+  if(e.target.closest('[data-sample]')){sample(e.target.closest('[data-sample]'));return}
   const pk=e.target.closest('[data-pack]');if(pk){KA.activeId(pk.dataset.pack);location.reload();return}
 });
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-type]');if(!f)return;e.preventDefault();const card=f.closest('.card');if(card.classList.contains('done'))return;
@@ -159,7 +163,8 @@ function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():
 function openSheet(k){const s=$('#sheet');let h='';
   if(k==='rota'){const steps=cur?cur.prog.steps:[];const nx=steps.findIndex(v=>!v);
     h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Kelime rotası · ${cur?esc(cur.name):''}</div><h2>7 durak</h2><ol class="rl">${ST.map((n,i)=>`<li><a href="/ders.html?m=${i}" class="${steps[i]?'ok':i===nx?'nx':''}"><b>${i+1}</b><span>${n}</span><em>${steps[i]?'bitti':i===nx?'sıradaki':''}</em></a></li>`).join('')}</ol>
-    ${packs.length>1?`<div class="lab" style="margin-top:16px">Listelerin</div>${packs.map(p=>`<button class="pk ${p.id===cur.id?'on':''}" data-pack="${esc(p.id)}">${esc(p.name)}</button>`).join('')}`:''}</div>`}
+    <div class="lab" style="margin-top:18px">Listelerin</div>${packs.map(p=>`<button class="pk ${cur&&p.id===cur.id?'on':''}" data-pack="${esc(p.id)}">${esc(p.name)}<small>${p.items.length} kelime</small></button>`).join('')}<button class="pk add" data-tab="yeni">+ Yeni liste oluştur</button></div>`}
+  else if(k==='yeni'){newSheet();return}
   else h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Bölümler</div><h2>Derinleş</h2><div class="sg">${SEC.map(([u,t,d])=>`<a href="${u}"><b>${t}</b><span>${d}</span></a>`).join('')}</div><a class="old" href="/">Eski ana sayfa</a></div>`;
   s.innerHTML=h;s.hidden=false}
 function updateRight(){if(innerWidth<1100)return;const m=KA.meta(),d=KA.dayLog(),tot=pool().length,l=cur?cur.items.filter(x=>bx(x)>=3).length:0;
@@ -168,9 +173,56 @@ function updateRight(){if(innerWidth<1100)return;const m=KA.meta(),d=KA.dayLog()
    <div class="keys"><span><kbd>↓</kbd> sonraki</span><span><kbd>1-4</kbd> şık</span><span><kbd>boşluk</kbd> çevir</span></div></div>`}
 function left(){$('#left').innerHTML=`<div class="panel"><img src="/favicon.svg" width="44" height="44" alt=""><h3>Pharos</h3><p>Kaydır. Her kart tek bir şey öğretir: bir kelime, bir taktik, bir paragraf.</p></div>`}
 
+
+/* ---------- yeni liste ve hazırlama ----------
+   Liste okuma (fotoğraf, PDF, Word) ve yapay zekâyla hazırlama motoru eski sayfada; aynı motoru görünmez bir çerçevede çalıştırıyoruz.
+   Böylece hiçbir şey iki kez yazılmıyor, ama kullanıcı hep yeni tasarımda kalıyor. */
+let MW=null;
+function motor(){if(MW)return MW;MW=new Promise((ok,no)=>{const f=document.createElement('iframe');f.src='/index.html?yeni=0&motor=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+  f.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none';
+  let n=0;const t=setInterval(()=>{const w=f.contentWindow;try{if(w&&w.KA_MOTOR){clearInterval(t);ok(w.KA_MOTOR)}}catch(e){}if(++n>150){clearInterval(t);MW=null;f.remove();no(new Error('motor'))}},100);
+  document.body.appendChild(f)});return MW}
+const E=(m,n)=>m[n];
+function missingOf(p){const cov=new Set((p.groups||[]).filter(g=>g.text).flatMap(g=>g.w||[]));return {tr:p.items.filter(x=>!x.tr).length,s:p.items.filter(x=>x.tr&&!x.s).length,g:p.items.filter(x=>x.tr&&!cov.has(x.en)).length}}
+async function sample(b){b.disabled=true;b.textContent='Yükleniyor…';try{const w=await motor();const p=E(w,'mkPack')('def','BUEPT Akademik Örnek Liste',E(w,'parse')(E(w,'DEF')));KA.savePack(p,true);KA.activeId('def');location.reload()}catch(e){b.disabled=false;b.textContent='Tekrar dene';KA.toast&&KA.toast('Liste yüklenemedi, internetini kontrol edip tekrar dene.')}}
+function newSheet(){const s=$('#sheet');motor().catch(()=>{});
+  s.innerHTML=`<div class="sh nw" role="dialog" aria-label="Yeni liste"><button class="x" data-close aria-label="Kapat">${ic('x')}</button><div class="lab">Yeni kelime listesi</div><h2>Kelimelerini getir</h2>
+   <input class="fld" id="pn" placeholder="Liste adı · ör. Hafta 3 okuma" maxlength="60">
+   <div class="drops"><label class="drop d1"><input type="file" id="pc" accept="image/*" capture="environment" hidden><b>Fotoğraf çek</b><span>Defter, kitap, tablo</span></label>
+   <label class="drop d2"><input type="file" id="pf" accept=".pdf,.docx,.txt,image/*" multiple hidden><b>Dosya yükle</b><span>PDF, Word, .txt, görsel</span></label></div>
+   <div class="pfs" id="pfs" aria-live="polite"></div>
+   <textarea class="fld ta" id="pw" placeholder="ya da buraya yaz / yapıştır&#10;&#10;surveillance - gözetim&#10;legitimacy : meşruluk&#10;hinder"></textarea>
+   <p class="note">Sadece İngilizcesi yeterli. Anlamlar, örnek cümleler ve paragraflar liste oluşunca hazırlanır.</p>
+   <button class="pill yes wide" id="mk">Listeyi oluştur ${ic('arrow')}</button></div>`;
+  s.hidden=false;const el=s.querySelector('.sh');
+  const imp=async fs=>{fs=[...fs].filter(Boolean);if(!fs.length)return;const out=el.querySelector('#pfs');out.innerHTML='<span class="ka-spin"></span> Okunuyor…';
+    try{const w=await motor();await E(w,'importFiles')(fs,el)}catch(e){out.textContent='Dosya okunamadı. Kelimeleri kutuya yapıştırmayı dene.'}};
+  el.querySelector('#pf').onchange=e=>{imp(e.target.files);e.target.value=''};el.querySelector('#pc').onchange=e=>{imp(e.target.files);e.target.value=''};
+  el.querySelector('#mk').onclick=async()=>{const b=el.querySelector('#mk'),out=el.querySelector('#pfs');b.disabled=true;
+    try{const w=await motor();const words=E(w,'parse')(el.querySelector('#pw').value);
+      if(!words.length){out.textContent='Önce en az bir kelime ekle.';b.disabled=false;return}
+      const p=E(w,'mkPack')('p'+Date.now().toString(36),(el.querySelector('#pn').value||'').trim()||'Yeni liste',words);
+      if(el._meta)p.items.forEach(x=>{const m=el._meta[x.en.toLowerCase()];if(m){if(m.grp)x.grp=m.grp;if(m.syn&&m.syn.length)x.syn=m.syn.slice()}});
+      if(!KA.savePack(p,true)||!KA.getPack(p.id)){out.textContent='Liste kaydedilemedi: tarayıcı hafızası dolu. Eski bir listeyi silip tekrar dene.';b.disabled=false;return}
+      KA.activeId(p.id);s.hidden=true;runPrep(true)}
+    catch(e){out.textContent='Bir sorun oldu, tekrar dene.';b.disabled=false}}}
+async function runPrep(fresh){PREP=true;const id=KA.activeId();
+  const f=$('#feed');f.innerHTML=`<section class="card c-prep"><div class="in"><div class="stk s-date">Hazırlanıyor</div><h1>Listen<br><span>hazırlanıyor.</span></h1>
+    <div class="pbars" id="pbars"></div><p class="tipx" id="ptx">Anlamlar, akademik örnek cümleler ve okuma paragrafları yazılıyor. Bu sayfayı açık tut; bitince akış kendiliğinden başlar.</p><div class="lhwrap">${LH}</div></div></section>`;
+  const tick=()=>{const p=KA.getPack(id);if(!p)return;const n=KA.normPack(p),m=missingOf(n),t=n.items.length||1;
+    const row=(l,v)=>`<div class="pb"><div><span>${l}</span><b>${Math.round(v*100)}%</b></div><i><u style="width:${v*100}%"></u></i></div>`;
+    $('#pbars').innerHTML=row('Anlamlar',1-m.tr/t)+row('Örnek cümleler',1-m.s/t)+row('Paragraflar',1-m.g/t)};
+  tick();const iv=setInterval(tick,1200);
+  try{const w=await motor();w.renderHome();const p=w.cur();
+    if(fresh){try{await w.runAudit(p)}catch(e){}try{w.slashSplit(p);await w.smPass(p)}catch(e){}}
+    await w.prepare()}catch(e){}
+  clearInterval(iv);tick();const p=KA.getPack(id),m=p?missingOf(KA.normPack(p)):{tr:0,s:0,g:0};
+  if(m.tr+m.s>0&&$('#ptx'))$('#ptx').textContent='Bazı içerikler hazırlanamadı. Yine de başlayabilirsin; eksikleri sonra tamamlarsın.';
+  setTimeout(()=>location.reload(),m.tr+m.s>0?2500:600)}
+
 /* ---------- başlat ---------- */
 updateTop();left();
-if(!cur||!pool().length){$('#feed').innerHTML=`<section class="card c-intro"><div class="in"><h1>Akışın boş.<br><span>Önce bir kelime listesi ekle.</span></h1><a class="pill yes" href="/index.html?liste=1">Liste oluştur ${ic('arrow')}</a><div class="lhwrap">${LH}</div></div></section>`}
+if(!cur||!pool().length){$('#feed').innerHTML=`<section class="card c-intro"><div class="in"><div class="stk s-date">Başlangıç</div><h1>Akışın boş.<br><span>Önce kelimelerini getir.</span></h1><p class="tipx" style="opacity:.85">Kelimeleri yaz, yapıştır ya da listenin fotoğrafını çek. Anlamlar, örnek cümleler ve paragraflar senin için hazırlanır.</p><div class="estk"><button class="pill yes" data-tab="yeni">Kendi listeni oluştur ${ic('arrow')}</button><button class="pill" data-sample>Örnek akademik liste</button></div><div class="lhwrap">${LH}</div></div></section>`}
 else{append([{k:'intro'}]);more();more()}
 updateRight();addEventListener('ka-exam',()=>{updateTop()});
 })();

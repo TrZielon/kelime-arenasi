@@ -1735,6 +1735,8 @@ document.addEventListener('keydown',e=>{
 /* ---------- Başlat ---------- */
 KA.nav('index.html',{stats:true});KA._t=()=>({M,Q,B,K,C,P,cur,save,openMode,finish,ssNote});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ap'&&mode===6){const g=PL()[P.gi],f=$('#fchk');if(f&&g)f.innerHTML=fChecks(e.target.value,g.text)}});
+/* Akış (yeni tasarım) bu sayfayı görünmez çerçevede açıp liste okuma ve hazırlama motorunu kullanır */
+window.KA_MOTOR={parse,mkPack,DEF,importFiles,runAudit,slashSplit,smPass,prepare,renderHome,cur:()=>cur};
 (function legacyQueue(){const q=KA.store.get('ka_news_added_words',null);if(Array.isArray(q)&&q.length){q.forEach(w=>{if(w&&w.en&&w.tr)KA.addUnknown(w.en,w.tr)});KA.store.del('ka_news_added_words')}})();
 renderHome();
 })();
