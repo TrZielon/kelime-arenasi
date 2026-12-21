@@ -1,0 +1,11 @@
+/* Ravenwood: Akış dokunuşları */
+/* Ravenwood: hikâyenin gece atmosferi kalır; yazılar ve düğmeler Akış dilinde */
+:root{--serif:var(--fr)}
+h1,h2,h3,.rw-title,[class*="title"]{font-family:var(--fd)!important;letter-spacing:-.02em}
+button,.btn,[class*="btn"]{font-family:var(--fb)!important}
+.rwb .btn,.rwb button.btn,.rwb [class*="-btn"]{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;border-radius:15px!important}
+.bar{background:#1b1536!important}
+.rbtn{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;border-radius:15px!important}
+.rbtn:active{transform:translateY(4px);box-shadow:none!important}
+.opt2{border:2.5px solid #ffffff55!important;border-radius:16px!important}
+.opt2:hover{border-color:var(--sun)!important}

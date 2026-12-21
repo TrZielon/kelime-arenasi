@@ -182,7 +182,7 @@ function openSheet(k){const s=$('#sheet');let h='';
       <button class="row warn" data-reset><i>${ic('redo')}</i><span><b>İlerlemeyi sıfırla</b><small>Kelimeler kalır, katlar ve duraklar sıfırlanır</small></span></button>
       <button class="row bad" data-del><i>${ic('trash')}</i><span><b>Listeyi sil</b><small>Geri alınamaz</small></span></button></div>`:''}
     <a class="old" href="/gizlilik.html">Gizlilik politikası</a></div>`}
-  else h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Bölümler</div><h2>Derinleş</h2><div class="sg">${SEC.map(([u,t,d])=>`<a href="${u}"><b>${t}</b><span>${d}</span></a>`).join('')}</div><a class="old" href="/?eski=1">Eski tasarım</a></div>`;
+  else h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Bölümler</div><h2>Derinleş</h2><div class="sg">${SEC.map(([u,t,d])=>`<a href="${u}"><b>${t}</b><span>${d}</span></a>`).join('')}</div></div>`;
   s.innerHTML=h;s.hidden=false}
 function updateRight(){if(innerWidth<1100)return;const m=KA.meta(),d=KA.dayLog(),tot=pool().length,l=cur?cur.items.filter(x=>bx(x)>=3).length:0;
   $('#right').innerHTML=`<div class="panel"><div class="lab">Bugün</div><div class="kv"><div><b>${Math.min(20,d.kelime||0)}</b><span>/20 XP</span></div><div><b>${answered}</b><span>kart</span></div><div><b>${m.tot?Math.round(m.ok/m.tot*100):0}%</b><span>isabet</span></div></div>

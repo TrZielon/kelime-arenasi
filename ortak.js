@@ -1256,9 +1256,9 @@ const put=()=>{const m=document.getElementById('main')||document.querySelector('
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* Akış kullanan biri eski bir sayfadan yenisi olan bir bölüme giderse yeni tasarımı açar */
 (function(){let AK=true;try{AK=localStorage.getItem('ka_akis')!=='0'}catch(e){}if(!AK)return;
-const M={'/':'/akis/','/index.html':'/akis/','/kamp.html':'/akis/kamp/','/sozluk.html':'/akis/sozluk/','/deneme.html':'/akis/sinav/','/oyunlar.html':'/akis/oyunlar/','/atolye.html':'/akis/atolye/','/lab.html':'/akis/oyunlar/','/haber.html':'/akis/dergi/','/dinle.html':'/akis/dinle/','/konus.html':'/akis/konus/','/sinav.html':'/akis/pdf/'};
+const M={'/':'/akis/','/index.html':'/akis/','/kamp.html':'/akis/kamp/','/sozluk.html':'/akis/sozluk/','/deneme.html':'/akis/sinav/','/oyunlar.html':'/akis/oyunlar/','/atolye.html':'/akis/atolye/','/fetih.html':'/akis/takimada/','/dava.html':'/akis/dava/','/ari.html':'/akis/ari/','/ravenwood.html':'/akis/ravenwood/','/haber.html':'/akis/dergi/','/dinle.html':'/akis/dinle/','/konus.html':'/akis/konus/','/sinav.html':'/akis/pdf/'};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}
-  if(u.origin!==location.origin)return;const to=M[u.pathname];if(!to)return;if(u.pathname==='/lab.html'&&u.hash)return;if((u.pathname==='/'||u.pathname==='/index.html')&&(u.search||u.hash))return;
+  if(u.origin!==location.origin)return;const to=M[u.pathname];if(!to)return;if(u.pathname==='/lab.html'){e.preventDefault();location.href=u.hash?'/akis/lab/'+u.hash:'/akis/oyunlar/';return}if((u.pathname==='/'||u.pathname==='/index.html')&&(u.search||u.hash))return;
   e.preventDefault();location.href=to+(u.hash||'')},true);
-if(/\/lab\.html$/.test(location.pathname)&&!location.hash){location.replace('/akis/oyunlar/')}
+{const P=location.pathname,G={'/lab.html':'/akis/lab/','/fetih.html':'/akis/takimada/','/dava.html':'/akis/dava/','/ari.html':'/akis/ari/','/ravenwood.html':'/akis/ravenwood/','/oyunlar.html':'/akis/oyunlar/','/atolye.html':'/akis/atolye/','/kamp.html':'/akis/kamp/','/sozluk.html':'/akis/sozluk/','/deneme.html':'/akis/sinav/','/sinav.html':'/akis/pdf/','/haber.html':'/akis/dergi/','/dinle.html':'/akis/dinle/','/konus.html':'/akis/konus/'};if(G[P]&&!/[?&]eski=1/.test(location.search)){location.replace((P==='/lab.html'&&!location.hash?'/akis/oyunlar/':G[P])+location.hash)}}
 })();

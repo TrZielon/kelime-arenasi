@@ -276,8 +276,8 @@ const SRCQ={
 document.addEventListener('click',e=>{const c=e.target.closest('[data-gcat]');if(!c)return;FCAT=c.dataset.gcat;try{localStorage.setItem('ka_gcat',FCAT)}catch(x){}hub();const bar=document.querySelector('.gcatbar');if(bar)bar.scrollIntoView({block:'nearest'})});
 function go(v){VIEW=v;cancelAnimationFrame(H.raf);cancelAnimationFrame(M.raf);H.over=true;
   if(v==='hub')hub();else if(v==='halat')halatIntro();else if(v==='makas')makasIntro();else if(v==='kopru')kopruIntro();
-  else if(['fetih','dava','ari','ravenwood'].includes(v)){location.href='/'+v+'.html';return}
-  else if(['mimar','sempo','tuzak','radar','butce'].includes(v)){location.href='/lab.html#'+v;return}
+  else if(['fetih','dava','ari','ravenwood'].includes(v)){location.href={fetih:'/akis/takimada/',dava:'/akis/dava/',ari:'/akis/ari/',ravenwood:'/akis/ravenwood/'}[v];return}
+  else if(['mimar','sempo','tuzak','radar','butce'].includes(v)){location.href='/akis/lab/#'+v;return}
   window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let b;
