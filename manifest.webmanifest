@@ -2,10 +2,10 @@
   "id": "/",
   "name": "Pharos",
   "short_name": "Pharos",
-  "description": "BUEPT ve akademik İngilizce için okuma, kelime ve konuşma çalışması: oyunlar, sözlük, haberler ve sınav odası.",
+  "description": "Akademik İngilizce için okuma, kelime ve konuşma çalışması: akış, oyunlar, sözlük, dergi ve sınav.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/akis/",
   "scope": "/",
   "display": "standalone",
   "display_override": [
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#f3f7f6",
-  "theme_color": "#0f766e",
+  "background_color": "#10302b",
+  "theme_color": "#10302b",
   "categories": [
     "education",
     "productivity"
@@ -48,7 +48,7 @@
   "shortcuts": [
     {
       "name": "Sözlük",
-      "url": "/sozluk.html",
+      "url": "/akis/sozluk/",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -57,8 +57,8 @@
       ]
     },
     {
-      "name": "Takımada",
-      "url": "/fetih.html",
+      "name": "Okuma Kampı",
+      "url": "/akis/kamp/",
       "icons": [
         {
           "src": "/icon-192.png",
@@ -67,8 +67,8 @@
       ]
     },
     {
-      "name": "Sınav Odası",
-      "url": "/sinav.html",
+      "name": "Sınav",
+      "url": "/akis/sinav/",
       "icons": [
         {
           "src": "/icon-192.png",

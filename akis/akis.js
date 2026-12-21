@@ -163,7 +163,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
 const ST=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'];
 const SEC=[['/akis/seviye/','Seviye testi','Dinleme, okuma, yazma · 45 dk'],['/akis/kamp/','Okuma Kampı','7 okuma soru tipi'],['/akis/sinav/','Sınav','Deneme oluştur ya da PDF sınavını çöz'],['/akis/dergi/','Dergi','Gündem ve araştırma yazıları'],['/akis/dinle/','Dinle & Konuş','Dikte, ders salonu, konuşma koçu'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/akis/oyunlar/','Oyun Salonu','Hikâyeli ve hızlı oyunlar']];
 function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():null;
-  $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg" alt="" width="34" height="34"></a>
+  $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg?v=2" alt="" width="34" height="34"></a>
   <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button></nav>
   <div class="tr">${ex!=null&&ex>=0?`<button class="mini exam" data-exam aria-label="Sınava ${ex} gün">${ex}g</button>`:''}<span class="mini fire" aria-label="${st} gün seri">${ic('flame')}${st}</span><button class="mini me" data-tab="ben" aria-label="Hesap ve ayarlar">${ic('user')}</button></div>`}
 function openSheet(k){const s=$('#sheet');let h='';
@@ -189,7 +189,7 @@ function updateRight(){if(innerWidth<1100)return;const m=KA.meta(),d=KA.dayLog()
   $('#right').innerHTML=`<div class="panel"><div class="lab">Bugün</div><div class="kv"><div><b>${Math.min(20,d.kelime||0)}</b><span>/20 XP</span></div><div><b>${answered}</b><span>kart</span></div><div><b>${m.tot?Math.round(m.ok/m.tot*100):0}%</b><span>isabet</span></div></div>
    <div class="lab" style="margin-top:18px">Liste</div><p class="pn">${cur?esc(cur.name):''}</p><div class="bar"><i style="width:${tot?l/tot*100:0}%"></i></div><small>${l}/${tot} kelime öğrenildi</small>
    <div class="keys"><span><kbd>↓</kbd> sonraki</span><span><kbd>1-4</kbd> şık</span><span><kbd>boşluk</kbd> çevir</span></div></div>`}
-function left(){const ST2=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'],steps=cur?cur.prog.steps:[];$('#left').innerHTML=`<nav class="panel lnav" aria-label="Bölümler"><a class="brand" href="/akis/"><img src="/favicon.svg" width="40" height="40" alt=""><b>Pharos</b></a>
+function left(){const ST2=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'],steps=cur?cur.prog.steps:[];$('#left').innerHTML=`<nav class="panel lnav" aria-label="Bölümler"><a class="brand" href="/akis/"><img src="/favicon.svg?v=2" width="40" height="40" alt=""><b>Pharos</b></a>
   <div class="lab">Rota</div>${ST2.map((n,i)=>`<a href="/ders.html?m=${i}" class="${steps[i]?'ok':''}"><em>${i+1}</em>${n}</a>`).join('')}
   <div class="lab">Bölümler</div>${SEC.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</nav>`}
 

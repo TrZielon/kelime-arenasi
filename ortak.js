@@ -632,7 +632,7 @@ const inds=()=>{ind(document.querySelector('.ka-links'));ind(document.querySelec
 const oldNav=KA.nav;KA.nav=function(){const r=oldNav.apply(this,arguments);inds();const x=document.getElementById('kaXp');if(x){delete x.dataset.v;x.textContent='';roll(x,KA.totalXp())}return r};
 addEventListener('resize',inds);addEventListener('load',inds);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(inds);
 /* sayfa geçişi: kemer */
-function gate(cls){let g=document.querySelector('.ka-gate');if(!g){g=document.createElement('div');g.className='ka-gate';g.setAttribute('aria-hidden','true');g.innerHTML='<img src="/favicon.svg" alt="">';document.body.appendChild(g)}g.className='ka-gate '+cls;return g}
+function gate(cls){let g=document.querySelector('.ka-gate');if(!g){g=document.createElement('div');g.className='ka-gate';g.setAttribute('aria-hidden','true');g.innerHTML='<img src="/favicon.svg?v=2" alt="">';document.body.appendChild(g)}g.className='ka-gate '+cls;return g}
 try{if(sessionStorage.getItem('ka_gate')){sessionStorage.removeItem('ka_gate');if(!calm){const g=gate('hold');root.classList.remove('ka-gin');requestAnimationFrame(()=>requestAnimationFrame(()=>{g.className='ka-gate leave';setTimeout(()=>g.remove(),520)}))}}}catch(e){}
 root.classList.remove('ka-gin');
 addEventListener('pageshow',e=>{if(e.persisted){const g=document.querySelector('.ka-gate');if(g)g.remove();root.classList.remove('ka-gin')}});
