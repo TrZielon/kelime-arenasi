@@ -538,7 +538,8 @@ KA.ic=(n,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="
 /* ---------- Gezinme çubuğu (tek kaynak) ---------- */
 const LINKS=[['index.html','Ana sayfa','home'],['kamp.html','Oku','read','Okuma'],['dinle.html','Konuş','chat','Dinle & Konuş'],['sozluk.html','Sözlük','book'],['oyunlar.html','Oyun','game','Oyunlar']];
 KA.nav=(active,o={})=>{
-  const mkL=(arr,act=active)=>arr.map(([h,t,i,lg])=>`<a href="${h==='index.html'?'./':h}" class="${h===act?'on':''}" ${h===act?'aria-current="page"':''}>${KA.ic(i)}<span>${lg?`<span class="nlg">${lg}</span><span class="nsm">${t}</span>`:t}</span></a>`).join('');
+  const AK=(()=>{try{return localStorage.getItem('ka_akis')==='1'}catch(e){return false}})(),AKM={'index.html':'/akis/','kamp.html':'/akis/kamp/','sozluk.html':'/akis/sozluk/'};
+  const mkL=(arr,act=active)=>arr.map(([h,t,i,lg])=>`<a href="${AK&&AKM[h]?AKM[h]:h==='index.html'?'./':h}" class="${h===act?'on':''}" ${h===act?'aria-current="page"':''}>${KA.ic(i)}<span>${lg?`<span class="nlg">${lg}</span><span class="nsm">${t}</span>`:t}</span></a>`).join('');
   const links=mkL(LINKS,{'sinav.html':'kamp.html','haber.html':'kamp.html'}[active]||active),topLinks=mkL([...LINKS.slice(0,3),['sinav.html','Sınav','exam'],...LINKS.slice(3)]);
   const m=KA.mode();
   const html=`<nav class="ka-nav" aria-label="Ana gezinme"><div class="ka-nav-in">

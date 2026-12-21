@@ -7,7 +7,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const P={flame:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',sound:'<path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',check:'<path d="m5 12 5 5 9-10"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'};
+const P={flame:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',sound:'<path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',check:'<path d="m5 12 5 5 9-10"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',redo:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
 const LH=`<svg viewBox="0 0 60 90" class="lh" aria-hidden="true"><path d="M18 86 L22 30 h16 l4 56Z" fill="#fff" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/><path d="M20 64 h20 l1 10 h-22Z M21.4 44 h17.2 l.7 9 h-18.6Z" fill="#ff6b5b"/><rect x="19" y="24" width="22" height="7" rx="3.5" fill="#0b0b0b"/><rect x="23" y="8" width="14" height="16" rx="4" fill="#0b0b0b"/><rect x="26" y="11" width="8" height="10" rx="2.5" fill="#ffd23f"/><path d="M20 8 h20 l-10 -7Z" fill="#fff" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/></svg>`;
 
@@ -122,7 +122,7 @@ function grade(x,ok){tally(ok);if(ok){cur.prog.box[x.en]=Math.min(5,bx(x)+1);add
 document.addEventListener('click',e=>{
   const card=e.target.closest('.card');
   const s=e.target.closest('[data-say]');if(s){KA.speak&&KA.speak(s.dataset.say);return}
-  if(e.target.closest('[data-exam]')){KA.examModal&&KA.examModal();return}
+  if(e.target.closest('[data-exam]')){$('#sheet').hidden=true;KA.examModal&&KA.examModal();return}
   const fl=e.target.closest('[data-flip]');if(fl&&!fl.classList.contains('on')){fl.classList.add('on');card.querySelector('[data-acts]').hidden=false;const c=CARDS[+card.dataset.id];KA.speak&&KA.speak(c.x.en);return}
   const r=e.target.closest('[data-rate]');if(r&&!card.classList.contains('done')){const c=CARDS[+card.dataset.id],k=+r.dataset.rate;card.classList.add('done',k?'ok':'bad');tally(k>0);
     if(k){cur.prog.box[c.x.en]=Math.min(5,bx(c.x)+2);addXp(2)}else cur.prog.box[c.x.en]=1;save();
@@ -137,6 +137,12 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('[data-tab]');if(tb){openSheet(tb.dataset.tab);return}
   if(e.target.id==='sheet'||e.target.closest('[data-close]')){$('#sheet').hidden=true;return}
   if(e.target.closest('[data-prep]')){runPrep(false);return}
+  if(e.target.closest('#kaAcc')){$('#sheet').hidden=true;return}
+  if(e.target.closest('[data-ai]')){$('#sheet').hidden=true;KA.aiWizard&&KA.aiWizard('');return}
+  if(e.target.closest('[data-pwa]')){$('#sheet').hidden=true;if(window._pwa){window._pwa.prompt();window._pwa=null;return}KA.modal(`<span class="eyebrow">Telefonuna ekle</span><h2 style="margin:6px 0 12px">Uygulama gibi kullan</h2><p><b>iPhone (Safari):</b> Alttaki Paylaş düğmesine dokun, <b>Ana Ekrana Ekle</b>'yi seç.</p><p><b>Android (Chrome):</b> Sağ üstteki ⋮ menüsünden <b>Ana ekrana ekle</b>'yi seç.</p>`);return}
+  if(e.target.closest('[data-export]')&&cur){const b=new Blob([JSON.stringify(cur,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(cur.name||'liste').replace(/[^\wçğıöşüÇĞİÖŞÜ -]/g,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
+  if(e.target.closest('[data-reset]')&&cur){if(!confirm('“'+cur.name+'” listesindeki bütün ilerleme sıfırlansın mı? Kelimeler ve cümleler silinmez.'))return;cur.prog={box:{},steps:[0,0,0,0,0,0,0],xp:0,mdone:[],cdone:[]};(cur.groups||[]).forEach(g=>{g.ok=false;g.last=null});KA.savePack(cur,true);location.reload();return}
+  if(e.target.closest('[data-del]')&&cur){if(!confirm('“'+cur.name+'” listesi tamamen silinsin mi? Bu geri alınamaz.'))return;KA.deletePack(cur.id);KA.activeId('');location.reload();return}
   if(e.target.closest('[data-sample]')){sample(e.target.closest('[data-sample]'));return}
   const pk=e.target.closest('[data-pack]');if(pk){KA.activeId(pk.dataset.pack);location.reload();return}
 });
@@ -159,19 +165,32 @@ const SEC=[['/akis/kamp/','Okuma Kampı','Soru tipleri, vaka, ana fikir'],['/sin
 function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():null;
   $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg" alt="" width="34" height="34"></a>
   <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button><button data-tab="bolum">Bölümler</button></nav>
-  <div class="tr">${ex!=null&&ex>=0?`<button class="mini exam" data-exam>${ex}g</button>`:''}<span class="mini fire">${ic('flame')}${st}</span></div>`}
+  <div class="tr">${ex!=null&&ex>=0?`<button class="mini exam" data-exam aria-label="Sınava ${ex} gün">${ex}g</button>`:''}<span class="mini fire" aria-label="${st} gün seri">${ic('flame')}${st}</span><button class="mini me" data-tab="ben" aria-label="Hesap ve ayarlar">${ic('user')}</button></div>`}
 function openSheet(k){const s=$('#sheet');let h='';
   if(k==='rota'){const steps=cur?cur.prog.steps:[];const nx=steps.findIndex(v=>!v);
     h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Kelime rotası · ${cur?esc(cur.name):''}</div><h2>7 durak</h2><ol class="rl">${ST.map((n,i)=>`<li><a href="/ders.html?m=${i}" class="${steps[i]?'ok':i===nx?'nx':''}"><b>${i+1}</b><span>${n}</span><em>${steps[i]?'bitti':i===nx?'sıradaki':''}</em></a></li>`).join('')}</ol>
     <div class="lab" style="margin-top:18px">Listelerin</div>${packs.map(p=>`<button class="pk ${cur&&p.id===cur.id?'on':''}" data-pack="${esc(p.id)}">${esc(p.name)}<small>${p.items.length} kelime</small></button>`).join('')}<button class="pk add" data-tab="yeni">+ Yeni liste oluştur</button></div>`}
   else if(k==='yeni'){newSheet();return}
+  else if(k==='ben'){const ai=KA.aiLeft?KA.aiLeft():null,ex=KA.examDays?KA.examDays():null;
+    h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Sen</div><h2>Hesap ve ayarlar</h2><div class="set">
+      <button id="kaAcc" class="row" data-close-after><i>${ic('user')}</i><span><b>Hesabım</b><small>Google ile giriş · ilerlemen bütün cihazlarında aynı kalır</small></span></button>
+      <button class="row" data-ai><i>${ic('spark')}</i><span><b>Yapay zekâ</b><small>${ai!=null?'Bugün '+ai+' ücretsiz hakkın kaldı · ':''}kendi bağlantını ekle</small></span></button>
+      <button class="row" data-exam><i>${ic('cal')}</i><span><b>Sınav tarihi</b><small>${ex!=null&&ex>=0?ex+' gün kaldı':'Henüz eklenmedi'}</small></span></button>
+      <button class="row" data-pwa><i>${ic('phone')}</i><span><b>Telefonuna ekle</b><small>Uygulama gibi tam ekran açılır</small></span></button>
+    </div>${cur?`<div class="lab" style="margin-top:18px">Etkin liste · ${esc(cur.name)}</div><div class="set">
+      <button class="row" data-export><i>${ic('dl')}</i><span><b>Listeyi dışa aktar</b><small>${cur.items.length} kelime · .json dosyası</small></span></button>
+      <button class="row warn" data-reset><i>${ic('redo')}</i><span><b>İlerlemeyi sıfırla</b><small>Kelimeler kalır, katlar ve duraklar sıfırlanır</small></span></button>
+      <button class="row bad" data-del><i>${ic('trash')}</i><span><b>Listeyi sil</b><small>Geri alınamaz</small></span></button></div>`:''}
+    <a class="old" href="/gizlilik.html">Gizlilik politikası</a></div>`}
   else h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Bölümler</div><h2>Derinleş</h2><div class="sg">${SEC.map(([u,t,d])=>`<a href="${u}"><b>${t}</b><span>${d}</span></a>`).join('')}</div><a class="old" href="/">Eski ana sayfa</a></div>`;
   s.innerHTML=h;s.hidden=false}
 function updateRight(){if(innerWidth<1100)return;const m=KA.meta(),d=KA.dayLog(),tot=pool().length,l=cur?cur.items.filter(x=>bx(x)>=3).length:0;
   $('#right').innerHTML=`<div class="panel"><div class="lab">Bugün</div><div class="kv"><div><b>${Math.min(20,d.kelime||0)}</b><span>/20 XP</span></div><div><b>${answered}</b><span>kart</span></div><div><b>${m.tot?Math.round(m.ok/m.tot*100):0}%</b><span>isabet</span></div></div>
    <div class="lab" style="margin-top:18px">Liste</div><p class="pn">${cur?esc(cur.name):''}</p><div class="bar"><i style="width:${tot?l/tot*100:0}%"></i></div><small>${l}/${tot} kelime öğrenildi</small>
    <div class="keys"><span><kbd>↓</kbd> sonraki</span><span><kbd>1-4</kbd> şık</span><span><kbd>boşluk</kbd> çevir</span></div></div>`}
-function left(){$('#left').innerHTML=`<div class="panel"><img src="/favicon.svg" width="44" height="44" alt=""><h3>Pharos</h3><p>Kaydır. Her kart tek bir şey öğretir: bir kelime, bir taktik, bir paragraf.</p></div>`}
+function left(){const ST2=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'],steps=cur?cur.prog.steps:[];$('#left').innerHTML=`<nav class="panel lnav" aria-label="Bölümler"><a class="brand" href="/akis/"><img src="/favicon.svg" width="40" height="40" alt=""><b>Pharos</b></a>
+  <div class="lab">Rota</div>${ST2.map((n,i)=>`<a href="/ders.html?m=${i}" class="${steps[i]?'ok':''}"><em>${i+1}</em>${n}</a>`).join('')}
+  <div class="lab">Bölümler</div>${SEC.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</nav>`}
 
 
 /* ---------- yeni liste ve hazırlama ----------
@@ -220,6 +239,8 @@ async function runPrep(fresh){PREP=true;const id=KA.activeId();
   if(m.tr+m.s>0&&$('#ptx'))$('#ptx').textContent='Bazı içerikler hazırlanamadı. Yine de başlayabilirsin; eksikleri sonra tamamlarsın.';
   setTimeout(()=>location.reload(),m.tr+m.s>0?2500:600)}
 
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwa=e});
+try{localStorage.setItem('ka_akis','1')}catch(e){}
 /* ---------- başlat ---------- */
 updateTop();left();
 if(!cur||!pool().length){$('#feed').innerHTML=`<section class="card c-intro"><div class="in"><div class="stk s-date">Başlangıç</div><h1>Akışın boş.<br><span>Önce kelimelerini getir.</span></h1><p class="tipx" style="opacity:.85">Kelimeleri yaz, yapıştır ya da listenin fotoğrafını çek. Anlamlar, örnek cümleler ve paragraflar senin için hazırlanır.</p><div class="estk"><button class="pill yes" data-tab="yeni">Kendi listeni oluştur ${ic('arrow')}</button><button class="pill" data-sample>Örnek akademik liste</button></div><div class="lhwrap">${LH}</div></div></section>`}

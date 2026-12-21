@@ -18,7 +18,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=64">
+<link rel="stylesheet" href="ortak.css?v=65">
 <style>
 :root{--c0:#0f766e;--c1:#c0392b;--c2:#c98a0b;--sand:#efe2c0;--sand-ink:#5b4a22;--sea1:#cdebe7;--sea2:#94cfc8;--coast:#8a7442;--bord:rgba(70,52,18,.38);--gold:#f59e0b}
 [data-mode="dark"]{--c0:#1fb8a4;--c1:#e5574a;--c2:#e9a92c;--sand:#4a5541;--sand-ink:#d6dccf;--sea1:#0d302e;--sea2:#071d1c;--coast:#0b1716;--bord:rgba(0,0,0,.5)}
@@ -244,7 +244,7 @@ body.ingame .ka-tabbar{display:none}
 </head>
 <body>
 <main class="ka-wrap" id="main"></main>
-<script src="firebase-config.js?v=64"></script><script src="ortak.js?v=64"></script>
+<script src="firebase-config.js?v=65"></script><script src="ortak.js?v=65"></script>
 <script>
 (function(){
 'use strict';
@@ -258,7 +258,7 @@ const JOK={yari:{n:'Yarı yarıya',ic:'half'},kalkan:{n:'Kalkan',ic:'shield'},ci
 const CFG=Object.assign({mode:'classic',diff:'mid',pack:''},KA.store.get('ka_fetih_cfg',{}));if(!CFG.v2){CFG.v2=1;CFG.mode='full'}if(!MODES[CFG.mode])CFG.mode='full';if(!DIFF[CFG.diff])CFG.diff='mid';
 const REC=Object.assign({games:0,wins:0,best:0,xp:0,streak:0,daily:{}},KA.store.get('ka_fetih',{}));
 const PL=[{n:'Sen',ic:'star'},{n:'Kızıl Filo',ic:'anchor',agg:.7},{n:'Altın Filo',ic:'compass',agg:.45}];
-const ICP={star:'M12 4.5l2.3 4.8 5.2.6-3.9 3.5 1.1 5.1L12 16l-4.7 2.5 1.1-5.1L4.5 9.9l5.2-.6z',sword:'M6 18l9-9m0 0l2-5 1 1-5 2m-7 9l-2 2m3-1l-3-3',crown:'M5 16h14l1-8-4 3-4-6-4 6-4-3z',half:'M12 4a8 8 0 1 0 0 16z',shield:'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'};
+const ICP={star:'M12 4.5l2.3 4.8 5.2.6-3.9 3.5 1.1 5.1L12 16l-4.7 2.5 1.1-5.1L4.5 9.9l5.2-.6z',sword:'M6 18l9-9m0 0l2-5 1 1-5 2m-7 9l-2 2m3-1l-3-3',crown:'M5 16h14l1-8-4 3-4-6-4 6-4-3z',half:'M12 4a8 8 0 1 0 0 16z',shield:'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z',anchor:'M12 5.5a1.6 1.6 0 1 0 0-.1M12 7v12M6 13H4.5a7.5 7.5 0 0 0 15 0H18M8.5 10.5h7',compass:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM15 9l-1.8 4.2L9 15l1.8-4.2z'};
 const svgI=(n,c)=>`<svg viewBox="0 0 24 24" fill="${n==='half'?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${c?` class="${c}"`:''}><path d="${ICP[n]}"/>${n==='half'?'<circle cx="12" cy="12" r="8" fill="none"/>':''}</svg>`;
 const col=i=>`var(--c${i})`;
 const emblem=(i,w)=>`<svg class="emb" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2l17 6v13c0 11-7.5 19-17 23C10.5 40 3 32 3 21V8z" fill="${w?'rgba(255,255,255,.22)':col(i)}" ${w?'stroke="#fff" stroke-width="2"':''}/><path d="M20 2l17 6v13c0 11-7.5 19-17 23z" fill="#000" opacity=".12"/><g transform="translate(8 9)" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ICP[PL[i].ic]}" ${PL[i].ic==='star'||PL[i].ic==='crown'?'fill="#fff"':''}/></g></svg>`;
