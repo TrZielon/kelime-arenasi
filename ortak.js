@@ -66,7 +66,7 @@ const KA=window.KA={};
   const P=location.pathname,isHome=P==='/'||P==='/index.html';
   if(isHome&&!location.hash&&!/[?&](liste|ev)=/.test(location.search)){location.replace('/yeni/');return}
   const H=document.documentElement;H.classList.add('yv');
-  const l=document.createElement('link');l.rel='stylesheet';l.href='/yeni/ders.css?v=1';document.head.appendChild(l);
+  const l=document.createElement('link');l.rel='stylesheet';l.href='/yeni/ders.css?v=2';document.head.appendChild(l);
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}
     if(u.origin===location.origin&&(u.pathname==='/'||u.pathname==='/index.html')&&!u.hash&&!u.search){e.preventDefault();e.stopImmediatePropagation();location.href='/yeni/'}},true);
   KA.yeni=true;

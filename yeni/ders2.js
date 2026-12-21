@@ -6,7 +6,12 @@
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const P={x:'<path d="M6 6l12 12M18 6 6 18"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',sound:'<path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',check:'<path d="m5 12 5 5 9-10"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',flame:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',redo:'<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>'};
+const P={x:'<path d="M6 6l12 12M18 6 6 18"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',sound:'<path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',check:'<path d="m5 12 5 5 9-10"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',flame:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',redo:'<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>',
+  anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H3a9 9 0 0 0 18 0h-2M8 11h8"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  binoc:'<circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15.5h4M5 12l2-7h3v10M19 12l-2-7h-3v10"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  storm:'<path d="M17 18a5 5 0 1 0-1-9.9A6 6 0 1 0 6 16"/><path d="m11 13-2 4h4l-2 4"/>',radio:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+  light:'<path d="M9 22h6M10 22l1-12h2l1 12M8 10h8M9 10V7h6v3M12 4V2M5 6 3 5M19 6l2-1"/>'};
+const COL=['#0f9488','#e8a317','#2b8ae2','#b7793f','#5b5bd6','#8e4ec6','#e5484d'],MIC=['anchor','compass','binoc','pen','storm','radio','light'];
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
 
 const MODES=[
@@ -24,7 +29,7 @@ const HOME='/yeni/';
 const packs=KA.listPacks().map(KA.normPack);
 const cur=packs.find(p=>p.id===KA.activeId())||packs[0];
 const m=Math.max(0,Math.min(6,parseInt(new URLSearchParams(location.search).get('m'),10)||0));
-const M=MODES[m];
+const M=MODES[m];document.body.style.setProperty('--c',COL[m]);
 const save=now=>KA.savePack(cur,now);
 const bx=x=>cur.prog.box[x.en]||1;
 function addXp(n){cur.prog.xp=(cur.prog.xp||0)+n;KA.markDay();KA.logDay(n,'kelime');save()}
@@ -60,7 +65,7 @@ const S={q:[],done:0,ok:0,bad:0,xp:0,miss:new Map(),lives:m===4?3:null,combo:0,s
 
 function top(){
   const tot=S.done+S.q.length,pct=tot?S.done/tot*100:0;
-  $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Dersten çık">${ic('x')}</a><div class="lp" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${S.lives!=null?`<span class="lh">${ic('heart')}${S.lives}</span>`:''}${S.combo>=3?`<span class="lk">${ic('flame')}${S.combo}</span>`:''}<span class="lc">${S.done}/${tot}</span>`;
+  $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Dersten çık">${ic('x')}</a><span class="lbadge" title="${esc(M.n)}">${ic(MIC[m])}</span><div class="lp" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${S.lives!=null?`<span class="lh">${ic('heart')}${S.lives}</span>`:''}${S.combo>=3?`<span class="lk">${ic('flame')}${S.combo}</span>`:''}<span class="lc">${S.done}/${tot}</span>`;
 }
 function head(q){return `<span class="qk">${esc(M.n)} · ${esc(q.lab||M.how)}</span>`}
 
@@ -128,6 +133,12 @@ function rate(k){ /* Liman: 0 bilmiyordum · 1 emin değildim · 2 biliyordum */
 }
 
 /* ---------- ders sonu ---------- */
+const litArt=()=>`<svg class="dn-art" viewBox="0 0 190 170" aria-hidden="true"><defs><radialGradient id="dg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd45a"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient></defs>
+  <g class="rays" fill="#ffd45a" opacity=".55">${Array.from({length:12},(_,i)=>`<path d="M95 62 L${(95+120*Math.cos(i*Math.PI/6-.09)).toFixed(1)} ${(62+120*Math.sin(i*Math.PI/6-.09)).toFixed(1)} L${(95+120*Math.cos(i*Math.PI/6+.09)).toFixed(1)} ${(62+120*Math.sin(i*Math.PI/6+.09)).toFixed(1)}Z"/>`).join('')}</g>
+  <circle cx="95" cy="62" r="46" fill="url(#dg)"/>
+  <path d="M77 160 L83 76 h24 l6 84 Z" fill="#f8fafc" stroke="#0b2e2b" stroke-width="3" stroke-linejoin="round"/><path d="M80 128 h30 l1.3 16 h-32.6 Z M81.8 100 h26.4 l1.1 14 h-28.6 Z" fill="#e5484d"/>
+  <rect x="78" y="68" width="34" height="9" rx="4.5" fill="#0b2e2b"/><rect x="84" y="46" width="22" height="22" rx="6" fill="#0b2e2b"/><rect x="88" y="50" width="14" height="14" rx="4" fill="#ffd45a"/><path d="M80 46 h30 l-15 -14 Z" fill="#f8fafc" stroke="#0b2e2b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M20 162 C45 150 70 170 95 160 S145 150 170 162" fill="none" stroke="var(--brand2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 function finish(){
   const first=!cur.prog.steps[m];cur.prog.steps[m]=1;addXp(M.x);S.xp+=M.x;save(true);KA.sfx&&KA.sfx.win();return first;
 }
@@ -135,7 +146,7 @@ function end(){
   const first=finish(),tot=S.ok+S.bad,pct=tot?Math.round(S.ok/tot*100):100;
   const nx=cur.prog.steps.findIndex(v=>!v);
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Kapat">${ic('x')}</a><div class="lp"><i style="width:100%"></i></div><span class="lc">bitti</span>`;
-  $('#stage').innerHTML=`<div class="done"><div class="dn-badge">${ic('check')}</div><span class="qk">${esc(M.n)} ${first?'· durak tamamlandı':'· tekrar bitti'}</span><h1>${pct>=90?'Harika iş':pct>=70?'İyi gidiyorsun':'Bitti, devam'}</h1>
+  $('#stage').innerHTML=`<div class="done">${litArt()}<span class="qk">${esc(M.n)} ${first?'· durak tamamlandı':'· tekrar bitti'}</span><h1>${pct>=90?'Harika iş':pct>=70?'İyi gidiyorsun':'Bitti, devam'}</h1>
     <div class="dn-stats"><div><b>%${pct}</b><span>isabet</span></div><div><b>${S.ok}</b><span>doğru</span></div><div><b>+${S.xp}</b><span>XP</span></div></div>
     ${S.miss.size?`<section class="miss"><h3>Tekrar gelecek kelimeler</h3><ul>${[...S.miss.values()].map(x=>`<li><b>${esc(x.en)}</b><span>${esc(x.tr)}</span></li>`).join('')}</ul></section>`:'<p class="muted">Hiç hata yok. Bu kelimeler bir üst kata çıktı.</p>'}</div>`;
   $('#bar').className='lb';
@@ -162,7 +173,7 @@ function fener(){
   const G=cur.groups.filter(g=>g.text);
   if(!G.length)return empty('Fener için akademik paragraflar gerekiyor. Listeni hazırlayınca paragraflar oluşur.');
   const gi=Math.max(0,G.findIndex(g=>!g.ok)),g=G[gi],okN=G.filter(x=>x.ok).length;
-  $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Kapat">${ic('x')}</a><div class="lp"><i style="width:${okN/G.length*100}%"></i></div><span class="lc">${okN}/${G.length}</span>`;
+  $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Kapat">${ic('x')}</a><span class="lbadge">${ic(MIC[m])}</span><div class="lp"><i style="width:${okN/G.length*100}%"></i></div><span class="lc">${okN}/${G.length}</span>`;
   const words=(g.w||[]);
   $('#stage').innerHTML=`<div class="q rd"><span class="qk">Fener · Paragraf ${gi+1}/${G.length}</span><article class="para">${words.reduce((t,w)=>t.replace(new RegExp('\\b('+String(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'<mark>$1</mark>'),esc(g.text))}</article>
     <label class="sl" for="sum">Türkçe kabataslak özetin <span class="muted">· 1-3 cümle, ana fikir ve en önemli nokta</span></label>
