@@ -58,17 +58,26 @@ if(/^#kamig2?=/.test(location.hash)){
 const KA=window.KA={};
 /* Tasarım denemeleri: ?tema=gece|defter|kil|grid açar, ?tema=eski kapatır; sağ üstteki seçiciyle anında değiştirilir */
 (function(){try{
-  const T={gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],eski:['Şu anki tasarım','Değişiklik yok']};
+  const T={gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],okyanus:['Okyanus 3B','Yeni · gerçek zamanlı 3B dalgalar'],cam:['Sıvı Cam','Yeni · ışığı büken cam paneller'],piksel:['Piksel Fener','Yeni · 8-bit oyun dünyası'],eski:['Şu anki tasarım','Değişiklik yok']};
   let q=new URLSearchParams(location.search).get('tema'),L=localStorage;if(q==='yeni')q='gece';
   if(q&&T[q]){L.setItem('ka_tema',q);L.setItem('ka_tema_seen','1')}
   if(!L.getItem('ka_tema_seen'))return;
-  const H=document.documentElement,set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski')};
+  const H=document.documentElement;let fx=null;
+  const sc=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+  const bg=t=>{if(!document.body)return;let d=document.getElementById('t-bg');if(fx){try{fx.destroy()}catch(e){}fx=null}
+    if(!['okyanus','cam'].includes(t)){if(d)d.remove();return}
+    if(!d){d=document.createElement('div');d.id='t-bg';document.body.prepend(d)}d.innerHTML='';
+    if(t==='cam'){d.innerHTML='<i></i><i></i><i></i><i></i><svg width="0" height="0" style="position:absolute"><filter id="t-lg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';return}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc('https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js').then(()=>sc('https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js')).then(()=>{if(H.dataset.tema!=='okyanus'||!window.VANTA)return;
+      fx=VANTA.WAVES({el:d,mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x0a3d4d,shininess:42,waveHeight:16,waveSpeed:.55,zoom:.82})}).catch(()=>{})};
+  const set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski');bg(t)};
   set(L.getItem('ka_tema')==='yeni'?'gece':L.getItem('ka_tema'));
-  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=2';document.head.appendChild(ln);
+  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=3';document.head.appendChild(ln);
   addEventListener('DOMContentLoaded',()=>{
     const w=document.createElement('div');w.className='t-sw';
-    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v])=>`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
-    draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);draw();reveal();return}w.classList.toggle('on')});
+    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v],i)=>(i===0?'<div class="t-h">İlk dört</div>':i===4?'<div class="t-h">Yeni üç</div>':i===7?'<div class="t-h">Karşılaştır</div>':'')+`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
+    bg(H.dataset.tema);draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);draw();reveal();return}w.classList.toggle('on')});
     document.addEventListener('click',e=>{if(!w.contains(e.target))w.classList.remove('on')});
     document.body.appendChild(w);
     document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='gece')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('t-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});

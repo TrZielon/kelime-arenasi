@@ -1,5 +1,5 @@
 /* Pharos · tasarım denemeleri. html[data-tema] ile seçilir: gece · defter · kil · grid. Hiçbiri seçili değilse bu dosya hiçbir şeyi değiştirmez. */
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Press+Start+2P&family=VT323&family=Inter+Tight:wght@500;600;700;800&display=swap");
 html[data-tema]{--ease:cubic-bezier(.22,1,.36,1)}
 
 /* ============ A · GECE VARDİYASI — karanlık cam, akan ışık, imleci izleyen parıltı ============ */
@@ -105,3 +105,76 @@ html[data-tema="gece"] .card.t-rv{opacity:0;transform:translateY(18px)}html[data
 .t-m button small{font-weight:500;color:#a7c4c0;margin-top:2px}
 @media (max-width:820px){.t-sw{top:auto;bottom:calc(98px + env(safe-area-inset-bottom))}.t-sw .t-m{top:auto;bottom:calc(100% + 8px)}}
 @media (prefers-reduced-motion:reduce){html[data-tema] body::before,html[data-tema] .btn-p::before{animation:none}html[data-tema] .card.t-rv{opacity:1;transform:none}}
+
+/* ============ E · OKYANUS — Vanta.js ile gerçek zamanlı 3B dalgalar; üstünde buzlu cam kartlar ============ */
+html[data-tema="okyanus"],html[data-tema="okyanus"][data-mode]{--bg:#03141b;--card:#0b2a35b3;--card2:#06202ab3;--ink:#e8f7fb;--ink2:#b3d4dc;--mut:#7ea3ad;--line:#9be7ff1f;--line2:#9be7ff33;--soft:#ffffff0d;--p:#38bdf8;--p2:#7dd3fc;--p-ink:#03141b;--p-soft:#38bdf826;--acc:#fbbf24;--acc2:#f59e0b;--acc-tx:#fcd34d;--acc-soft:#3a2c0a;--ok:#4ade80;--ok-soft:#0c3a22;--bad:#fb7185;--bad-soft:#3d1420;--nav:#03141b99;color-scheme:dark}
+html[data-tema="okyanus"] body{background:#03141b}
+#t-bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+html[data-tema="okyanus"] #t-bg{background:radial-gradient(80% 60% at 50% 0%,#0e4a5e,#03141b 70%)}
+html[data-tema="okyanus"] #t-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03141b00 30%,#03141bcc 100%)}
+html[data-tema="okyanus"] .ka-nav{background:#03141b8c;backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid #9be7ff22}
+html[data-tema="okyanus"] .card{background:linear-gradient(160deg,#0f3a47bf,#061f29bf);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid #9be7ff2e;box-shadow:inset 0 1px 0 #ffffff1f,0 24px 50px -24px #000}
+html[data-tema="okyanus"] .ka-links{padding:4px;border-radius:999px;background:#ffffff0d;border:1px solid #9be7ff22}
+html[data-tema="okyanus"] .ka-links a{border-radius:999px}
+html[data-tema="okyanus"] .ka-ind{border-radius:999px;background:#38bdf82e;border:1px solid #7dd3fc66;box-shadow:0 0 18px -4px #38bdf8}
+html[data-tema="okyanus"] .btn{box-shadow:none;border-radius:999px;transition:transform .35s var(--spring),box-shadow .3s}
+html[data-tema="okyanus"] .btn-p{background:linear-gradient(135deg,#7dd3fc,#0284c7);color:#02131a;box-shadow:0 0 0 1px #bae6fd55 inset,0 10px 30px -10px #38bdf8}
+html[data-tema="okyanus"] .btn-p:hover{box-shadow:0 0 0 1px #bae6fd88 inset,0 0 34px -4px #38bdf8}
+html[data-tema="okyanus"] .btn-ghost,html[data-tema="okyanus"] .btn-ghost.btn-sm{background:#ffffff0f;box-shadow:0 0 0 1px #9be7ff33 inset}
+html[data-tema="okyanus"] .pill,html[data-tema="okyanus"] .ka-chip,html[data-tema="okyanus"] .ka-icon-btn{background:#ffffff0d;border-color:#9be7ff26;border-radius:999px}
+html[data-tema="okyanus"] .ka-tabbar{background:#06202acc!important;backdrop-filter:blur(20px);border-color:#9be7ff33!important;border-radius:999px!important}
+html[data-tema="okyanus"] h1{background:linear-gradient(180deg,#fff,#9fdcef);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ F · SIVI CAM — Apple Liquid Glass benzeri: arkadaki renkleri büken cam paneller ============ */
+html[data-tema="cam"],html[data-tema="cam"][data-mode]{--bg:#f3f0ff;--card:#ffffff40;--card2:#ffffff2e;--ink:#11132b;--ink2:#34385a;--mut:#5d6185;--line:#ffffff8c;--line2:#ffffffb3;--soft:#ffffff4d;--p:#4f46e5;--p2:#6366f1;--p-ink:#fff;--p-soft:#e0e7ff99;--acc:#f97316;--acc2:#ea580c;--acc-tx:#c2410c;--acc-soft:#ffedd5;--ok:#059669;--ok-soft:#d1fae5;--bad:#e11d48;--bad-soft:#ffe4e6;--nav:#ffffff33;color-scheme:light}
+html[data-tema="cam"] body{background:#efeaff}
+html[data-tema="cam"] #t-bg{overflow:hidden;background:#efeaff}
+html[data-tema="cam"] #t-bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.85;animation:tBlob 18s ease-in-out infinite alternate}
+html[data-tema="cam"] #t-bg i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-10vw;background:#22d3ee}
+html[data-tema="cam"] #t-bg i:nth-child(2){width:40vw;height:40vw;right:-6vw;top:5vh;background:#a78bfa;animation-delay:-5s}
+html[data-tema="cam"] #t-bg i:nth-child(3){width:34vw;height:34vw;left:30vw;top:45vh;background:#fb923c;animation-delay:-9s}
+html[data-tema="cam"] #t-bg i:nth-child(4){width:28vw;height:28vw;left:5vw;top:60vh;background:#34d399;animation-delay:-3s}
+@keyframes tBlob{to{transform:translate(8vw,6vh) scale(1.2) rotate(30deg)}}
+html[data-tema="cam"] body,html[data-tema="cam"] h1,html[data-tema="cam"] h2,html[data-tema="cam"] h3,html[data-tema="cam"] .serif,html[data-tema="cam"] .btn,html[data-tema="cam"] .ka-brand{font-family:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif}
+html[data-tema="cam"] h1,html[data-tema="cam"] h2{font-weight:800;letter-spacing:-.035em}
+html[data-tema="cam"] .card,html[data-tema="cam"] .ka-nav,html[data-tema="cam"] .ka-tabbar,html[data-tema="cam"] .pill,html[data-tema="cam"] .ka-chip,html[data-tema="cam"] .ka-icon-btn,html[data-tema="cam"] .btn-ghost{background:linear-gradient(135deg,#ffffff59,#ffffff1f);backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(3px) url(#t-lg) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid #ffffffa6;box-shadow:inset 1px 1px 0 #ffffffd9,inset -1px -1px 0 #ffffff59,inset 0 0 22px #ffffff33,0 16px 40px -18px #4338ca55}
+html[data-tema="cam"] .card{border-radius:30px}
+html[data-tema="cam"] .ka-nav{border-width:0 0 1px}
+html[data-tema="cam"] .ka-links{padding:4px;border-radius:999px;background:#ffffff38;border:1px solid #ffffff9e}
+html[data-tema="cam"] .ka-links a{border-radius:999px}
+html[data-tema="cam"] .ka-ind{border-radius:999px;background:#ffffffb3;box-shadow:inset 0 1px 0 #fff,0 6px 16px -6px #4338ca66}
+html[data-tema="cam"] .btn{border-radius:999px;box-shadow:none;transition:transform .5s cubic-bezier(.34,1.7,.5,1)}
+html[data-tema="cam"] .btn:hover:not(:disabled){transform:scale(1.04)}
+html[data-tema="cam"] .btn:active:not(:disabled){transform:scale(.94)}
+html[data-tema="cam"] .btn-p{background:linear-gradient(135deg,#4f46e5e6,#7c3aede6);color:#fff;box-shadow:inset 1px 1px 0 #ffffff80,0 12px 28px -12px #4f46e5}
+html[data-tema="cam"] .pill,html[data-tema="cam"] .ka-chip,html[data-tema="cam"] .ka-icon-btn{border-radius:999px}
+html[data-tema="cam"] .pill.on{background:#ffffffcc;color:var(--p)}
+html[data-tema="cam"] .ka-tabbar{border-radius:999px!important}
+
+/* ============ G · PİKSEL FENER — 8-bit oyun: piksel köşeler, retro yazı, yıldızlı gece ============ */
+html[data-tema="piksel"],html[data-tema="piksel"][data-mode]{--bg:#12112a;--card:#1f1d47;--card2:#1f1d47;--ink:#f4f1ff;--ink2:#cfc8ff;--mut:#9a92d6;--line:#5b54b8;--line2:#7d75e0;--soft:#2a2760;--p:#5eead4;--p2:#99f6e4;--p-ink:#0b0a1f;--p-soft:#134e4a;--acc:#facc15;--acc2:#eab308;--acc-tx:#fde047;--acc-soft:#3f3a0b;--ok:#4ade80;--ok-soft:#14391f;--bad:#f87171;--bad-soft:#401818;--nav:#12112a;color-scheme:dark}
+html[data-tema="piksel"] body{background-color:#12112a;background-image:radial-gradient(#ffffff 1px,transparent 1.5px),radial-gradient(#facc15 1px,transparent 1.5px);background-size:120px 120px,190px 190px;background-position:10px 20px,70px 90px;image-rendering:pixelated}
+html[data-tema="piksel"] body,html[data-tema="piksel"] .btn,html[data-tema="piksel"] .pill,html[data-tema="piksel"] .ka-links a,html[data-tema="piksel"] .ka-chip{font-family:VT323,monospace;font-size:1.18em;letter-spacing:.02em}
+html[data-tema="piksel"] h1,html[data-tema="piksel"] h2,html[data-tema="piksel"] .ka-brand,html[data-tema="piksel"] .eyebrow{font-family:"Press Start 2P",monospace;letter-spacing:0;line-height:1.5}
+html[data-tema="piksel"] h1{font-size:clamp(20px,3vw,30px)!important}
+html[data-tema="piksel"] h2{font-size:clamp(14px,2vw,18px)!important}
+html[data-tema="piksel"] h3{font-family:VT323,monospace;font-size:1.5em;font-weight:400}
+html[data-tema="piksel"] .ka-nav{background:#12112a;border-bottom:4px solid #5b54b8}
+html[data-tema="piksel"] .card,html[data-tema="piksel"] .btn,html[data-tema="piksel"] .pill,html[data-tema="piksel"] .ka-chip,html[data-tema="piksel"] .ka-icon-btn,html[data-tema="piksel"] .ka-tabbar,html[data-tema="piksel"] .input,html[data-tema="piksel"] .select,html[data-tema="piksel"] .textarea{border-radius:0!important;border:0!important;
+  clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));
+  box-shadow:inset 0 0 0 4px var(--line),inset -4px -8px 0 0 #00000040!important}
+html[data-tema="piksel"] .card{background:var(--card)}
+html[data-tema="piksel"] .btn{transition:transform .08s steps(2)}
+html[data-tema="piksel"] .btn:active:not(:disabled){transform:translateY(4px)}
+html[data-tema="piksel"] .btn-p{background:#5eead4;color:#0b0a1f;box-shadow:inset 0 0 0 4px #0f766e,inset -4px -8px 0 0 #0f766e!important}
+html[data-tema="piksel"] .btn-acc{background:#facc15;color:#1a1500;box-shadow:inset 0 0 0 4px #a16207,inset -4px -8px 0 0 #a16207!important}
+html[data-tema="piksel"] .btn-ghost{background:#2a2760}
+html[data-tema="piksel"] .ka-links a{border-radius:0}
+html[data-tema="piksel"] .ka-ind{border-radius:0;background:#5b54b8}
+html[data-tema="piksel"] .pill.on{background:#facc15;color:#1a1500}
+html[data-tema="piksel"] .ka-tabbar{background:#1f1d47!important}
+html[data-tema="piksel"] .card.t-rv{opacity:0;transform:translateY(12px)}html[data-tema="piksel"] .card.t-in{opacity:1;transform:none;transition:transform .3s steps(3),opacity .3s steps(3)}
+html[data-tema="okyanus"] .card.t-rv,html[data-tema="cam"] .card.t-rv{opacity:0;transform:translateY(20px) scale(.98)}html[data-tema="okyanus"] .card.t-in,html[data-tema="cam"] .card.t-in{opacity:1;transform:none;transition:all .8s var(--ease)}
+.t-sw .t-m{max-height:70vh;overflow:auto}
+.t-m .t-h{padding:8px 11px 4px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7f9d99}
+html[data-tema="piksel"] .ka-links a,html[data-tema="piksel"] .ka-chip{font-size:16px;padding-left:8px;padding-right:8px}
