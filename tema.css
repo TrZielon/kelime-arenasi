@@ -255,3 +255,69 @@ html[data-tema="rota"] :is(.psg,.pp,.para) mark,html[data-tema="rota"] :is(.psg,
 @media(prefers-reduced-motion:reduce){html[data-tema="rota"] *{animation:none!important}}
 body:has(#act:not([hidden])) .t-sw{display:none}
 @media(max-width:899px){html[data-tema="rota"] .today .scene{height:118px}}
+
+/* ---------- ROTA: bütüncül düzen ---------- */
+html[data-tema="rota"] body{background:radial-gradient(1100px 380px at 50% -160px,color-mix(in srgb,var(--p2) 18%,transparent),transparent 70%),var(--bg)}
+html[data-tema="rota"] .sec-h h2{font-size:22px}
+/* ana sayfa: üstte kahraman, altta iki sütun */
+html[data-tema="rota"] .r-top{margin-bottom:24px}
+html[data-tema="rota"] .r-grid{display:grid;gap:22px;margin-bottom:10px}
+html[data-tema="rota"] .r-l .sec-h,html[data-tema="rota"] .r-r .sec-h{margin-top:0}
+html[data-tema="rota"] .r-bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html[data-tema="rota"] .r-bento>*{margin:0!important;min-width:0}
+html[data-tema="rota"] .r-bento .tkt,html[data-tema="rota"] .r-bento .wod,html[data-tema="rota"] .r-bento .decksbox,html[data-tema="rota"] .r-storm{grid-column:span 2}
+html[data-tema="rota"] .r-storm{display:grid;gap:4px;text-align:left;padding:18px 20px;border:0;color:#e2e8f0;background:linear-gradient(150deg,#1e293b,#0f172a);cursor:pointer;transition:transform .15s}
+html[data-tema="rota"] .r-storm:hover{transform:translateY(-2px)}
+html[data-tema="rota"] .r-storm .eyebrow{color:#94a3b8}
+html[data-tema="rota"] .r-storm b{font:800 24px/1.15 var(--rsans);letter-spacing:-.03em;color:#fff}
+html[data-tema="rota"] .r-storm small{color:#cbd5e1;font-size:13.5px}
+html[data-tema="rota"] .r-storm i{font-style:normal;font-weight:800;color:#fde68a;margin-top:6px;font-size:14px}
+html[data-tema="rota"] .r-hubh{margin-top:26px}
+html[data-tema="rota"] .hubg a{border-radius:20px}
+html[data-tema="rota"] .hubg .hi{border-radius:14px}
+/* rota yolu: sol sütunda her zaman dikey */
+html[data-tema="rota"] .r-l .road{padding:16px 14px 8px}
+html[data-tema="rota"] .r-l .road-in{height:620px;max-width:360px;margin:0 auto}
+html[data-tema="rota"] .r-l .road-in>svg.h{display:none}html[data-tema="rota"] .r-l .road-in>svg.v{display:block}
+html[data-tema="rota"] .r-l .road-in .prog{animation-name:kaRoadV}
+html[data-tema="rota"] .r-l .rstop{left:var(--vx);top:var(--vy)}
+html[data-tema="rota"] .r-l .rstop .lab,html[data-tema="rota"] .r-l .rstop.up .lab,html[data-tema="rota"] .r-l .rstop.dn .lab{top:8px;bottom:auto;left:77px;width:140px;text-align:left}
+html[data-tema="rota"] .r-l .rstop.dn .lab{left:auto;right:77px;text-align:right}
+@media(min-width:1000px){html[data-tema="rota"] .r-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+/* bölüm sayfalarının üst kartı: deniz yeşili başlık alanı */
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty){border:0;color:#fff;background:linear-gradient(155deg,#0f766e,#0b5a54 62%,#083f3b);box-shadow:0 22px 44px -26px #0b5a54cc}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) :is(h1,h2,h3,b,strong){color:#fff}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) :is(p,.mut,small,span:not(.btn):not(.pill)){color:#ccfbf1}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) .eyebrow{color:#fde68a}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) a:not(.btn){color:#fde68a}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) .btn-ghost{background:#ffffff1a;color:#fff;--d:#0003;border-color:transparent}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) .btn-p{--d:#b45309;background:var(--acc);color:#241600}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) :is(.input,.select,.textarea){background:#fff;color:#0f1f1d}
+html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) :is(.pill,.tag,.chip){background:#ffffff18;border-color:#ffffff30;color:#fff}
+/* ders ekranı: Duolingo gibi odak modu */
+html[data-tema="rota"] body:has(#act:not([hidden])) .ka-tabbar,html[data-tema="rota"] body:has(#act:not([hidden])) .ka-nav{display:none}
+html[data-tema="rota"] body:has(#act:not([hidden])){padding-left:0!important}
+html[data-tema="rota"] #act{max-width:760px;margin:0 auto;padding-bottom:190px}
+html[data-tema="rota"] .actbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:14px 0 12px;margin-bottom:8px;gap:14px}
+html[data-tema="rota"] .actbar .ka-icon-btn{border:0;background:none;width:40px;height:40px}
+html[data-tema="rota"] .actbar .t{display:none}
+html[data-tema="rota"] #act .fbar{position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;border-radius:26px 26px 0 0;padding:20px max(20px,calc(50vw - 360px)) calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px -14px #0004;animation:rSheet .35s cubic-bezier(.2,.9,.2,1)}
+html[data-tema="rota"] #act .fbar .btn{min-height:54px;border-radius:18px;font-size:16px;padding:0 26px}
+@keyframes rSheet{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:700px){html[data-tema="rota"] #act .fbar .btn{width:100%}}
+/* masaüstü: yan menü */
+@media(min-width:1000px){
+  html[data-tema="rota"] body{padding-left:252px}
+  html[data-tema="rota"] .ka-nav{position:fixed;left:0;top:0;bottom:0;width:252px;border-bottom:0;border-right:1px solid var(--line);background:var(--card);backdrop-filter:none}
+  html[data-tema="rota"] .ka-nav-in{height:100%;flex-direction:column;align-items:stretch;gap:22px;padding:24px 16px 18px;max-width:none}
+  html[data-tema="rota"] .ka-brand{padding:0 8px}
+  html[data-tema="rota"] .ka-links{flex-direction:column;margin:0;gap:4px}
+  html[data-tema="rota"] .ka-links a{padding:12px 14px;border-radius:14px;font-size:15px;gap:12px}
+  html[data-tema="rota"] .ka-links a svg{display:block!important;width:21px;height:21px}
+  html[data-tema="rota"] .ka-links .ka-ind{display:none}
+  html[data-tema="rota"] .ka-links a.on,html[data-tema="rota"] .ka-links.has-ind a.on{background:var(--p-soft);color:var(--p)}
+  html[data-tema="rota"] .ka-tools{margin:auto 0 0;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+  html[data-tema="rota"] .ka-wrap{padding-top:30px}
+  html[data-tema="rota"] .t-sw{top:14px}
+}
+html[data-tema="rota"] .opt.ok kbd{background:var(--ok);color:#fff}html[data-tema="rota"] .opt.no kbd{background:var(--bad);color:#fff}

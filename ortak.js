@@ -74,11 +74,11 @@ const KA=window.KA={};
       fx=VANTA.WAVES({el:d,mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x0a3d4d,shininess:42,waveHeight:16,waveSpeed:.55,zoom:.82})}).catch(()=>{})};
   const set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski');bg(t)};
   set(L.getItem('ka_tema')==='yeni'?'gece':L.getItem('ka_tema'));
-  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=4';document.head.appendChild(ln);
+  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=5';document.head.appendChild(ln);
   addEventListener('DOMContentLoaded',()=>{
     const w=document.createElement('div');w.className='t-sw';
     const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v],i)=>({rota:'<div class="t-h">Önerilen</div>',gece:'<div class="t-h">Önceki denemeler</div>',eski:'<div class="t-h">Karşılaştır</div>'}[k]||'')+`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
-    bg(H.dataset.tema);draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);draw();reveal();return}w.classList.toggle('on')});
+    bg(H.dataset.tema);draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);location.reload();return}w.classList.toggle('on')});
     document.addEventListener('click',e=>{if(!w.contains(e.target))w.classList.remove('on')});
     document.body.appendChild(w);
     document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='gece')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('t-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
