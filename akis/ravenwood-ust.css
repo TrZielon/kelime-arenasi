@@ -1,11 +1,36 @@
-/* Ravenwood: Akış dokunuşları */
-/* Ravenwood: hikâyenin gece atmosferi kalır; yazılar ve düğmeler Akış dilinde */
+/* Ravenwood · Akış dili: gece hikâyesi Akış'ın gece duraklarıyla (Fırtına, Fener) aynı aileden. Yazılar Bricolage/Figtree/Source Serif,
+   düğmeler limon ve sarı çıkartmalar, paneller ve kartlar kalın kenarlı; belgeler krem kâğıt. */
 :root{--serif:var(--fr)}
-h1,h2,h3,.rw-title,[class*="title"]{font-family:var(--fd)!important;letter-spacing:-.02em}
-button,.btn,[class*="btn"]{font-family:var(--fb)!important}
-.rwb .btn,.rwb button.btn,.rwb [class*="-btn"]{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;border-radius:15px!important}
+body.rwb{background:#1b1536 radial-gradient(#ffffff14 1.5px,transparent 2px) 0 0/24px 24px!important}
 .bar{background:#1b1536!important}
-.rbtn{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;border-radius:15px!important}
+.rw h1,.rw h2,.rw h3,.title h1{font-family:var(--fd)!important;letter-spacing:-.025em}
+.title h1{font-size:clamp(36px,9vw,56px)!important;line-height:.98}
+.rbtn{background:var(--lime)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;box-shadow:0 4px 0 #000!important;border-radius:16px!important;font:800 15.5px var(--fb)!important;min-height:50px}
 .rbtn:active{transform:translateY(4px);box-shadow:none!important}
-.opt2{border:2.5px solid #ffffff55!important;border-radius:16px!important}
-.opt2:hover{border-color:var(--sun)!important}
+.rbtn.ghost{background:#fff!important}.rbtn.red{background:var(--bad)!important;color:#fff!important}
+.rbtn.sm{min-height:40px;font-size:14px!important}.rbtn[disabled]{opacity:.45}
+.panel{border:2.5px solid #ffffff33!important;border-radius:22px!important}
+.lbl{font:800 12px var(--fb)!important;letter-spacing:.12em}
+.hud{border:2.5px solid #ffffff33!important;border-radius:18px!important}
+.hud .bar{border:2px solid #000}.hud .r b,.hud .day b{font-family:var(--fd)}
+.note{font-family:var(--fr)!important;border:3px solid var(--ink)!important;box-shadow:0 6px 0 #000!important;transform:rotate(-1deg)}
+.doc{font-family:var(--fr)!important;border:3px solid var(--ink)!important;box-shadow:0 6px 0 #000!important;border-radius:6px!important}
+.doc h2{font-family:var(--fd)!important}
+.part,.loc,.voice,.npc,.ls,.pin{border:2.5px solid #ffffff44!important;border-radius:16px!important}
+.part.now,.loc.today{border-color:var(--sun)!important;box-shadow:0 0 0 3px #ffd23f55}
+.part b,.loc b,.voice b,.npc b{font-family:var(--fd)!important}
+.opt2{border:2.5px solid #ffffff55!important;border-radius:16px!important;font-family:var(--fb)!important}
+.opt2:hover{border-color:var(--sun)!important}.opt2.ok{background:var(--lime)!important;color:var(--ink)!important;border-color:var(--ink)!important}
+.chip{border:2.5px solid var(--ink)!important;border-radius:999px!important;background:#fff!important;color:var(--ink)!important;font:800 14px var(--fb)!important}
+.chip.sel{background:var(--sun)!important}.chip.used{opacity:.4}
+.gap{border-color:var(--sun)!important}.gap.ok{background:var(--lime)!important;color:var(--ink)!important}.gap.bad{background:var(--bad)!important}
+.tip{border:2.5px solid #ffffff44!important;border-radius:16px!important}.tip.ok{border-color:var(--lime)!important}.tip.no{border-color:var(--bad)!important}
+.card{border:3px solid var(--ink)!important;box-shadow:0 5px 0 #000!important;border-radius:16px!important}
+.card.sel{transform:translateY(-8px) rotate(-2deg);box-shadow:0 10px 0 #000!important}
+.card b,.hp b,.ko b,.big,.wpop h3{font-family:var(--fd)!important}
+.hp{border:2px solid #000}
+.wpop .in{border:3px solid var(--ink)!important;border-radius:24px!important}
+.stamp{font-family:var(--fd)!important;border-width:4px!important}
+.flt{font-family:var(--fd)!important}
+.sn.hit{background:var(--lime)!important;color:var(--ink)!important}.sn.miss{background:#ffe1dc!important;color:var(--ink)!important}
+.bar .stk{color:var(--ink)!important}
