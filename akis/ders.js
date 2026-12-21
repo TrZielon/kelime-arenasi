@@ -76,12 +76,33 @@ function deco(){
     `<svg class="rose" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 7"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M100 100 L${100+Math.cos((a-90)*Math.PI/180)*(a%90?60:90)} ${100+Math.sin((a-90)*Math.PI/180)*(a%90?60:90)}" stroke="currentColor" stroke-width="${a%90?2:4}"/>`).join('')}<text x="100" y="20" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">N</text></svg>`,
     `<div class="dots"></div>`,
     `<div class="lines"></div>`,
-    `<div class="rain"></div><div class="flash"></div>`,
+    `<div class="rain"></div><div class="surge-w"></div><div class="flash"></div>`,
     `<svg class="flags" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 4 Q200 24 400 4" fill="none" stroke="#0b0b0b" stroke-width="2"/>${Array.from({length:12},(_,i)=>{const x=i*33+6,y=4+20*Math.sin(Math.PI*(x+12)/400)*.95;return `<path d="M${x} ${y} h24 l-12 22z" fill="${['#ffd23f','#3b6cff','#fff','#ff6b5b','#c6f36b','#0b0b0b'][i%6]}" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>`}).join('')}</svg>`,
     `<div class="beam"></div><div class="stars"></div>`
   ][m];
   document.body.prepend(d);
 }
+
+
+/* ---------- FIRTINA: geri sayım, yükselen dalga (süre), çarpan, şimşek, artan yoğunluk ---------- */
+const ST={raf:0,end:0,dur:0,amb:0};
+function stormInt(){const tot=S.done+S.q.length||1;document.body.style.setProperty('--int',Math.min(1,S.done/tot).toFixed(2))}
+function waveStop(){cancelAnimationFrame(ST.raf);ST.raf=0;document.body.style.setProperty('--wave','0');document.body.classList.remove('rising')}
+function waveStart(sec){waveStop();ST.dur=sec*1000;ST.end=performance.now()+ST.dur;
+  const loop=t=>{const left=ST.end-t,f=Math.max(0,Math.min(1,1-left/ST.dur));document.body.style.setProperty('--wave',f.toFixed(3));document.body.classList.toggle('rising',f>.7);
+    const c=$('#wt');if(c)c.textContent=Math.max(0,Math.ceil(left/1000));
+    if(left<=0){ST.raf=0;if(S.state==='ask'){S.to=true;check(true)}return}ST.raf=requestAnimationFrame(loop)};
+  ST.raf=requestAnimationFrame(loop)}
+function ambient(){clearTimeout(ST.amb);if(m!==4)return;ST.amb=setTimeout(()=>{if(document.body.classList.contains('fin'))return;document.body.classList.remove('amb');void document.body.offsetWidth;document.body.classList.add('amb');ambient()},3500+Math.random()*5000)}
+function mult(){return S.combo>=6?3:S.combo>=3?2:1}
+function stormIntro(go){
+  $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Çık">${ic('x')}</a><div class="lp"><i style="width:0"></i><span class="bt" style="left:0">${BOAT}</span></div><span class="lives">${[0,1,2].map(()=>BUOY(true)).join('')}</span>`;
+  $('#bar').innerHTML='';let n=3;
+  const draw=()=>{$('#stage').innerHTML=`<div class="si"><span class="stk s-mode">${ic('storm')}Fırtına</span><h1>${n?'Fırtına<br>yaklaşıyor':'Dalgaları<br>geç!'}</h1><div class="cd" key="${n}">${n||'⚡'}</div><ul class="rules"><li><b>3 can simidi</b> var, her hata birini götürür.</li><li><b>Dalga yükseliyor:</b> süre bitmeden cevap ver.</li><li><b>Üst üste doğru</b> = x2, x3 XP çarpanı.</li></ul></div>`};
+  draw();KA.sfx&&KA.sfx.tick&&KA.sfx.tick();
+  const t=setInterval(()=>{n--;draw();KA.sfx&&(n?KA.sfx.tick&&KA.sfx.tick():KA.sfx.cap&&KA.sfx.cap());if(n<0){clearInterval(t);go()}else if(n===0){clearInterval(t);setTimeout(go,650)}},800);
+}
+function floatTxt(t,cls){const d=document.createElement('div');d.className='fl '+(cls||'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 
 /* ---------- oturum ---------- */
 const S={q:[],done:0,ok:0,bad:0,xp:0,miss:new Map(),lives:m===4?3:null,combo:0,best:0,state:'ask',again:new Set(),t:null};
@@ -90,7 +111,8 @@ function top(){
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Dersten çık">${ic('x')}</a>
    <div class="lp" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i><span class="bt" style="left:${pct}%">${BOAT}</span></div>
    ${S.lives!=null?`<span class="lives" aria-label="${S.lives} can">${[0,1,2].map(i=>BUOY(i<S.lives)).join('')}</span>`:`<span class="cnt">${S.done}/${tot}</span>`}`;
-  $('#combo').innerHTML=S.combo>=3?`<span class="stk s-combo">${ic('bolt')}${S.combo} seri</span>`:'';
+  $('#combo').innerHTML=S.combo>=3?`<span class="stk s-combo">${ic('bolt')}${m===4?'x'+mult()+' ÇARPAN · ':''}${S.combo} seri</span>`:'';
+  if(m===4)stormInt();
 }
 const head=lab=>`<div class="qh"><span class="stk s-mode">${ic(MIC[m])}${esc(M.n)}</span><span class="qk">${esc(lab)}</span></div>`;
 const sayB=(t,l)=>`<button class="say" data-say="${esc(t)}" aria-label="Dinle">${ic('sound')}${l?`<span>${l}</span>`:''}</button>`;
@@ -118,15 +140,16 @@ function ask(){
   $('#stage').innerHTML=`<div class="q in">${h}</div>`;$('#stage').scrollTop=0;
   $('#bar').className='lb';$('#bar').innerHTML=`<div class="lb-in">${b}</div>`;
   if(m===1){const r=$('.deco .rose');if(r)r.style.transform=`rotate(${Math.round(Math.random()*300-150)}deg)`}
+  if(m===4){$('#stage .q').insertAdjacentHTML('afterbegin',`<span class="wt" aria-label="Kalan süre"><i id="wt">${q.t==='type'?15:9}</i>sn</span>`);waveStart(q.t==='type'?15:9)}
   const inp=$('#ans');if(inp){inp.focus();inp.addEventListener('input',()=>{$('#chk').disabled=!inp.value.trim()});$('#tw').addEventListener('submit',e=>{e.preventDefault();inp.value.trim()&&check(false)})}
 }
 
 function result(ok,msg,sub){
-  S.state='fb';const q=S.q[0],x=q.x;
+  S.state='fb';if(m===4){waveStop();if(S.to){msg='Dalga yetişti! '+msg;S.to=false}}const q=S.q[0],x=q.x;
   tally(ok);
-  if(ok){S.ok++;S.combo++;S.best=Math.max(S.best,S.combo);cur.prog.box[x.en]=Math.min(5,bx(x)+1);const g=q.t==='type'||m===4?2:1;S.xp+=g;addXp(g);KA.sfx&&KA.sfx.ok()}
+  if(ok){S.ok++;S.combo++;S.best=Math.max(S.best,S.combo);cur.prog.box[x.en]=Math.min(5,bx(x)+1);const g=(q.t==='type'||m===4?2:1)*(m===4?mult():1);S.xp+=g;addXp(g);if(m===4){floatTxt('+'+g+(mult()>1?' ×'+mult():''),'ok');document.body.classList.remove('surge');void document.body.offsetWidth;document.body.classList.add('surge')}KA.sfx&&KA.sfx.ok()}
   else{S.bad++;S.combo=0;cur.prog.box[x.en]=1;S.miss.set(x.en,x);KA.sfx&&KA.sfx.bad();if(S.lives!=null)S.lives--;
-    if(m===4){document.body.classList.remove('zap');void document.body.offsetWidth;document.body.classList.add('zap')}}
+    if(m===4){document.body.classList.remove('zap','quake');void document.body.offsetWidth;document.body.classList.add('zap','quake');KA.sfx&&KA.sfx.hit&&KA.sfx.hit();floatTxt('-1 can','bad');navigator.vibrate&&navigator.vibrate([60,40,90])}}
   save();
   const q0=$('.q');q0&&q0.insertAdjacentHTML('beforeend',`<span class="stamp ${ok?'ok':'bad'}">${ok?(S.combo>=3?S.combo+'x SERİ':'DOĞRU'):'YANLIŞ'}</span>`);
   if(m===1){const r=$('.deco .rose');if(r)r.style.transform=ok?'rotate(0deg)':'rotate(200deg)'}
@@ -176,20 +199,22 @@ function rate(k){ /* Liman: 0 bilmiyordum · 1 emin değildim · 2 biliyordum */
 const chips=list=>`<div class="chips">${list.map((x,i)=>`<span class="stk s-word" style="--r:${(i%2?2:-2)+(i%3)-1}deg"><b>${esc(x.en)}</b><small>${esc(tr1(x))}</small></span>`).join('')}</div>`;
 function finish(){const first=!cur.prog.steps[m];cur.prog.steps[m]=1;addXp(M.x);S.xp+=M.x;save(true);KA.sfx&&KA.sfx.win();return first}
 function end(){
+  if(m===4){waveStop();clearTimeout(ST.amb)}
   const first=finish(),tot=S.ok+S.bad,pct=tot?Math.round(S.ok/tot*100):100;
   const nx=cur.prog.steps.findIndex(v=>!v);
   document.body.classList.add('fin');
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Kapat">${ic('x')}</a><div class="lp"><i style="width:100%"></i><span class="bt" style="left:100%">${BOAT}</span></div><span class="cnt">bitti</span>`;$('#combo').innerHTML='';
   $('#stage').innerHTML=`<div class="done in"><div class="burst">${LH}</div><span class="stk s-mode">${ic(MIC[m])}${esc(M.n)} ${first?'· durak tamam':'· tekrar bitti'}</span>
-    <h1>${pct>=90?'Efsane tur.':pct>=70?'Sağlam gidiyorsun.':'Bitti. Devam.'}</h1>
+    <h1>${m===4?(S.lives===3?'Fırtınayı tek çizik almadan geçtin!':'Fırtınayı atlattın!'):pct>=90?'Efsane tur.':pct>=70?'Sağlam gidiyorsun.':'Bitti. Devam.'}</h1>
     <div class="stats"><span class="stk st1"><b>%${pct}</b>isabet</span><span class="stk st2"><b>+${S.xp}</b>XP</span><span class="stk st3"><b>${S.best||S.ok}</b>en iyi seri</span></div>
     ${S.miss.size?`<h3>Tekrar gelecek</h3>${chips([...S.miss.values()])}`:'<p class="calm">Hiç hata yok. Bu kelimeler bir kat yukarı çıktı.</p>'}</div>`;
   $('#bar').className='lb';
   $('#bar').innerHTML=`<div class="lb-in"><a class="pill" href="${HOME}">Akışa dön</a>${nx>=0&&nx!==m?`<a class="pill yes" href="/ders.html?m=${nx}">Sıradaki: ${esc(MODES[nx].n)} ${ic('arrow')}</a>`:`<a class="pill yes" href="/ders.html?m=${m}">${ic('redo')}Bir tur daha</a>`}</div>`;
 }
 function over(){
+  waveStop();clearTimeout(ST.amb);
   top();document.body.classList.add('fin');
-  $('#stage').innerHTML=`<div class="done in"><div class="burst sad">${BUOY(false)}</div><span class="stk s-mode">${ic('storm')}Fırtına</span><h1>Can simitleri bitti.</h1><p class="calm">${S.ok} dalgayı geçtin. Zorlandığın kelimeler bir sonraki fırtınada yine gelecek.</p>
+  $('#stage').innerHTML=`<div class="done in"><div class="burst sad">${BUOY(false)}</div><span class="stk s-mode">${ic('storm')}Fırtına</span><h1>Battın!</h1><p class="calm">${S.ok} dalgayı geçtin, en uzun serin ${S.best}. Zorlandığın kelimeler bir sonraki fırtınada yine gelecek.</p>
     ${S.miss.size?`<h3>Seni sarsan dalgalar</h3>${chips([...S.miss.values()])}`:''}</div>`;
   $('#bar').className='lb';$('#bar').innerHTML=`<div class="lb-in"><a class="pill" href="${HOME}">Akışa dön</a><a class="pill yes" href="/ders.html?m=4">${ic('redo')}Tekrar dene</a></div>`;
 }
@@ -263,5 +288,6 @@ document.title=M.n+' · Pharos';deco();
 document.head.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(document.body).getPropertyValue('--c').trim()||'#0b2e2b');
 if(!cur||!pool.length){empty('Önce bir kelime listesi eklemelisin.')}
 else if(m===6){fener()}
+else if(m===4){S.q=build();if(!S.q.length)empty('Fırtına için listende anlamı olan kelime lazım.');else stormIntro(()=>{ambient();ask()})}
 else{S.q=build();if(!S.q.length)empty(m===5?'Sinyal için kelimelerinin örnek cümleleri ve çevirileri gerekiyor. Listeyi hazırlayınca açılır.':'Bu durak için yeterli kelime yok.');else ask()}
 })();

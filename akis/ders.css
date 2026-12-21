@@ -193,3 +193,41 @@ body.fin .rain{animation-duration:2s;opacity:.4}
   .fc{max-height:460px}
 }
 .done .calm+h3{margin-top:20px}.done h3{margin-top:4px}
+/* ================= FIRTINA ================= */
+body[data-m="4"]{--int:0;--wave:0;background:linear-gradient(180deg,#120d2b,#2b2250 60%,#1b1536)}
+body[data-m="4"] .deco::after{content:"";position:absolute;inset:0;background:#05030f;opacity:calc(var(--int)*.45);transition:opacity 1s}
+body[data-m="4"] .rain{inset:-60% -20% 0;background:repeating-linear-gradient(calc(102deg + var(--int)*14deg),transparent 0 18px,#ffffff2a 18px 19.5px);animation-duration:calc(.55s - var(--int)*.3s)}
+body[data-m="4"] .boat{animation-duration:calc(1.6s - var(--int)*1s)}
+/* yükselen dalga = süre */
+.deco .surge-w{position:absolute;left:-10%;right:-10%;bottom:0;height:calc(var(--wave)*58vh + 30px);background:linear-gradient(180deg,#6b5cffcc,#3b2fb8);transition:height .12s linear,background .4s;border-top:3px solid #0b0b0b}
+.deco .surge-w::before{content:"";position:absolute;left:0;right:0;top:-26px;height:28px;background:radial-gradient(circle at 20px -6px,transparent 22px,#6b5cffcc 23px) 0 0/40px 28px repeat-x;animation:sea 1.2s linear infinite}
+body.rising .deco .surge-w{background:linear-gradient(180deg,#ff5a5acc,#b8262c)}
+body.rising .deco .surge-w::before{background:radial-gradient(circle at 20px -6px,transparent 22px,#ff5a5acc 23px) 0 0/40px 28px repeat-x}
+.wt{position:absolute;left:0;top:2px;z-index:3;display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px;border-radius:12px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:800 12px var(--fb);transform:rotate(-3deg)}
+.wt i{font:800 22px var(--fd);font-style:normal}
+body.rising .wt{background:var(--bad);color:#fff;animation:pulse .5s ease-in-out infinite}
+@keyframes pulse{50%{transform:rotate(-3deg) scale(1.12)}}
+body[data-m="4"] .q .qh{padding-left:84px}
+/* şimşek, sarsıntı, ileri atılış */
+body.amb .flash{animation:amb .9s}
+@keyframes amb{8%{opacity:.18}14%{opacity:0}22%{opacity:.1}100%{opacity:0}}
+body.quake .lm,body.quake .lt{animation:quake .45s}
+@keyframes quake{15%{transform:translate(-8px,3px) rotate(-.6deg)}30%{transform:translate(7px,-4px) rotate(.6deg)}45%{transform:translate(-5px,2px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}}
+body.surge .lp .bt{animation:lurch .5s}
+@keyframes lurch{40%{transform:translateX(-30%) translateY(-6px) rotate(-12deg)}}
+.buoy{transition:transform .35s cubic-bezier(.3,1.6,.4,1),opacity .35s}
+.buoy.off{transform:scale(.4) rotate(120deg) translateY(10px)!important}
+.fl{position:fixed;left:50%;top:42%;z-index:40;transform:translateX(-50%);font:800 44px var(--fd);color:var(--lime);-webkit-text-stroke:2px #0b0b0b;text-shadow:0 4px 0 #0b0b0b;pointer-events:none;animation:flo 1.05s ease-out forwards}
+.fl.bad{color:var(--bad)}
+@keyframes flo{0%{opacity:0;transform:translateX(-50%) scale(.5)}20%{opacity:1;transform:translateX(-50%) scale(1.15)}100%{opacity:0;transform:translateX(-50%) translateY(-90px) scale(1)}}
+body[data-m="4"] .s-combo{background:var(--lime);font-size:14px;animation:stamp .35s cubic-bezier(.2,1.6,.4,1),glow2 1s ease-in-out infinite}
+@keyframes glow2{50%{box-shadow:0 4px 0 #0b0b0b,0 0 0 6px #c6f36b55}}
+/* giriş geri sayımı */
+.si{display:flex;flex-direction:column;align-items:flex-start;padding-top:20px}
+.si h1{font:800 clamp(46px,13vw,72px)/.92 var(--fd);letter-spacing:-.04em;margin:16px 0 8px;color:#fff;text-shadow:0 5px 0 #0b0b0b}
+.si .cd{align-self:center;display:grid;place-items:center;width:150px;height:150px;margin:20px 0;border-radius:40px;background:var(--sun);color:var(--ink);border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);font:800 92px var(--fd);transform:rotate(-6deg);animation:cdp .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cdp{0%{transform:scale(1.8) rotate(-20deg);opacity:0}60%{opacity:1}}
+.si .rules{list-style:none;padding:0;margin:0;display:grid;gap:8px;width:100%}
+.si .rules li{padding:10px 14px;border-radius:14px;background:#ffffff14;border:2px solid #ffffff33;color:#fff;font-size:15px}
+.si .rules b{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){body.quake .lm,body.quake .lt{animation:none}.deco .surge-w{transition:none}}
