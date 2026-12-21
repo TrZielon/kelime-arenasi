@@ -1,1 +1,57 @@
-/* Takımada: Akış dokunuşları */
+/* Takımada · Akış dili: Akdeniz haritası kalır (oyunun kendisi), etrafındaki her şey Akış: kalın mürekkep çizgi, çıkartma kartlar,
+   oyuncu renkleri Akış paletinden (sen mavi, Kızıl Filo kırmızı, Altın Filo sarı), deniz açık mavi, kara krem kâğıt. */
+:root{--c0:#3b6cff;--c1:#ff5a5a;--c2:#e8a317;--sand:#fffaf0;--sand-ink:#0b0b0b;--sea1:#d6eeff;--sea2:#b9e3ff;--coast:#0b0b0b;--bord:rgba(11,11,11,.35);--gold:#ffd23f}
+.card{border-radius:24px}
+.hero-map{border-bottom:3px solid var(--ink)}
+.hero-map:after{display:none}
+.hero-txt{margin-top:0;padding:18px 20px 0}
+.hero-txt h1{font:800 clamp(42px,11vw,62px)/.95 var(--fd);letter-spacing:-.035em;margin:6px 0 10px}
+.steps{padding:16px 20px 0;gap:8px}
+.steps div{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px}
+.steps div:nth-child(even){transform:rotate(.6deg)}.steps div:nth-child(odd){transform:rotate(-.6deg)}
+.steps b{font:800 14.5px var(--fd)}.steps b svg{color:var(--ink)}
+.rankcard{margin:18px 20px 22px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.rankcard .rk b{font:800 20px var(--fd)}
+.xpbar{height:12px;border:2px solid var(--ink);background:#fff}.xpbar i{background:var(--ink)}
+.recs b{font:800 17px var(--fd)}
+.cfg{padding:20px 18px}
+.cfg h3{font:800 12px var(--fb);letter-spacing:.12em;opacity:.6}
+.choice{border:3px solid var(--ink)!important;border-radius:16px;background:#fff}
+.choice b{font:800 15.5px var(--fd)}.choice b svg{color:var(--ink)}
+.choice.on{background:var(--sun)!important;box-shadow:0 4px 0 var(--ink);transform:rotate(-.8deg)}
+.startbtn{background:var(--lime)!important;color:var(--ink)!important;box-shadow:0 5px 0 var(--ink)!important;min-height:62px;font:800 19px var(--fb)!important}
+.pl{border:3px solid var(--ink)!important;border-radius:16px;background:#fff}
+.pl .nm{color:var(--ink)!important}.pl .sc{font:800 22px var(--fd)}
+.pl.turn{box-shadow:0 4px 0 var(--ink)!important;transform:translateY(-2px);background:#fffaf0}
+.pl .ans{border:2px solid var(--ink)}
+.board{border-radius:24px!important}
+.bhead{border-bottom:3px solid var(--ink)}.bhead b{font:800 17px var(--fd)}
+.jk{border:2.5px solid var(--ink)!important;border-radius:12px;background:#fff;color:var(--ink);height:36px}
+.jk.use{background:var(--sun)!important}.jk i{background:var(--ink);color:#fff}
+.mapw{border-bottom:3px solid var(--ink)}
+.lb{font-family:var(--fb)}
+.banner{background:var(--sun)!important;color:var(--ink)!important;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:20px}
+.banner b{font-family:var(--fd)!important}
+.logline{border-top:0;font-weight:600}.logline svg{color:var(--ink)}
+.panel{border-radius:24px}
+.qtag{background:var(--sun)!important;color:var(--ink)!important;border:2px solid var(--ink)}
+.qtag.duel{background:var(--bad)!important;color:#fff!important}
+.tmr .tb{stroke:#0b0b0b22}.tmr .tf{stroke:var(--ink)}.tmr.low .tf{stroke:var(--bad)}.tmr b{font:800 15px var(--fd)}
+.vs{background:var(--paper);border:2.5px solid var(--ink)}.vs .x{font-family:var(--fd)}
+.qw{font:800 clamp(30px,8vw,40px)/1.05 var(--fd);letter-spacing:-.02em}
+.qs .blank{border-bottom-color:var(--ink)}
+.lis{border:3px dashed var(--ink);background:var(--paper)}.lis svg{color:var(--ink)}
+.qo button{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;border-radius:16px;font-family:var(--fb)}
+.qo button:active:not(:disabled){transform:translateY(4px);box-shadow:none!important}
+.qo kbd{border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.qo button.pick{background:#fff3c2}.qo button.ok{background:var(--lime)}.qo button.ok kbd{background:var(--ink);color:var(--lime)}
+.qo button.no{background:var(--bad);color:#fff}.qo button.no kbd{background:#fff;color:var(--bad)}
+.qp{background:var(--paper);border:2px solid var(--ink)}
+.learn{background:#fff3c2;border:2.5px solid var(--ink)}
+.feed div{background:var(--paper);border:1.5px solid #0b0b0b33}
+.end h1{font:800 clamp(36px,9vw,52px)/1 var(--fd)}
+.podium div{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}.podium b{font-family:var(--fd)}
+.tiles div{background:var(--paper);border:2.5px solid var(--ink)}.tiles b{font-family:var(--fd)}
+.medal{background:var(--sun);border:2.5px solid var(--ink)}
+.missed>.qw{font-family:var(--fd)}
+@media(max-width:900px){.panel{border:3px solid var(--ink)!important;border-bottom:0!important;box-shadow:0 -4px 0 #0b0b0b22!important}}
