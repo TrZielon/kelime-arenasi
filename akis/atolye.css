@@ -1,0 +1,125 @@
+/* Okuma Kampı · dört soru tipi · Akış dili: her tip kendi renginde (Dedektif mor, Paraphrase pembe, İz Sürücü turkuaz, Aile turuncu) */
+:root{--ink:#0b0b0b;--paper:#fffaf0;--lime:#c6f36b;--sun:#ffd23f;--bad:#ff5a5a;--blue:#3b6cff;--c:#8b5cf6;
+  --fd:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--fr:"Source Serif 4",Georgia,serif;
+  /* oyun kodunun kullandığı adlar */--p:#0b0b0b;--p-ink:#fff;--ok:#2fa84f;--ok-soft:#e3f8c4;--bad-soft:#ffe1dc;--acc:#ffd23f;--acc-tx:#8a5a00;--acc-soft:#fff3c2;--soft:#f1ece0;--line:#0b0b0b33;--line2:#0b0b0b55;--card:#fff;--card2:#fffaf0;--mut:#0b0b0b99;--ink2:#0b0b0bcc}
+body:has(.ftab[data-tab="det"].on){--c:#8b5cf6}body:has(.ftab[data-tab="par"].on){--c:#ff8fab}body:has(.ftab[data-tab="iz"].on){--c:#14b8a6}body:has(.ftab[data-tab="fam"].on){--c:#ffb547}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--c);color:var(--ink);font:500 16px/1.45 var(--fb);-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .3s}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{color:inherit;text-decoration:none}
+svg{width:20px;height:20px;flex:none}
+[hidden]{display:none!important}.ka-foot,.t-sw,.aiw-ban,.ka-gate{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+@keyframes kaShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes kaRise{from{opacity:0;transform:translateY(10px)}}
+@keyframes kaStamp{from{transform:scale(1.6) rotate(-10deg);opacity:0}}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;max-width:860px;margin:0 auto}
+.lx{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.stk{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:12px;background:#fff;border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);font:800 13px var(--fb);transform:rotate(var(--r,-2deg))}
+.ttl{background:var(--sun)}
+.wrap{max-width:860px;margin:0 auto;padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+/* sekmeler: dört büyük çıkartma */
+.ftabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.ftabs{grid-template-columns:repeat(4,1fr)}}
+.ftab{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:18px;background:#ffffffb3;border:3px solid var(--ink);font:800 15px/1.15 var(--fd)}
+.ftab i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff;border:2.5px solid var(--ink)}
+.ftab.on{background:#fff;box-shadow:0 4px 0 var(--ink);transform:rotate(-1deg)}.ftab.on i{background:var(--ink);color:#fff}
+.ftab:active{transform:translateY(3px)}
+.why{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:#ffffffcc;border:2.5px solid var(--ink);font-size:14px;line-height:1.5}
+.why b{font-family:var(--fd)}
+#wsrc{margin-top:14px}#wsrc .wsrc{margin:0}
+.pane{margin-top:14px}
+/* oyun kartı */
+.card,.box{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink)}
+.box{padding:20px 18px}
+.eyebrow{font:800 12px var(--fb);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.mut{opacity:.65}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:9px;border:2px solid var(--ink);font:800 12.5px var(--fb);background:var(--sun)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:15px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#fff;font:800 15px var(--fb);cursor:pointer;color:var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:none}.btn-p{background:var(--lime)}.btn-ghost{background:#fff}.btn-sm{min-height:38px;padding:0 12px;font-size:13.5px;border-width:2.5px;box-shadow:0 3px 0 var(--ink)}
+.btn svg{width:18px;height:18px}
+.steps{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.steps span{font:800 12px var(--fb);padding:5px 10px;border-radius:999px;border:2px solid #0b0b0b33;opacity:.6}
+.steps span.on{background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}.steps span.ok{background:var(--lime);border-color:var(--ink);opacity:1}
+.task{font:700 15.5px var(--fb);margin:12px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts.one{grid-template-columns:1fr}
+.opts button,.chip{border-radius:16px;padding:12px 14px;text-align:left;font:700 15.5px var(--fb);background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
+.opts button:active:not(:disabled),.chip:active{transform:translateY(4px);box-shadow:none}
+.opts button.ok{background:var(--lime)}.opts button.no{background:var(--bad);color:#fff;animation:kaShake .45s}
+.opts button:disabled:not(.ok):not(.no){opacity:.5}
+.opts button small{display:block;font-size:12px;opacity:.7;font-weight:600;margin-top:2px}
+.rep{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--paper);border:2.5px solid var(--ink);font-size:15px;line-height:1.55;animation:kaRise .4s}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:6px;margin-top:14px;justify-content:center}
+.dots i{width:26px;height:10px;border-radius:6px;border:2px solid var(--ink);background:#fff}.dots i.d{background:var(--lime)}.dots i.x{background:var(--bad)}.dots i.c{background:var(--sun)}
+.stars{display:inline-flex;gap:2px;vertical-align:-3px}.stars svg{width:18px;height:18px;color:#0b0b0b33}.stars svg.on{color:#e8a317}
+.stamp{position:absolute;right:16px;top:14px;padding:6px 12px;border-radius:12px;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:var(--lime);font:800 16px var(--fd);letter-spacing:.04em;transform:rotate(-8deg);animation:kaStamp .4s cubic-bezier(.2,1.6,.4,1)}
+.stamp.bad{background:var(--bad);color:#fff}
+/* Dedektif */
+.csent{font:400 clamp(20px,5.5vw,25px)/1.6 var(--fr);margin:14px 0 6px}
+.cw{border-radius:6px;padding:0 2px;transition:background .2s}.clue-on .cw{cursor:pointer}.clue-on .cw:hover{background:#0b0b0b0f}
+.cw.clue{background:#ddd0ff;box-shadow:0 2px 0 var(--ink)}
+.cw.clue::after{content:attr(data-k);font:800 10px var(--fb);letter-spacing:.04em;text-transform:uppercase;vertical-align:super;margin-left:3px}
+.cw.no{animation:kaShake .45s;background:#ffe1dc}
+.myst{font-style:italic;border-bottom:3px dotted var(--ink);padding:0 3px;background:var(--sun);border-radius:4px}
+.myst small{font:800 10px var(--fb);font-style:normal;letter-spacing:.04em;text-transform:uppercase;vertical-align:super;margin-left:3px}
+.myst.real{font-style:normal;background:var(--lime);border-bottom-style:solid;animation:kaStamp .5s}
+.lens{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lens .slot{width:34px;height:34px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;opacity:.5}
+.lens .slot.got{border-style:solid;background:var(--c);opacity:1;animation:kaStamp .4s}
+.lens .slot svg{width:17px;height:17px}
+.ctypes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ctypes div{border-radius:12px;padding:8px 10px;background:#fff;border:2px solid #0b0b0b33;font-size:12.5px;opacity:.7}
+.ctypes div b{display:block;font:800 13.5px var(--fd)}
+.ctypes div.on{border-color:var(--ink);background:var(--sun);opacity:1}
+.rank{display:grid;place-items:center;text-align:center;padding:28px 18px}
+.rank .badge{width:96px;height:96px;border-radius:30px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;animation:kaStamp .6s;transform:rotate(-4deg)}
+.rank .badge svg{width:52px;height:52px}
+.rank h2{margin:16px 0 4px;font:800 32px var(--fd);letter-spacing:-.02em}
+.mini{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.mini span{border:2px solid var(--ink);border-radius:10px;padding:5px 10px;font:800 13px var(--fb);background:var(--paper)}
+/* Paraphrase + İz Sürücü */
+.psg{font:400 17.5px/1.85 var(--fr);background:var(--paper);border:2.5px solid #0b0b0b22;border-radius:16px;padding:14px 16px}
+.psg .sn{border-radius:6px;transition:background .3s}.tapsent .sn{cursor:pointer}.tapsent .sn:hover{background:#0b0b0b0d}
+.sn.ev{background:#e3f8c4;box-shadow:0 0 0 2px var(--ink)}.sn.wrong{background:#ffe1dc;animation:kaShake .45s}
+.sn mark,.stmt mark{background:var(--sun);color:inherit;border-radius:4px;padding:0 2px}
+.stmt{font:600 clamp(18px,5vw,22px)/1.5 var(--fr);padding:14px 16px;border-radius:16px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);margin:12px 0;transform:rotate(-.5deg)}
+.tfn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tfn button{text-align:center}.tfn button small{display:block}
+.pairs{display:grid;gap:8px;margin-top:10px}
+.pairs div{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;gap:6px;font-size:14.5px;animation:kaRise .4s backwards}
+.pairs span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-weight:700}
+.pairs i{font-style:normal;text-align:center;font-weight:800}
+.pairs div.trap span{background:#ffe1dc}
+.izwrap{position:relative}
+.iz .tk{border-radius:5px;padding:0 1px;cursor:pointer;transition:background .2s}.iz .tk:hover{background:#0b0b0b0f}
+.iz .tk.pro{background:var(--sun);font-weight:800;padding:1px 5px;box-shadow:0 0 0 3px var(--ink);animation:proP 1.6s ease-in-out infinite}
+@keyframes proP{50%{box-shadow:0 0 0 6px #0b0b0b33}}
+.iz .tk.done{background:#fff3c2;font-weight:700}.iz .tk.ref{background:var(--lime);box-shadow:0 2px 0 var(--ink)}.iz .tk.wrong{background:#ffe1dc;animation:kaShake .45s}
+.arrow{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.arrow path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw .8s forwards}
+.arrow circle{fill:var(--ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.izq{display:flex;gap:10px;align-items:center;margin:12px 0;font:700 15px var(--fb)}
+.izq .pw{font:800 22px var(--fd);padding:2px 10px;border-radius:10px;background:var(--sun);border:2.5px solid var(--ink)}
+.ptypes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ptypes span{font:800 12px var(--fb);padding:4px 9px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+/* Aile */
+.tree{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 16px}
+.leaf2{border-radius:16px;padding:12px 10px;text-align:center;border:2.5px dashed var(--ink);min-height:86px;display:grid;align-content:center;gap:4px;background:#ffffff80}
+.leaf2 small{font:800 11.5px var(--fb);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.leaf2 b{font:800 18px var(--fd);opacity:.5}
+.leaf2.got{border-style:solid;background:var(--lime);box-shadow:0 3px 0 var(--ink);animation:kaStamp .5s}.leaf2.got b{opacity:1}
+.leaf2 b u{text-decoration:none;border-bottom:3px solid var(--ink)}
+.root{display:flex;justify-content:center;margin-bottom:6px}
+.root span{font:800 26px var(--fd);padding:4px 16px;border-radius:14px;background:var(--ink);color:#fff;transform:rotate(-1.5deg)}
+.fsent{font:400 clamp(20px,5.5vw,24px)/1.55 var(--fr);margin:8px 0 14px}
+.fsent .gap{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);text-align:center;font-weight:600}
+.fsent .gap.ok{background:var(--lime);border-radius:6px;animation:kaStamp .45s}
+.fsent .sig{background:var(--sun);border-radius:5px;padding:0 3px;box-shadow:0 2px 0 var(--ink)}
+.sufx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-size:12.5px}
+.sufx div{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:8px 10px}.sufx b{display:block;font:800 13px var(--fd)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.ctypes,.sufx{grid-template-columns:1fr 1fr}.tree{grid-template-columns:1fr 1fr}.tfn{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.why{cursor:pointer;align-items:center}.why.open{align-items:flex-start}
+.why:not(.open) div{display:none}.why:not(.open)::after{content:"Bu alıştırma neden işe yarar? ▾";font-weight:800}
+.why svg{flex:none}
