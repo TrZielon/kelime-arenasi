@@ -61,6 +61,28 @@ function limited(ip, perMin, perDay) {
 }
 const ipOf = req => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
 
+
+// Günlük ücretsiz hak: Upstash Redis bağlıysa sunucuda sayılır (cihaz başına 10, IP başına 150).
+// Ortam değişkenleri Vercel → Storage → Upstash bağlanınca kendiliğinden eklenir. Yoksa ya da hata verirse sınır uygulanmaz.
+const FREE_PER_DEVICE = 10, FREE_PER_IP = 150;
+const RURL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const RTOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+async function quota(dev, ip) {
+  if (!RURL || !RTOK) return { ok: true, left: null };
+  const day = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye günü
+  const kd = 'q:d:' + day + ':' + dev, ki = 'q:i:' + day + ':' + ip;
+  try {
+    const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 2500);
+    const r = await fetch(RURL.replace(/\/$/, '') + '/pipeline', { method: 'POST', headers: { authorization: 'Bearer ' + RTOK, 'content-type': 'application/json' },
+      body: JSON.stringify([['INCR', kd], ['EXPIRE', kd, 172800], ['INCR', ki], ['EXPIRE', ki, 172800]]), signal: ac.signal });
+    clearTimeout(tm);
+    const j = await r.json();
+    const nd = Number(j && j[0] && j[0].result), ni = Number(j && j[2] && j[2].result);
+    if (!Number.isFinite(nd) || !Number.isFinite(ni)) return { ok: true, left: null };
+    return { ok: nd <= FREE_PER_DEVICE && ni <= FREE_PER_IP, left: Math.max(0, FREE_PER_DEVICE - nd) };
+  } catch (e) { return { ok: true, left: null }; }
+}
+
 // Vercel fonksiyonu 60 sn'de kesilir; tarayıcı (özellikle Safari) bağlantıyı "Load failed" diye düşürür.
 // Bu yüzden toplam süreyi 50 sn'de tutuyoruz ve süre kalmadıysa yeni deneme başlatmıyoruz.
 const BUDGET_MS = 50000;
@@ -115,6 +137,10 @@ export default async function handler(req, res) {
   if (!key) return send(res, 500, { error: 'server_config' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'local';
   if (limited(ip, 40, 400)) return send(res, 429, { error: 'rate' });
+  const dev = String(req.headers['x-ka-dev'] || '').replace(/[^\w-]/g, '').slice(0, 64) || 'ip-' + ip;
+  const q = await quota(dev, ip);
+  if (!q.ok) return send(res, 429, { error: 'quota' });
+  if (q.left !== null) res.setHeader('x-ka-left', String(q.left));
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }

@@ -1,5 +1,5 @@
 /* Pharos · çevrimdışı çalışma (service worker) */
-const V='ka-v102';
+const V='ka-v103';
 const CORE=['/akis/','/akis/kamp/','/akis/sinav/','/akis/sozluk/','/akis/oyunlar/','/akis/dinle/','/akis/dergi/','/akis/akis.css','/akis/ortak-akis.css','/akis/eski-taban.css','/akis/alt.js','/gizlilik.html','/offline.html','/favicon.svg','/favicon-96.png','/icon-192.png','/icon-512.png','/manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -206,7 +206,7 @@ KA.addUnknown=(en,tr,extra)=>{
 };
 
 /* ---------- Yapay zekâ ---------- */
-const SRV={busy:'Yapay zekâ şu an yoğun, biraz sonra tekrar dene.',server_config:'Sunucuda API anahtarı tanımlı değil.',rate:'Çok fazla istek gönderildi, biraz bekle.',upstream:'Yapay zekâ servisine şu an ulaşılamadı.',prompt:'İstek geçersiz.',origin:'Bu adres sunucuda izinli değil.',image:'Fotoğraf gönderilemedi (çok büyük ya da desteklenmeyen biçim).'};
+const SRV={quota:'Bugünkü ücretsiz deneme hakların bitti. Kendi yapay zekânı bağlarsan sınırsız devam edersin.',busy:'Yapay zekâ şu an yoğun, biraz sonra tekrar dene.',server_config:'Sunucuda API anahtarı tanımlı değil.',rate:'Çok fazla istek gönderildi, biraz bekle.',upstream:'Yapay zekâ servisine şu an ulaşılamadı.',prompt:'İstek geçersiz.',origin:'Bu adres sunucuda izinli değil.',image:'Fotoğraf gönderilemedi (çok büyük ya da desteklenmeyen biçim).'};
 const gate={n:0,q:[],max:3};
 const gIn=()=>gate.n<gate.max?(gate.n++,Promise.resolve()):new Promise(r=>gate.q.push(r));
 const gOut=()=>{const r=gate.q.shift();if(r)r();else gate.n--};
@@ -218,8 +218,9 @@ KA.ai=async(prompt,o={})=>{
   await gIn();
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),o.ms||62000);
   try{
-    const r=await netRetry(()=>fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{},o.search?{search:true}:{})),signal:ac.signal}),ac);
+    const r=await netRetry(()=>fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json','x-ka-dev':(KA.uid?KA.uid():'')},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{},o.search?{search:true}:{})),signal:ac.signal}),ac);
     if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(SRV[j.error]?SRV[j.error]+(j.detail?' ['+String(j.detail).slice(0,140)+']':''):(j.detail||('Sunucu hatası '+r.status)))}
+    {const lf=r.headers.get('x-ka-left');if(lf!=null&&KA.aiSync)KA.aiSync(+lf)}
     const j=await r.json();if(o.search&&j.ground)KA.grounding({groundingMetadata:j.ground},o);return String(j.text||'');
   }catch(e){if(e.name==='AbortError')throw new Error('Zaman aşımı, tekrar dene.');if(isNet(e))throw new Error('Bağlantı koptu. İnternetini kontrol edip tekrar dene.');throw e}
   finally{clearTimeout(tm);gOut()}
@@ -693,6 +694,7 @@ const quota=()=>{let o=rd(QK);if(!o||o.d!==today())o={d:today(),n:0};return o};
 const conf=()=>{const c=rd(K);return c&&c.key?c:null};
 KA.aiConf=conf;
 KA.aiLeft=()=>Math.max(0,LIM-quota().n);
+KA.aiSync=left=>{if(!(left>=0))return;const Q=quota();Q.n=Math.max(Q.n,LIM-left-1);wr(QK,Q)};
 KA.aiLimit=LIM;
 /* ---------- Sağlayıcılar: ücretsiz ve ücretli yapay zekâ servisleri ----------
    kind: 'gemini' (Google'ın kendi API'si), 'anthropic' (Claude), yoksa OpenAI uyumlu (/chat/completions).
@@ -867,7 +869,7 @@ KA.ai=async(p,o={})=>{
   }
   const Q=quota();
   if(Q.n>=LIM){KA.aiWizard('limit');throw new Error('Bugünkü ücretsiz deneme hakların bitti. Kendi yapay zekânı bağlarsan sınırsız devam edersin.')}
-  const r=await base(p,o);
+  let r;try{r=await base(p,o)}catch(e){if(/ücretsiz deneme hakların bitti/.test(e.message||'')){const Qx=quota();Qx.n=LIM;wr(QK,Qx);chip();KA.aiWizard('limit')}throw e}
   const Q2=quota();Q2.n++;wr(QK,Q2);chip();
   const left=LIM-Q2.n;
   if(left===3)KA.toast&&KA.toast('3 deneme hakkın kaldı. Kendi yapay zekânı bağlarsan sınırsız olur.');
