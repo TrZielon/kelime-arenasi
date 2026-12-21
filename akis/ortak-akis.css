@@ -20,3 +20,37 @@
 .ka-modal-box .btn:active{transform:translateY(4px);box-shadow:none}
 .ka-modal-box .btn-p,.ka-modal-box .btn-acc{background:#c6f36b}
 .ka-modal-box .btn-bad{background:#ff5a5a;color:#fff}
+/* kelimeye dokun → anlam paneli */
+.tk{cursor:pointer;border-radius:5px;transition:background .12s}
+.tk:hover{background:#ffd23f66}.tk.sel{background:#ffd23f;box-shadow:inset 0 -3px 0 #0b0b0b}
+.ka-lex{position:fixed;z-index:95;width:min(360px,calc(100vw - 24px));background:#fff;color:#0b0b0b;border:3px solid #0b0b0b;border-radius:22px;box-shadow:0 6px 0 #0b0b0b;padding:18px 18px 16px;font:500 15px/1.4 "Figtree",system-ui,sans-serif;animation:akUp .25s cubic-bezier(.2,.9,.2,1)}
+.ka-lex-w{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:34px}
+.ka-lex-w b{font:800 26px/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.ka-lex-w .mut,.ka-lex .mut{opacity:.6}
+.ka-lex-tr{margin-top:8px;display:inline-block;padding:4px 10px;border-radius:10px;background:#c6f36b;border:2.5px solid #0b0b0b;font:800 16px "Figtree",sans-serif;transform:rotate(-1deg)}
+.ka-lex-syn{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ka-lex-syn .lbl{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-right:2px}
+.ka-lex-syn button{border:2px solid #0b0b0b;background:#fff;border-radius:999px;padding:3px 10px;font:700 13px "Figtree",sans-serif;cursor:pointer}
+.ka-lex-mo{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}.ka-lex-mo span{font-size:12px;background:#fffaf0;border:1.5px solid #0b0b0b33;border-radius:8px;padding:3px 8px}
+.ka-lex-act{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.ka-lex-act .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:13px;border:2.5px solid #0b0b0b;box-shadow:0 3px 0 #0b0b0b;background:#fff;color:#0b0b0b;font:800 13px "Figtree",sans-serif;cursor:pointer}
+.ka-lex-act .btn svg{width:16px;height:16px}.ka-lex-act .btn-p{background:#c6f36b}.ka-lex-act .btn-acc{background:#ffd23f}.ka-lex-act .btn:disabled{opacity:.5;box-shadow:none}
+.ka-lex .ka-icon-btn{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.ka-lex .ka-icon-btn svg{width:18px;height:18px}
+@media(max-width:640px){.ka-lex{left:0!important;right:0;top:auto!important;bottom:0;width:100%;border-radius:24px 24px 0 0;border-bottom:0;box-shadow:none;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+.ka-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid #0002;border-top-color:currentColor;animation:akSpin .8s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes akSpin{to{transform:rotate(360deg)}}
+/* kelime kaynağı: örnek set / kendi kelimelerim */
+.wsrc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-radius:20px;background:#ffffffd9;color:#0b0b0b;border:3px solid #0b0b0b;margin:0 0 16px;font:500 14px/1.4 "Figtree",sans-serif}
+.wsrc-seg{display:flex;padding:3px;border-radius:14px;background:#0b0b0b0f;border:2.5px solid #0b0b0b}
+.wsrc-seg button{border:0;background:transparent;font:800 13.5px "Figtree",sans-serif;color:#0b0b0b99;padding:8px 12px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:38px}
+.wsrc-seg button.on{background:#0b0b0b;color:#fff}
+.wsrc-sel{font:700 14px "Figtree",sans-serif;color:#0b0b0b;background:#fff;border:2.5px solid #0b0b0b;border-radius:12px;padding:8px 10px;max-width:230px}
+.wsrc-go{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:13px;border:2.5px solid #0b0b0b;box-shadow:0 3px 0 #0b0b0b;background:#c6f36b;font:800 14px "Figtree",sans-serif;cursor:pointer}
+.wsrc-go svg{width:15px;height:15px}.wsrc-go:disabled{opacity:.6}
+.wsrc-tx{flex:1 1 220px;min-width:0;font-size:13px;opacity:.8}
+.wsrc-tx a{font-weight:800;text-decoration:underline}
+.wsrc-err{color:#d12d2d;font-weight:700}
+.wsrc-ch{display:flex;flex-wrap:wrap;gap:5px}.wsrc-ch span{font-size:12px;font-weight:800;background:#ffd23f;border:2px solid #0b0b0b;border-radius:999px;padding:2px 9px}
+.wsrc-spin{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:akSpin .8s linear infinite;margin-right:4px}
+@media(max-width:560px){.wsrc-sel{flex:1;max-width:none}.wsrc-go{flex:1 1 100%;justify-content:center}}
