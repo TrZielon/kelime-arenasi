@@ -53,7 +53,7 @@ const MODES=[
   ['Fener','light','Paragrafı oku, özetle, feneri yak.']
 ];
 const MIN=[6,5,5,7,8,7,10];
-const openMode=i=>`/index.html#m=${i}`;
+const openMode=i=>`/ders.html?m=${i}`;
 
 /* ---------- yardımcılar ---------- */
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
