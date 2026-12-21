@@ -27,7 +27,7 @@ const pool=()=>cur?cur.items.filter(x=>x.en&&x.tr):[];
 
 /* BUEPT okuma taktikleri (Pharos'un kendi içeriği) */
 const TIPS=[
-  ['Çeldirici tuzağı','Şıkta metindeki kelimenin aynısı geçiyorsa dikkat: BUEPT çoğu zaman doğru cevabı başka kelimelerle (paraphrase) yazar, aynı kelimeyi taşıyan şık genellikle tuzaktır.'],
+  ['Çeldirici tuzağı','Şıkta metindeki kelimenin aynısı geçiyorsa dikkat: sınav çoğu zaman doğru cevabı başka kelimelerle (paraphrase) yazar, aynı kelimeyi taşıyan şık genellikle tuzaktır.'],
   ['Önce soru, sonra metin','Paragrafı okumadan önce soruyu oku. Ne aradığını bilerek okumak süreni ciddi kısaltır.'],
   ['"However" kapıdır','However, but, yet, in contrast gibi bağlaçlardan sonra gelen cümle yazarın asıl fikrini taşır. Ana fikir sorularında oraya bak.'],
   ['Zamir avı','it, they, this gibi sözcüklerin neyi gösterdiğini sorduklarında cevap neredeyse her zaman hemen önceki cümlededir.'],
@@ -63,10 +63,11 @@ function cardHtml(c,id){
       <div class="stk s-date">${TRD[new Date().getDay()]}</div>
       <h1>${h<12?'Günaydın.':h<18?'Selam.':'İyi akşamlar.'}<br><span>Bugün biraz<br>kaydıralım mı?</span></h1>
       <div class="intro-row">
-        ${ex!=null&&ex>=0?`<button class="stk s-exam" data-exam><b>${ex}</b><span>gün<br>BUEPT'e</span></button>`:`<button class="stk s-exam" data-exam><span>Sınav<br>tarihin?</span></button>`}
+        ${ex!=null&&ex>=0?`<button class="stk s-exam" data-exam><b>${ex}</b><span>gün<br>sınava</span></button>`:`<button class="stk s-exam" data-exam><span>Sınav<br>tarihin?</span></button>`}
         <div class="stk s-streak">${ic('flame')}<b>${st}</b><span>gün seri</span></div>
       </div>
       <div class="goal"><div class="goal-t"><span>Günlük hedef</span><b>${Math.min(20,d.kelime||0)}/20 XP</b></div><div class="goal-b"><i style="width:${g*100}%"></i></div></div>
+      ${(()=>{try{if((JSON.parse(localStorage.getItem('ka_seviye'))||[]).length)return ''}catch(e){}return `<a class="miss lv" href="/akis/seviye/"><b>Seviyeni ölç</b><span>Dinleme, okuma ve yazma · 45 dakika · sonunda sana özel öneriler</span></a>`})()}
       ${(()=>{const m=missingOf(cur);return m.tr+m.s+m.g?`<button class="miss" data-prep><b>Listen yarım kalmış</b><span>${[m.tr&&m.tr+' anlam',m.s&&m.s+' cümle',m.g&&m.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik · Tamamla</span></button>`:''})()}
       <div class="lhwrap">${LH}</div>
       <div class="swipe">${ic('up')}<span>Yukarı kaydır, ilk kart geliyor</span></div></div></section>`}
@@ -94,7 +95,7 @@ function cardHtml(c,id){
       <div class="lab">Okuma · 1 dakika</div><article class="para">${esc(c.g.text)}</article>
       <div class="pq"><b>Bu paragrafın ana fikri ne?</b><span>Kafanda cevapla, sonra kontrol et.</span></div>
       <button class="pill dark" data-reveal>Ana fikri göster</button><div class="ana" data-ana hidden><p>${esc(c.g.ana||'')}</p><div class="acts"><button class="pill no" data-self="0">Kaçırdım</button><button class="pill yes" data-self="1">Yakaladım</button></div></div></div></section>`;
-  if(c.k==='tip')return `<section class="card c-tip" data-id="${id}"><div class="in"><div class="stk s-tag">BUEPT TAKTİĞİ</div><h2 class="mid">${esc(c.t[0])}</h2><p class="tipx">${esc(c.t[1])}</p><div class="swipe">${ic('up')}<span>Kaydır, devam</span></div></div></section>`;
+  if(c.k==='tip')return `<section class="card c-tip" data-id="${id}"><div class="in"><div class="stk s-tag">SINAV TAKTİĞİ</div><h2 class="mid">${esc(c.t[0])}</h2><p class="tipx">${esc(c.t[1])}</p><div class="swipe">${ic('up')}<span>Kaydır, devam</span></div></div></section>`;
   if(c.k==='storm')return `<section class="card c-storm" data-id="${id}"><div class="in"><div class="stk s-tag">FIRTINA UYARISI</div><h2 class="mid">${c.w.length} kelime seni zorluyor</h2>
       <div class="chips">${c.w.map((w,i)=>`<span class="stk s-word" style="--r:${(i%2?2:-2)+(i%3)}deg">${esc(w.en)}</span>`).join('')}</div>
       <p class="tipx">Bunları üç canla, karışık sorularla bir kez çöz. 3 dakika sürer.</p><a class="pill yes" href="/ders.html?m=4">Fırtınaya gir ${ic('arrow')}</a></div></section>`;
@@ -161,7 +162,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))re
 
 /* ---------- üst çubuk, sayfalar, yan paneller ---------- */
 const ST=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fener'];
-const SEC=[['/akis/kamp/','Okuma Kampı','7 BUEPT soru tipi'],['/akis/sinav/','Sınav','Deneme oluştur ya da PDF sınavını çöz'],['/akis/dergi/','Dergi','Gündem ve araştırma yazıları'],['/akis/dinle/','Dinle & Konuş','Dikte, ders salonu, konuşma koçu'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/akis/oyunlar/','Oyun Salonu','Hikâyeli ve hızlı oyunlar']];
+const SEC=[['/akis/seviye/','Seviye testi','Dinleme, okuma, yazma · 45 dk'],['/akis/kamp/','Okuma Kampı','7 okuma soru tipi'],['/akis/sinav/','Sınav','Deneme oluştur ya da PDF sınavını çöz'],['/akis/dergi/','Dergi','Gündem ve araştırma yazıları'],['/akis/dinle/','Dinle & Konuş','Dikte, ders salonu, konuşma koçu'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/akis/oyunlar/','Oyun Salonu','Hikâyeli ve hızlı oyunlar']];
 function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():null;
   $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg" alt="" width="34" height="34"></a>
   <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button><button data-tab="bolum">Bölümler</button></nav>
@@ -175,6 +176,7 @@ function openSheet(k){const s=$('#sheet');let h='';
     h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Sen</div><h2>Hesap ve ayarlar</h2><div class="set">
       <button id="kaAcc" class="row" data-close-after><i>${ic('user')}</i><span><b>Hesabım</b><small>Google ile giriş · ilerlemen bütün cihazlarında aynı kalır</small></span></button>
       <button class="row" data-ai><i>${ic('spark')}</i><span><b>Yapay zekâ</b><small>${ai!=null?'Bugün '+ai+' ücretsiz hakkın kaldı · ':''}kendi bağlantını ekle</small></span></button>
+      <a class="row" href="/akis/seviye/"><i>${ic('bolt')}</i><span><b>Seviye testi</b><small>${(()=>{try{const h=JSON.parse(localStorage.getItem('ka_seviye'))||[];return h[0]?'Son sonuç: %'+h[0].total+' · '+h[0].lvl:'Dinleme, okuma, yazma · 45 dk'}catch(e){return ''}})()}</small></span></a>
       <button class="row" data-exam><i>${ic('cal')}</i><span><b>Sınav tarihi</b><small>${ex!=null&&ex>=0?ex+' gün kaldı':'Henüz eklenmedi'}</small></span></button>
       <button class="row" data-pwa><i>${ic('phone')}</i><span><b>Telefonuna ekle</b><small>Uygulama gibi tam ekran açılır</small></span></button>
     </div>${cur?`<div class="lab" style="margin-top:18px">Etkin liste · ${esc(cur.name)}</div><div class="set">
@@ -203,7 +205,7 @@ function motor(){if(MW)return MW;MW=new Promise((ok,no)=>{const f=document.creat
   document.body.appendChild(f)});return MW}
 const E=(m,n)=>m[n];
 function missingOf(p){const cov=new Set((p.groups||[]).filter(g=>g.text).flatMap(g=>g.w||[]));return {tr:p.items.filter(x=>!x.tr).length,s:p.items.filter(x=>x.tr&&!x.s).length,g:p.items.filter(x=>x.tr&&!cov.has(x.en)).length}}
-async function sample(b){b.disabled=true;b.textContent='Yükleniyor…';try{const w=await motor();const p=E(w,'mkPack')('def','BUEPT Akademik Örnek Liste',E(w,'parse')(E(w,'DEF')));KA.savePack(p,true);KA.activeId('def');location.reload()}catch(e){b.disabled=false;b.textContent='Tekrar dene';KA.toast&&KA.toast('Liste yüklenemedi, internetini kontrol edip tekrar dene.')}}
+async function sample(b){b.disabled=true;b.textContent='Yükleniyor…';try{const w=await motor();const p=E(w,'mkPack')('def','Akademik Örnek Liste',E(w,'parse')(E(w,'DEF')));KA.savePack(p,true);KA.activeId('def');location.reload()}catch(e){b.disabled=false;b.textContent='Tekrar dene';KA.toast&&KA.toast('Liste yüklenemedi, internetini kontrol edip tekrar dene.')}}
 function newSheet(){const s=$('#sheet');motor().catch(()=>{});
   s.innerHTML=`<div class="sh nw" role="dialog" aria-label="Yeni liste"><button class="x" data-close aria-label="Kapat">${ic('x')}</button><div class="lab">Yeni kelime listesi</div><h2>Kelimelerini getir</h2>
    <input class="fld" id="pn" placeholder="Liste adı · ör. Hafta 3 okuma" maxlength="60">

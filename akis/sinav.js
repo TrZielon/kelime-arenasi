@@ -85,7 +85,7 @@ async function generate(){
   const tp=OPT.topic==='rnd'?shuf(Object.keys(TOPIC_EN))[0]:OPT.topic,sec=SEC[OPT.sec];
   const idea=shuf(TOPIC_POOL[tp])[0];const WS=OPT.pk?pickWords(OPT.pk,14):[];
   const steps=['Konu ve metin planı','Metin yazılıyor','Sorular yazılıyor','Kontrol ediliyor'];let si=0;
-  const draw=(err)=>{$('#main').innerHTML=`<div class="gen in"><span class="stk">${esc(sec.n)} · ${esc(TOPICS.find(t=>t[0]===tp)[1])}</span><h1>${err?'Sınav oluşturulamadı.':'Sınavın yazılıyor…'}</h1><p>${err?esc(err):'Gerçek BUEPT denemelerindeki yapıya göre yeni bir metin ve sorular hazırlanıyor.'}</p>${err?`<div class="row"><button class="pill yes" data-a="gen">Tekrar dene</button><button class="pill" data-a="lib">Sınavlara dön</button></div>`:`<ol class="steps">${steps.map((s,i)=>`<li class="${i<si?'ok':i===si?'on':''}"><i>${i<si?'✓':i===si?'<span class="ka-spin"></span>':i+1}</i>${s}</li>`).join('')}</ol>`}</div>`};
+  const draw=(err)=>{$('#main').innerHTML=`<div class="gen in"><span class="stk">${esc(sec.n)} · ${esc(TOPICS.find(t=>t[0]===tp)[1])}</span><h1>${err?'Sınav oluşturulamadı.':'Sınavın yazılıyor…'}</h1><p>${err?esc(err):'Gerçek yeterlik sınavlarındaki yapıya göre yeni bir metin ve sorular hazırlanıyor.'}</p>${err?`<div class="row"><button class="pill yes" data-a="gen">Tekrar dene</button><button class="pill" data-a="lib">Sınavlara dön</button></div>`:`<ol class="steps">${steps.map((s,i)=>`<li class="${i<si?'ok':i===si?'on':''}"><i>${i<si?'✓':i===si?'<span class="ka-spin"></span>':i+1}</i>${s}</li>`).join('')}</ol>`}</div>`};
   draw();si=1;draw();
   let T=null,err='';
   for(let k=0;k<2&&!T;k++){
@@ -181,7 +181,7 @@ function qHtml(q){
 function keyText(q){if(q.type==='mc')return LET[q.a]+') '+q.o[q.a];if(q.type==='multi')return q.a.map(i=>LET[i]).join(' ve ');if(q.type==='short')return q.a[0];if(q.type==='box')return q.a.map((w,i)=>`(${i+1}) ${w}`).join(', ');if(q.type==='match')return q.a.map((v,k)=>['I','II','III','IV'][k]+'-'+LET[v]).join(', ');return ''}
 function draw(){
   const n=EX.qs.length,R=EX.res;document.body.className='ex';topbar();
-  $('#main').innerHTML=`${R?`<section class="score in"><div class="sc"><b>%${R.pct}</b><span>${R.ok}/${n} doğru · ${mm(EX.elapsed)}</span></div><p>${R.pct>=60?'BUEPT eşiğinin üstünde. Böyle devam.':'Yanlışlarının açıklamalarını oku, kanıt cümlesine metinde bak.'}</p><div class="kinds">${kindStats(R)}</div></section>`:''}
+  $('#main').innerHTML=`${R?`<section class="score in"><div class="sc"><b>%${R.pct}</b><span>${R.ok}/${n} doğru · ${mm(EX.elapsed)}</span></div><p>${R.pct>=60?'Geçme çizgisinin üstünde. Böyle devam.':'Yanlışlarının açıklamalarını oku, kanıt cümlesine metinde bak.'}</p><div class="kinds">${kindStats(R)}</div></section>`:''}
   <div class="seg" role="tablist"><button class="${TAB==='t'?'on':''}" data-tab="t">Metin</button><button class="${TAB==='q'?'on':''}" data-tab="q">Sorular <span id="cnt2">${EX.qs.filter(q=>answered(q)).length}/${n}</span></button></div>
   <div class="exgrid" data-tab="${TAB}"><article class="pane tpane" id="tp">${passHtml()}</article><section class="pane qpane" id="qp"><p class="qhint">${SEC[EX.sec||1].n} · ${EX.limit} dk · kısa ve net cevaplar ver</p>${EX.qs.map(qHtml).join('')}${R?'':`<button class="pill yes big" data-a="finish">Bitir ve puanla</button>`}</section></div>`;
   drawTmr();

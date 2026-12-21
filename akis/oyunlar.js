@@ -54,7 +54,7 @@ const MINI=[
  ['a:iz','İz Sürücü','it, they, this neyi gösteriyor?','/akis/atolye/#iz',['okuma','hiz']],
  ['a:det','Bağlam Dedektifi','Bilmediğin kelimeyi cümleden çöz','/akis/atolye/#det',['kelime','okuma','hiz']],
  ['a:fam','Kelime Ailesi','analyse, analysis, analytical…','/akis/atolye/#fam',['kelime','hiz']],
- ['deneme','Sınav oluştur','Süreli, tam BUEPT reading denemesi','/akis/sinav/',['sinav']],
+ ['deneme','Sınav oluştur','Süreli, tam okuma denemesi','/akis/sinav/',['sinav']],
  ['sinavodasi','Kendi sınavını çöz','PDF sınavını yükle, optik formla puanla','/sinav.html',['sinav']]
 ];
 const CATN=Object.fromEntries(CATS);

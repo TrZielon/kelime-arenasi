@@ -192,3 +192,4 @@ mark{background:var(--sun);color:var(--ink);padding:0 4px;border-radius:6px;box-
   .lnav a em{font:800 12px var(--fd);font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:#ffffff1a}
   .lnav a.ok em{background:var(--lime);color:var(--ink)}
 }
+.miss.lv{background:var(--sun);color:var(--ink);text-decoration:none}.set a.row{text-decoration:none;color:inherit}
