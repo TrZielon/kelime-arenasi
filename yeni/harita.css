@@ -1,0 +1,110 @@
+/* Pharos · Deniz haritası · Fener tasarım sistemi üzerine
+   Harita dili: kâğıt deniz haritası (derinlik eğrileri, enlem-boylam ızgarası, pusula gülü), adalar = duraklar, kıyı = bölümler.
+   Gündüz: açık turkuaz deniz · Gece (19:00-07:00): lacivert deniz, yıldızlar, parlayan fener. */
+body.chartpage{margin:0;height:100vh;height:100dvh;overflow:hidden;--sea:#cfe9e4;--sea2:#b9dfd8;--land:#f3ead7;--land2:#e7d9bb;--hill:#d9c79f;--coast:#0b2e2b;--ink:#0b2e2b;--ct:#8fc9be;--gl:#0b2e2b14}
+body.chartpage.night,[data-mode="dark"] body.chartpage{--sea:#0b2440;--sea2:#0a1f38;--land:#2c3b3a;--land2:#253433;--hill:#33484a;--coast:#9fd6cc;--ink:#e7f5f2;--ct:#1d4a66;--gl:#ffffff10}
+.seabox{position:fixed;inset:0;overflow:auto;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--sea);outline:0}
+.seabox::-webkit-scrollbar{display:none}
+.seabox.grab{cursor:grabbing}
+.chart{display:block;width:max(100vw,160vh);height:auto;user-select:none;-webkit-user-select:none}
+.sea{fill:var(--sea)}
+.wvp{stroke:var(--sea2);stroke-width:2;stroke-linecap:round}
+.seaw{animation:drift 20s linear infinite}
+@keyframes drift{to{transform:translateX(-60px)}}
+.gl{stroke:var(--gl);stroke-width:1.2}
+.gt{font:600 11px var(--fu);fill:var(--ct);letter-spacing:.04em}
+.ct{fill:none;stroke:var(--ct);stroke-width:1.6}.ct0{stroke-dasharray:3 6;opacity:.6}.ct1{opacity:.8}.ct2{stroke-width:2}
+.mainland{fill:var(--land)}
+.coastline{fill:none;stroke:var(--coast);stroke-width:3.5;stroke-linejoin:round}
+.town path{fill:var(--land2);stroke:var(--coast);stroke-width:2.5;stroke-linejoin:round}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:3.5;stroke-linejoin:round}
+.land.small{fill:var(--land)}
+.shoal{fill:#ffffff55;stroke:none}
+body.night .shoal{fill:#ffffff10}
+.hill{fill:var(--hill);opacity:.55}
+/* rota */
+.rt{fill:none;stroke:var(--coast);stroke-width:4;stroke-dasharray:2 14;stroke-linecap:round;opacity:.55}
+.rt.done{stroke:#e5484d;stroke-dasharray:16 10;opacity:1;stroke-width:5}
+/* adalar */
+.isle{cursor:pointer;outline:0;transition:transform .2s}
+.isle .land{transition:fill .2s}
+.isle:hover .land,.isle:focus-visible .land,.isle.sel .land{fill:color-mix(in srgb,var(--c) 18%,var(--land))}
+.isle.sel .land,.isle:focus-visible .land{stroke:var(--c);stroke-width:5}
+.isle.nx .land{stroke:#f5a623;stroke-width:5}
+.tagbg{fill:#fffdf7;stroke:var(--coast);stroke-width:2.5}
+body.night .tagbg{fill:#13283a}
+.tagt{font:900 19px var(--fd);fill:var(--ink)}
+.tagn{font:900 13px var(--fd);fill:#fff;text-anchor:middle}
+.isle.nx .tagbg{stroke:#f5a623;stroke-width:3.5}
+/* kıyı limanları */
+.port{cursor:pointer}
+.pin{fill:#fffdf7;stroke:var(--coast);stroke-width:2.5}
+.port .pini{color:var(--coast)}
+.portt{font:800 14px var(--fd);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--land);stroke-width:5px}
+.port:hover .pin{fill:#f5a623}
+/* gemi, fırtına, fener */
+.shipb{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.cloud{fill:#6b7593;stroke:#0b2e2b;stroke-width:3;stroke-linejoin:round}
+.bolt{fill:none;stroke:#fde047;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:flash 3.2s infinite}
+@keyframes flash{0%,92%,100%{opacity:0}94%,97%{opacity:1}}
+.storm{animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(18px)}}
+.fbeam{transform-box:fill-box;transform-origin:50% 50%;animation:sweep 7s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.star{fill:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.rose .r1{fill:#fffdf7cc;stroke:var(--coast);stroke-width:2.5}.rose .r2{fill:none;stroke:var(--coast);stroke-width:1.5;stroke-dasharray:3 5}
+body.night .rose .r1{fill:#13283acc}
+.rose .rp{fill:#e5484d;stroke:var(--coast);stroke-width:2}.rose .rp2{fill:var(--land2);stroke:var(--coast);stroke-width:1.5}
+.rose .rn{font:900 18px var(--fd);fill:var(--ink);text-anchor:middle}
+.title{font:900 30px var(--fd);fill:var(--ink);opacity:.55;letter-spacing:.02em}
+/* üst çubuk */
+.hud{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px calc(12px);padding-top:calc(12px + env(safe-area-inset-top));pointer-events:none}
+.hud>*{pointer-events:auto}
+.h-l{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:900 18px var(--fd);color:var(--brand)}.logo img{border-radius:9px}
+.h-g{display:flex;flex-direction:column;line-height:1.15;padding-left:10px;border-left:2px solid var(--line)}.h-g b{font:900 15px var(--fd)}.h-g small{font-size:11.5px;color:var(--mut)}
+.h-r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hud .chip{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px)}
+.hud .chip.exam{background:var(--beam)}.hud .chip.streak{background:#fff4e6}
+.chip.sq{width:40px;padding:0;justify-content:center}
+@media(max-width:560px){.h-g{display:none}.h-l{padding:6px 12px 6px 6px}.cl{display:none}.logo span{display:none}}
+/* alt panel: bugünkü seyir / ada kartı */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.sh-in{pointer-events:auto;position:relative;max-width:440px;margin:0 auto;padding:18px 18px 16px;border-radius:26px;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 0 var(--line),0 30px 60px -20px #0b2e2b66;animation:shUp .4s cubic-bezier(.2,.9,.2,1)}
+@keyframes shUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sh-in h2{font-size:24px;margin:6px 0 4px}
+.sh-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px}
+.sh-dots{display:flex;gap:5px}.sh-dots i{width:26px;height:10px;border-radius:99px;background:var(--sub)}.sh-dots i.on{background:var(--beam);box-shadow:0 2px 0 var(--beam-d)}
+.legs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.leg{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;border:2px solid transparent}
+.leg:hover{background:var(--sub)}
+.leg.cur{border-color:var(--beam);background:var(--beam-soft)}
+.lg-n{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--sub);font:900 14px var(--fd);color:var(--brand);flex:none}.lg-n .i{width:18px;height:18px}
+.leg.ok .lg-n{background:var(--ok);color:#fff}.leg.cur .lg-n{background:var(--beam);color:var(--beam-ink)}
+.leg b{display:block;font-weight:700;font-size:14.5px}.leg small{color:var(--mut);font-size:12px}.leg.ok b{color:var(--ok)}
+.btn.w{width:100%}
+.sh-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}.sh-stats b{color:var(--fg);font:900 14px var(--fd)}
+.sh-storm{font:700 12px var(--fu);color:#5b5bd6;background:#ecebff;padding:3px 10px;border-radius:99px}
+body.night .sh-storm,[data-mode="dark"] .sh-storm{background:#24234a;color:#b4b4ff}
+.isle-card{border-color:color-mix(in srgb,var(--c) 50%,var(--line));box-shadow:0 6px 0 color-mix(in srgb,var(--c) 50%,var(--line)),0 30px 60px -20px #0b2e2b66}
+.isle-card .lab{color:var(--c)}.isle-card p{margin:0 0 14px;color:var(--fg2)}
+.sh-row .btn{width:100%}
+.sh-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--mut)}.sh-x:hover{background:var(--sub)}
+@media(min-width:900px){.sheet{left:20px;right:auto;bottom:20px;width:400px;padding:0}.sh-in{margin:0}}
+/* bölümler menüsü */
+.menu{position:fixed;inset:0;z-index:40;background:#0b2e2b66;backdrop-filter:blur(3px);display:flex;justify-content:flex-end}
+.mn-in{position:relative;width:min(340px,88vw);height:100%;overflow:auto;background:var(--card);border-left:2px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:6px;animation:mnIn .3s cubic-bezier(.2,.9,.2,1)}
+@keyframes mnIn{from{transform:translateX(40px);opacity:0}}
+.mn-in nav{display:grid;gap:4px;margin:8px 0 14px}.mn-in nav a{padding:12px 14px;border-radius:14px;font:800 17px var(--fd)}.mn-in nav a:hover{background:var(--sub)}
+.pk{text-align:left;padding:10px 14px;border-radius:12px;font-weight:600}.pk.on{background:var(--brand-soft);color:var(--brand)}
+@media(prefers-reduced-motion:reduce){.chartpage *{animation:none!important}}
+.menu[hidden],[hidden]{display:none!important}
+@media(min-width:900px){.chart{width:max(125vw,170vh)}}
+@media(max-width:899px){.chart{width:max(100vw,185vh)}#map{padding-bottom:230px;background:var(--sea)}
+.sh-in{padding:14px 16px 14px;border-radius:24px}
+.sh-in h2{font-size:21px}
+.sheet:not(.open) .legs,.sheet:not(.open) .sh-stats{display:none}
+.sh-tog{display:inline-flex!important}}
+.sh-tog{display:none;align-items:center;gap:4px;font:700 12.5px var(--fu);color:var(--brand);margin:-2px 0 10px}
