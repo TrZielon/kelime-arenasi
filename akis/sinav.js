@@ -68,14 +68,14 @@ async function lib(){
    </section>
    <h2 class="hs">Hazır deneme</h2><div class="exl">${READY.map(x=>itemHtml(Object.assign({},x,list.find(y=>y.id===x.id)||{}),1)).join('')}</div>
    ${mine.length?`<h2 class="hs">Oluşturduğun sınavlar</h2><div class="exl">${mine.map(x=>itemHtml(x)).join('')}</div>`:''}
-   <a class="pdf" href="/sinav.html"><b>Elinde PDF ya da kâğıt sınav mı var?</b><span>Yükle, optik formla puanla →</span></a>
+   <a class="pdf" href="/akis/pdf/"><b>Elinde PDF ya da kâğıt sınav mı var?</b><span>Yükle, optik formla puanla →</span></a>
   </div>`;
 }
 function itemHtml(x,ready){const n=Object.keys(x.ans||{}).length,r=x.res;return `<div class="exi" data-open="${x.id}" role="button" tabindex="0"><span class="k">${esc(x.topic||'')} · ${SEC[x.sec||1].n}</span><b>${esc(x.title)}</b><span class="m">${(x.paras||[]).length} paragraf · ${(x.qs||[]).length} soru · ${x.limit||SEC[x.sec||1].lim} dk</span><div class="f">${r?`<span class="stk ${r.pct>=60?'ok':'bad'}">%${r.pct}</span>`:n?`<span class="stk mid">${n} cevap</span>`:'<span class="stk">Başlanmadı</span>'}${ready?'':`<button class="del" data-del="${x.id}" aria-label="Sil">${ic('trash')}</button>`}</div></div>`}
 function topbar(){const R=EX&&EX.res,n=EX?EX.qs.length:0,ans=EX?EX.qs.filter(q=>answered(q)).length:0;
   $('#top').innerHTML=EX?`<button class="lx" data-a="lib" aria-label="Sınavlara dön">${ic('back')}</button><span class="tmr" id="tmr"></span><span class="cnt" id="cnt">${ans}/${n}</span>${R?`<button class="pill sm" data-a="redo">Yeniden çöz</button>`:`<button class="pill ink sm" data-a="finish">Bitir</button>`}`
   :`<a class="lx" href="/akis/" aria-label="Akışa dön">${ic('x')}</a><span class="stk ttl">Sınav</span><span></span>`;
-  $('#sub').innerHTML=EX?'':`<nav class="tabs2"><a class="on" href="/akis/sinav/">Deneme oluştur</a><a href="/sinav.html">PDF sınavını çöz</a></nav>`;
+  $('#sub').innerHTML=EX?'':`<nav class="tabs2"><a class="on" href="/akis/sinav/">Deneme oluştur</a><a href="/akis/pdf/">PDF sınavını çöz</a></nav>`;
 }
 
 /* ---------- Üretim ---------- */

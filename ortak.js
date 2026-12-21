@@ -581,7 +581,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')KA.closeLookup()});
 document.addEventListener('pointerdown',e=>{if(lexEl&&!lexEl.contains(e.target)&&!e.target.closest('.tk'))KA.closeLookup()},true);
 
 /* ---------- Alt bilgi ---------- */
-addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.ka-foot'))return;const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterend','<footer class="ka-foot"><a href="gizlilik.html">Gizlilik politikası</a><span>·</span><span>Pharos</span></footer>')});
+addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.ka-foot'))return;const m=document.querySelector('main');if(m)m.insertAdjacentHTML('afterend','<footer class="ka-foot"><a href="/gizlilik.html">Gizlilik politikası</a><span>·</span><span>Pharos</span></footer>')});
 
 /* ---------- Uygulama: çevrimdışı çalışma ---------- */
 
@@ -1121,7 +1121,7 @@ function drawAcc(){
      <div class="acc-row"><button class="btn btn-ghost" data-acc="out">Çıkış yap</button><button class="btn btn-ghost acc-del" data-acc="del">Hesabımı ve buluttaki verilerimi sil</button></div>`
    :`<ul class="acc-list"><li><b>Telefon değişse de kaybolmaz.</b> Listelerin ve ilerlemen hesabında saklanır.</li><li><b>Bilgisayar ve telefon aynı.</b> Birinde eklediğin kelime diğerinde de olur.</li><li><b>Zorunlu değil.</b> Giriş yapmadan da her şey şimdiki gibi çalışır.</li></ul>
      <button class="acc-g" data-acc="in">${GLOGO}<span>Google ile giriş yap</span></button>
-     <p class="acc-small">Sadece adın, e-posta adresin ve profil fotoğrafın alınır; şifren hiçbir zaman bize ulaşmaz. Bu cihazdaki verilerin hesabınla birleştirilir. <a href="gizlilik.html">Gizlilik politikası</a></p>`}
+     <p class="acc-small">Sadece adın, e-posta adresin ve profil fotoğrafın alınır; şifren hiçbir zaman bize ulaşmaz. Bu cihazdaki verilerin hesabınla birleştirilir. <a href="/gizlilik.html">Gizlilik politikası</a></p>`}
    ${state?`<div class="aiw-msg ${/Eşitleniyor|Siliniyor/.test(state)?'test':/silindi|Çıkış yapıldı/.test(state)?'':'err'}" style="margin-top:12px">${/Eşitleniyor|Siliniyor/.test(state)?'<span class="spin"></span> ':''}${KA.esc(state)}</div>`:''}`;
 }
 document.addEventListener('click',e=>{
@@ -1256,7 +1256,7 @@ const put=()=>{const m=document.getElementById('main')||document.querySelector('
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* Akış kullanan biri eski bir sayfadan yenisi olan bir bölüme giderse yeni tasarımı açar */
 (function(){let AK=false;try{AK=localStorage.getItem('ka_akis')==='1'}catch(e){}if(!AK)return;
-const M={'/':'/akis/','/index.html':'/akis/','/kamp.html':'/akis/kamp/','/sozluk.html':'/akis/sozluk/','/deneme.html':'/akis/sinav/','/oyunlar.html':'/akis/oyunlar/','/atolye.html':'/akis/atolye/','/lab.html':'/akis/oyunlar/'};
+const M={'/':'/akis/','/index.html':'/akis/','/kamp.html':'/akis/kamp/','/sozluk.html':'/akis/sozluk/','/deneme.html':'/akis/sinav/','/oyunlar.html':'/akis/oyunlar/','/atolye.html':'/akis/atolye/','/lab.html':'/akis/oyunlar/','/haber.html':'/akis/dergi/','/dinle.html':'/akis/dinle/','/konus.html':'/akis/konus/','/sinav.html':'/akis/pdf/'};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}
   if(u.origin!==location.origin)return;const to=M[u.pathname];if(!to)return;if(u.pathname==='/lab.html'&&u.hash)return;if((u.pathname==='/'||u.pathname==='/index.html')&&(u.search||u.hash))return;
   e.preventDefault();location.href=to+(u.hash||'')},true);
