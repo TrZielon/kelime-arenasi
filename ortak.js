@@ -56,21 +56,25 @@ if(/^#kamig2?=/.test(location.hash)){
   else clean();
 }
 const KA=window.KA={};
-/* Yeni tasarım denemesi: ?tema=yeni açar, ?tema=eski kapatır; sağ üstteki düğmeyle anında karşılaştırılır */
+/* Tasarım denemeleri: ?tema=gece|defter|kil|grid açar, ?tema=eski kapatır; sağ üstteki seçiciyle anında değiştirilir */
 (function(){try{
-  const q=new URLSearchParams(location.search).get('tema'),L=localStorage;
-  if(q==='yeni'){L.setItem('ka_tema','yeni');L.setItem('ka_tema_seen','1')}else if(q==='eski')L.setItem('ka_tema','eski');
+  const T={gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],eski:['Şu anki tasarım','Değişiklik yok']};
+  let q=new URLSearchParams(location.search).get('tema'),L=localStorage;if(q==='yeni')q='gece';
+  if(q&&T[q]){L.setItem('ka_tema',q);L.setItem('ka_tema_seen','1')}
   if(!L.getItem('ka_tema_seen'))return;
-  const H=document.documentElement;if(L.getItem('ka_tema')==='yeni')H.dataset.tema='yeni';
-  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema-yeni.css?v=1';document.head.appendChild(ln);
+  const H=document.documentElement,set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski')};
+  set(L.getItem('ka_tema')==='yeni'?'gece':L.getItem('ka_tema'));
+  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=2';document.head.appendChild(ln);
   addEventListener('DOMContentLoaded',()=>{
-    const b=document.createElement('button');b.className='yn-sw';b.type='button';
-    const lab=()=>{b.innerHTML='<i></i>'+(H.dataset.tema==='yeni'?'Yeni tasarım açık · kapat':'Eski tasarım · yeniyi aç')};lab();
-    b.onclick=()=>{if(H.dataset.tema==='yeni'){delete H.dataset.tema;L.setItem('ka_tema','eski')}else{H.dataset.tema='yeni';L.setItem('ka_tema','yeni')}lab()};
-    document.body.appendChild(b);
-    document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='yeni')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('yn-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
-    setTimeout(()=>{if(H.dataset.tema!=='yeni'||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('yn-in');io.unobserve(en.target)}}),{threshold:.1});
-      document.querySelectorAll('.ka-wrap .card').forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add('yn-rv');io.observe(c)}})},700);
+    const w=document.createElement('div');w.className='t-sw';
+    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v])=>`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
+    draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);draw();reveal();return}w.classList.toggle('on')});
+    document.addEventListener('click',e=>{if(!w.contains(e.target))w.classList.remove('on')});
+    document.body.appendChild(w);
+    document.addEventListener('pointermove',e=>{if(H.dataset.tema!=='gece')return;const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.classList.add('t-spot');c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+    const reveal=()=>{if(!H.dataset.tema||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('t-in');io.unobserve(en.target)}}),{threshold:.1});
+      document.querySelectorAll('.ka-wrap .card:not(.t-in)').forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add('t-rv');io.observe(c)}})};
+    setTimeout(reveal,700);
   });
 }catch(e){}})();
 const $=KA.$=(s,r)=>(r||document).querySelector(s);
