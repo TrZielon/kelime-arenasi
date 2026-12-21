@@ -89,3 +89,4 @@ button.stk:active{transform:translateY(4px) rotate(var(--r,-2deg));box-shadow:no
 @media(min-width:700px){.sbar{grid-template-columns:1fr auto;align-items:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sbar>*{min-width:0}.sbox input{width:100%}.wrap{overflow-x:clip}
+.top{background:var(--lime);margin-bottom:4px}
