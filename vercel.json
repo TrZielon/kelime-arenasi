@@ -101,5 +101,87 @@
       "source": "/__/firebase/:path*",
       "destination": "https://kelime-arenasi-d15cb.firebaseapp.com/__/firebase/:path*"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/kamp.html",
+      "destination": "/akis/kamp/",
+      "permanent": false
+    },
+    {
+      "source": "/sozluk.html",
+      "destination": "/akis/sozluk/",
+      "permanent": false
+    },
+    {
+      "source": "/deneme.html",
+      "destination": "/akis/sinav/",
+      "permanent": false
+    },
+    {
+      "source": "/oyunlar.html",
+      "destination": "/akis/oyunlar/",
+      "permanent": false
+    },
+    {
+      "source": "/atolye.html",
+      "destination": "/akis/atolye/",
+      "permanent": false
+    },
+    {
+      "source": "/fetih.html",
+      "destination": "/akis/takimada/",
+      "permanent": false
+    },
+    {
+      "source": "/dava.html",
+      "destination": "/akis/dava/",
+      "permanent": false
+    },
+    {
+      "source": "/ari.html",
+      "destination": "/akis/ari/",
+      "permanent": false
+    },
+    {
+      "source": "/ravenwood.html",
+      "destination": "/akis/ravenwood/",
+      "permanent": false
+    },
+    {
+      "source": "/haber.html",
+      "destination": "/akis/dergi/",
+      "permanent": false
+    },
+    {
+      "source": "/dinle.html",
+      "destination": "/akis/dinle/",
+      "permanent": false
+    },
+    {
+      "source": "/konus.html",
+      "destination": "/akis/konus/",
+      "permanent": false
+    },
+    {
+      "source": "/sinav.html",
+      "destination": "/akis/pdf/",
+      "permanent": false
+    },
+    {
+      "source": "/lab.html",
+      "destination": "/akis/lab/",
+      "permanent": false
+    },
+    {
+      "source": "/yeni.html",
+      "destination": "/akis/",
+      "permanent": false
+    },
+    {
+      "source": "/yeni/:path*",
+      "destination": "/akis/",
+      "permanent": false
+    }
   ]
 }

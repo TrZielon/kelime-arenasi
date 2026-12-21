@@ -488,7 +488,7 @@ function drawEnd(){
 }
 document.addEventListener('click',e=>{
   const t=e.target;
-  const m=t.closest("[data-dm]");if(m&&m.dataset.dm==='kon'){location.href='konus.html';return}if(m){if(REC)stopRec();CFG.mode=m.dataset.dm;save();return newSession()}
+  const m=t.closest("[data-dm]");if(m&&m.dataset.dm==='kon'){location.href='/akis/konus/';return}if(m){if(REC)stopRec();CFG.mode=m.dataset.dm;save();document.body.classList.add('dfocus');newSession();setTimeout(()=>{const st=document.querySelector('.lay');st&&st.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
   const u=t.closest('[data-unit]');if(u){CFG.unit=u.dataset.unit;save();return newSession()}
   const r=t.closest('[data-rate]');if(r){CFG.rate=+r.dataset.rate;save();drawTop();return}
   const tp=t.closest('[data-topic]');if(tp){LEC.topic=+tp.dataset.topic;return draw()}

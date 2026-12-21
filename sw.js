@@ -1,6 +1,6 @@
 /* Pharos · çevrimdışı çalışma (service worker) */
-const V='ka-v101';
-const CORE=['./','index.html','haber.html','fetih.html','sinav.html','sozluk.html','dinle.html','oyunlar.html','atolye.html','dava.html','ari.html','ravenwood.html','deneme.html','kamp.html','konus.html','lab.html','gizlilik.html','offline.html','ortak.css?v=52','ortak.js?v=52','favicon.svg','favicon-96.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+const V='ka-v102';
+const CORE=['/akis/','/akis/kamp/','/akis/sinav/','/akis/sozluk/','/akis/oyunlar/','/akis/dinle/','/akis/dergi/','/akis/akis.css','/akis/ortak-akis.css','/akis/eski-taban.css','/akis/alt.js','/gizlilik.html','/offline.html','/favicon.svg','/favicon-96.png','/icon-192.png','/icon-512.png','/manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -8,7 +8,7 @@ self.addEventListener('fetch',e=>{
   if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname.startsWith('/__/'))return;
   // Sayfalar ve haberler: önce internet, olmazsa kayıtlı kopya
   if(r.mode==='navigate'||u.pathname.endsWith('.json')||u.pathname.endsWith('.html')||u.pathname.endsWith('firebase-config.js')){
-    e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('offline.html'):Response.error()))));
+    e.respondWith(fetch(r).then(res=>{if(res.ok&&!res.redirected){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('offline.html'):Response.error()))));
     return;
   }
   // Stil, kod, ikon, PDF okuyucu: kayıtlı kopyayı hemen ver, arkada güncelle

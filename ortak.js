@@ -1273,3 +1273,24 @@ const walk=n=>{if(n.nodeType===3){if(okT(n)&&RX.test(n.nodeValue))n.nodeValue=fi
   ['placeholder','title','aria-label','alt'].forEach(a=>{const v=n.getAttribute&&n.getAttribute(a);if(v&&RX.test(v))n.setAttribute(a,fix(v))});for(const c of n.childNodes)walk(c)};
 const go=()=>{if(RX.test(document.title))document.title=fix(document.title);walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(okT(m.target)&&RX.test(m.target.nodeValue))m.target.nodeValue=fix(m.target.nodeValue)}else m.addedNodes.forEach(walk)}if(RX.test(document.title))document.title=fix(document.title)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
+/* ---------- erişilebilirlik: yalnız simgeli ses düğmelerine ad ver ---------- */
+(function(){const fix=r=>{(r||document).querySelectorAll&&(r||document).querySelectorAll('button[data-say]:not([aria-label]),button.say:not([aria-label])').forEach(b=>{if(!(b.textContent||'').trim())b.setAttribute('aria-label','Sesli dinle')})};
+const go=()=>{fix();try{new MutationObserver(()=>fix()).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+/* ---------- koyu görünüm: okunmayan yazıyı otomatik düzelt (renkli çıkartmalarda koyu, koyu yüzeyde açık yazı) ---------- */
+(function(){
+const on=()=>document.documentElement.dataset.tema==='koyu';
+const P=c=>{const m=/rgba?\(([^)]+)\)/.exec(c);if(!m)return null;const p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return [p[0],p[1],p[2],p.length>3?p[3]:1]};
+const Lu=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const bgL=el=>{for(let e=el;e&&e!==document.documentElement;e=e.parentElement){const c=P(getComputedStyle(e).backgroundColor);if(c&&c[3]>=.5)return Lu(c)}return .02};
+let q=0;const run=()=>{q=0;if(!on())return;
+  document.querySelectorAll('body *:not(script):not(style):not(svg *)').forEach(el=>{
+    let has=false;for(const n of el.childNodes){if((n.nodeType===3&&n.nodeValue.trim())||n.nodeName==='svg'){has=true;break}}if(!has)return;
+    const cs=getComputedStyle(el);if(cs.display==='none')return;const fc=P(cs.color);if(!fc)return;
+    const b=bgL(el),t=Lu(fc),cr=(Math.max(b,t)+.05)/(Math.min(b,t)+.05);
+    if(cr<3){el.style.setProperty('color',b>.35?'#0b0b0b':'#f3f3f3','important');el.dataset.kx='1'}
+  })};
+const sch=()=>{if(!q)q=setTimeout(()=>requestAnimationFrame(run),120)};
+const go=()=>{sch();try{new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}catch(e){}};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+})();

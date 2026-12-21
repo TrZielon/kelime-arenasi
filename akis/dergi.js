@@ -141,7 +141,7 @@ function reader(a){
   const G={};(a.gloss||[]).forEach(g=>G[g.w]=g);(a.terms||[]).forEach(x=>{G[x.en.toLowerCase()]=G[x.en.toLowerCase()]||{w:x.en.toLowerCase(),tr:x.tr,syn:[]}});
   const body=a.sections.map((s,k)=>`<h2><i>${k+1}</i>${esc(s.h||t.h[k]||'')}</h2>${s.p.map(p=>`<p>${sents(p).map(x=>`<span class="sn" data-s="${si++}">${KA.tokens(x)}</span>`).join('')}</p>`).join('')}`).join('');
   const dn=DONE()[a.id];
-  $('#main').innerHTML=`<article class="reader tp ${a.type}"><a href="#" class="btn btn-ghost btn-sm">${ic('back')}Dergi</a>
+  $('#main').innerHTML=`<div class="rprog" aria-hidden="true"><i id="rpi"></i></div><article class="reader tp ${a.type}"><a href="#" class="btn btn-ghost btn-sm">${ic('back')}Dergi</a>
   <div class="rh"><span class="tbadge"><i></i>${t.n}</span><h1>${esc(a.title)}</h1>${a.dek?`<p class="dek">${esc(a.dek)}</p>`:''}
    <div class="rmeta"><span>${Math.max(2,Math.round(words(a)/170))} dk okuma</span><span>·</span><span>B2-C1</span><span>·</span>${a.searched?`<span class="src">✓ Güncel kaynaklarla yazıldı (${(a.sources||[]).length})</span>`:`<span class="nosrc">Genel bilgiyle yazıldı (web araması yok)</span>`}<span>·</span><span>${new Date(a.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span></div></div>
   <div class="rtools"><button class="btn btn-ghost btn-sm" id="play">${ic('sound')}Dinle</button><button class="btn btn-ghost btn-sm" data-goq>${ic('check')}Sorulara geç</button></div>
@@ -154,6 +154,7 @@ function reader(a){
   <p class="note2" style="margin-top:16px">Yapay zekâ hata yapabilir. <a href="#" data-redo>Yazıyı yeniden yaz</a></p>
   </article>`;
   // Google arama önerileri kendi stiliyle, sayfayı etkilemesin diye ayrı bir kökte
+  const rp=()=>{const i=document.getElementById('rpi'),b=document.getElementById('body');if(!i||!b){removeEventListener('scroll',rp);return}const r=b.getBoundingClientRect(),h=r.height-innerHeight*.6;i.style.width=Math.max(0,Math.min(100,(-r.top+innerHeight*.25)/Math.max(1,h)*100))+'%'};addEventListener('scroll',rp,{passive:true});rp();
   const gs=$('#gsugg');if(gs&&a.sh){try{gs.attachShadow({mode:'open'}).innerHTML=a.sh}catch(e){}}
   // hazır anlamları işaretle
   document.querySelectorAll('#body .tk').forEach(el=>{if(G[el.dataset.w.toLowerCase()])el.classList.add('gl')});

@@ -143,7 +143,7 @@ function result(){
    <span class="stk lvl">${r.lvl}</span>
    <div class="tot"><b>%${r.total}</b><span>toplam · geçme çizgisi %60</span></div>
    <p class="lvt">${esc(LV[r.lvl])}</p>
-   <div class="rss">${sec('Dinleme',r.L,30,'#3b6cff')}${sec('Okuma',r.R,40,'#0b0b0b')}${sec('Yazma',r.W,30,'#2fa84f')}</div>
+   <div class="rss">${sec('Dinleme',r.L,30,'#2f5ce6')}${sec('Okuma',r.R,40,'#0b0b0b')}${sec('Yazma',r.W,30,'#2fa84f')}</div>
    ${W&&!W.est?`<h3 class="mh">Yazma puanın</h3><div class="wsub">${[['Görev',W.gorev],['Düzen',W.duzen],['Kelime',W.kelime],['Dilbilgisi',W.dilbilgisi]].map(([a,b])=>`<div><b>${b}/25</b><span>${a}</span></div>`).join('')}</div>`:''}
    ${W&&(W.guclu||W.gelistir)?`<div class="wfb">${W.guclu?`<p><b>Güçlü yanın:</b> ${esc(W.guclu)}</p>`:''}${W.gelistir?`<p><b>Geliştir:</b> ${esc(W.gelistir)}</p>`:''}${(W.duzelt||[]).length?`<ul>${W.duzelt.map(d=>`<li><s>${esc(d.yanlis)}</s> → <b>${esc(d.dogru)}</b></li>`).join('')}</ul>`:''}</div>`:''}
    <h3 class="mh">Sana önerim</h3><div class="recs">

@@ -75,7 +75,7 @@ function cardHtml(c,id){
       <div class="flip" data-flip><div class="fr"><h2 class="big">${esc(x.en)}</h2>${x.s?`<p class="ctx">${hl(x.s,x.en)}</p>`:''}<span class="hint">Dokun, anlamını gör</span></div>
       <div class="bk"><h2 class="mid">${esc(x.tr)}</h2>${x.st?`<p class="ctx tr">${esc(x.st)}</p>`:''}</div></div>
       <div class="acts" data-acts hidden><button class="pill no" data-rate="0">Bilmiyordum</button><button class="pill yes" data-rate="2">Biliyordum</button></div>
-      <button class="say" data-say="${esc(x.en)}">${ic('sound')}</button></div></section>`;
+      <button class="say" data-say="${esc(x.en)}" aria-label="Sesli dinle">${ic('sound')}</button></div></section>`;
   if(c.k==='mcq'||c.k==='mcq_en'){const en=c.k==='mcq_en';const o=en?shuf([x.en,...distract(x,y=>y.en,3)]):shuf([tr1(x),...distract(x,tr1,3)]);c.o=o;c.a=o.indexOf(en?x.en:tr1(x));
     return `<section class="card ${en?'c-mcqen':'c-mcq'}" data-id="${id}"><div class="in">
       <div class="lab">${en?'Bu anlamın İngilizcesi?':'Bu kelime ne demek?'}</div>
@@ -84,7 +84,7 @@ function cardHtml(c,id){
       <p class="fb" data-fb></p></div></section>`}
   if(c.k==='type')return `<section class="card c-type" data-id="${id}"><div class="in">
       <div class="lab">Yaz · İngilizcesi ne?</div><h2 class="big">${esc(x.tr)}</h2>${x.st?`<p class="ctx tr">${esc(x.st)}</p>`:''}
-      <form class="tw" data-type><input class="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yaz…" aria-label="İngilizcesi"><button class="pill go" type="submit">${ic('arrow')}</button></form>
+      <form class="tw" data-type><input class="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yaz…" aria-label="İngilizcesi"><button class="pill go" type="submit" aria-label="Kontrol et">${ic('arrow')}</button></form>
       <p class="fb" data-fb></p></div></section>`;
   if(c.k==='sig'){const o=shuf([x.st,...x.d.slice(0,2)]);c.o=o;c.a=o.indexOf(x.st);
     return `<section class="card c-sig" data-id="${id}"><div class="in">
@@ -138,6 +138,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='sheet'||e.target.closest('[data-close]')){$('#sheet').hidden=true;return}
   if(e.target.closest('[data-prep]')){runPrep(false);return}
   if(e.target.closest('#kaAcc')){$('#sheet').hidden=true;return}
+  {const g=e.target.closest('[data-gor]');if(g){const k=g.dataset.gor;try{localStorage.setItem('ka_gorunum',k)}catch(x){}const dk=k==='koyu'||(k==='oto'&&matchMedia('(prefers-color-scheme: dark)').matches);if(dk)document.documentElement.dataset.tema='koyu';else delete document.documentElement.dataset.tema;g.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===g));return}}
   if(e.target.closest('[data-ai]')){$('#sheet').hidden=true;KA.aiWizard&&KA.aiWizard('');return}
   if(e.target.closest('[data-pwa]')){$('#sheet').hidden=true;if(window._pwa){window._pwa.prompt();window._pwa=null;return}KA.modal(`<span class="eyebrow">Telefonuna ekle</span><h2 style="margin:6px 0 12px">Uygulama gibi kullan</h2><p><b>iPhone (Safari):</b> Alttaki Paylaş düğmesine dokun, <b>Ana Ekrana Ekle</b>'yi seç.</p><p><b>Android (Chrome):</b> Sağ üstteki ⋮ menüsünden <b>Ana ekrana ekle</b>'yi seç.</p>`);return}
   if(e.target.closest('[data-export]')&&cur){const b=new Blob([JSON.stringify(cur,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(cur.name||'liste').replace(/[^\wçğıöşüÇĞİÖŞÜ -]/g,'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
@@ -174,6 +175,7 @@ function openSheet(k){const s=$('#sheet');let h='';
   else if(k==='ben'){const ai=KA.aiLeft?KA.aiLeft():null,ex=KA.examDays?KA.examDays():null;
     h=`<div class="sh"><button class="x" data-close>${ic('x')}</button><div class="lab">Sen</div><h2>Hesap ve ayarlar</h2><div class="set">
       <button id="kaAcc" class="row" data-close-after><i>${ic('user')}</i><span><b>Hesabım</b><small>Google ile giriş · ilerlemen bütün cihazlarında aynı kalır</small></span></button>
+      <div class="row gorunum"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></i><span><b>Görünüm</b><small>Koyu mod gece gözü yormaz</small></span><span class="gseg" role="group" aria-label="Görünüm">${[['acik','Açık'],['koyu','Koyu'],['oto','Sistem']].map(([k,t])=>`<button type="button" data-gor="${k}" class="${(localStorage.getItem('ka_gorunum')||'acik')===k?'on':''}">${t}</button>`).join('')}</span></div>
       <button class="row" data-ai><i>${ic('spark')}</i><span><b>Yapay zekâ</b><small>${ai!=null?'Bugün '+ai+' ücretsiz hakkın kaldı · ':''}kendi bağlantını ekle</small></span></button>
       <a class="row" href="/akis/seviye/"><i>${ic('bolt')}</i><span><b>Seviye testi</b><small>${(()=>{try{const h=JSON.parse(localStorage.getItem('ka_seviye'))||[];return h[0]?'Son sonuç: %'+h[0].total+' · '+h[0].lvl:'Dinleme, okuma, yazma · 45 dk'}catch(e){return ''}})()}</small></span></a>
       <button class="row" data-exam><i>${ic('cal')}</i><span><b>Sınav tarihi</b><small>${ex!=null&&ex>=0?ex+' gün kaldı':'Henüz eklenmedi'}</small></span></button>

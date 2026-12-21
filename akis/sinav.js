@@ -62,7 +62,7 @@ async function lib(){
     <div class="lab">2 · Konu</div>
     <div class="chips">${TOPICS.map(([k,n])=>`<button class="chip ${OPT.topic===k?'on':''}" data-tp="${k}">${n}</button>`).join('')}</div>
     <div class="lab">3 · Kelimeler</div>
-    <select class="sel" id="dpk">${[['','Rastgele akademik kelimeler'],...myPacks().map(p=>[p.id,'Listemden: '+(p.name||'Listem')+' · '+p.items.length])].map(([v,n])=>`<option value="${esc(v)}" ${OPT.pk===v?'selected':''}>${esc(n)}</option>`).join('')}</select>
+    <select class="sel" id="dpk" aria-label="Kelime listesi">${[['','Rastgele akademik kelimeler'],...myPacks().map(p=>[p.id,'Listemden: '+(p.name||'Listem')+' · '+p.items.length])].map(([v,n])=>`<option value="${esc(v)}" ${OPT.pk===v?'selected':''}>${esc(n)}</option>`).join('')}</select>
     <button class="pill yes big" data-a="gen">Sınavı oluştur ${ic('arrow')}</button>
     <p class="note">Hazırlanması 30-60 saniye sürer.</p>
    </section>

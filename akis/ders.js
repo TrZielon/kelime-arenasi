@@ -77,7 +77,7 @@ function deco(){
     `<div class="dots"></div>`,
     `<div class="lines"></div>`,
     `<div class="rain"></div><div class="surge-w"></div><div class="flash"></div>`,
-    `<svg class="flags" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 4 Q200 24 400 4" fill="none" stroke="#0b0b0b" stroke-width="2"/>${Array.from({length:12},(_,i)=>{const x=i*33+6,y=4+20*Math.sin(Math.PI*(x+12)/400)*.95;return `<path d="M${x} ${y} h24 l-12 22z" fill="${['#ffd23f','#3b6cff','#fff','#ff6b5b','#c6f36b','#0b0b0b'][i%6]}" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>`}).join('')}</svg>`,
+    `<svg class="flags" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 4 Q200 24 400 4" fill="none" stroke="#0b0b0b" stroke-width="2"/>${Array.from({length:12},(_,i)=>{const x=i*33+6,y=4+20*Math.sin(Math.PI*(x+12)/400)*.95;return `<path d="M${x} ${y} h24 l-12 22z" fill="${['#ffd23f','#2f5ce6','#fff','#ff6b5b','#c6f36b','#0b0b0b'][i%6]}" stroke="#0b0b0b" stroke-width="2" stroke-linejoin="round"/>`}).join('')}</svg>`,
     `<div class="beam"></div><div class="stars"></div>`
   ][m];
   document.body.prepend(d);
