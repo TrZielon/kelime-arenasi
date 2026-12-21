@@ -144,7 +144,7 @@ mark{background:var(--sun);color:var(--ink);padding:0 4px;border-radius:6px;box-
 .c-flip .lab{padding-right:56px}
 .c-flip .fr .big{font-size:clamp(48px,14vw,72px)}
 .flip .bk .mid{font-size:38px}
-.c-intro .lhwrap{width:120px;right:22px;bottom:70px}
+.c-intro .ifoot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}.c-intro .ifoot .swipe{margin-top:0}.c-intro .lhwrap{position:static;width:64px;flex:none}@media(min-height:820px){.c-intro .lhwrap{width:84px}}.c-intro .in{overflow-y:auto}
 /* yeni liste */
 .estk{display:grid;gap:10px;margin-top:10px;position:relative;z-index:1;max-width:300px}
 .nw h2{margin-bottom:16px}
@@ -197,3 +197,10 @@ body.has-alt .feed{bottom:calc(72px + env(safe-area-inset-bottom))}
 body.has-alt .card{height:calc(100dvh - 72px - env(safe-area-inset-bottom))}
 body.has-alt .sheet-bg{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(min-width:1100px){body.has-alt .feed{bottom:0}body.has-alt .card{height:100dvh;padding-bottom:96px}body.has-alt .sheet-bg{bottom:0}}
+/* giriş kartı: kısa ekranlarda sığsın */
+.c-intro h1{font-size:clamp(30px,5.8dvh,46px);margin:clamp(8px,2dvh,18px) 0 clamp(10px,2.4dvh,22px)}
+.c-intro .in{overscroll-behavior:contain}
+@media(max-height:720px){.c-intro .intro-row{transform:scale(.88);transform-origin:left center;margin-bottom:-6px}.c-intro .goal{padding-top:10px;padding-bottom:10px}.c-intro .miss{padding-top:10px;padding-bottom:10px}.c-intro .miss span{font-size:13px}}
+.c-intro .miss{padding:11px 14px;margin-top:10px}.c-intro .miss b{font-size:17px}
+.c-intro .miss span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px}
+.c-intro .goal{margin-top:4px}

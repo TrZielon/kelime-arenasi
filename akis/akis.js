@@ -67,10 +67,9 @@ function cardHtml(c,id){
         <div class="stk s-streak">${ic('flame')}<b>${st}</b><span>gün seri</span></div>
       </div>
       <div class="goal"><div class="goal-t"><span>Günlük hedef</span><b>${Math.min(20,d.kelime||0)}/20 XP</b></div><div class="goal-b"><i style="width:${g*100}%"></i></div></div>
-      ${(()=>{try{if((JSON.parse(localStorage.getItem('ka_seviye'))||[]).length)return ''}catch(e){}return `<a class="miss lv" href="/akis/seviye/"><b>Seviyeni ölç</b><span>Dinleme, okuma ve yazma · 45 dakika · sonunda sana özel öneriler</span></a>`})()}
-      ${(()=>{const m=missingOf(cur);return m.tr+m.s+m.g?`<button class="miss" data-prep><b>Listen yarım kalmış</b><span>${[m.tr&&m.tr+' anlam',m.s&&m.s+' cümle',m.g&&m.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik · Tamamla</span></button>`:''})()}
-      <div class="lhwrap">${LH}</div>
-      <div class="swipe">${ic('up')}<span>Yukarı kaydır, ilk kart geliyor</span></div></div></section>`}
+      ${(()=>{try{if((JSON.parse(localStorage.getItem('ka_seviye'))||[]).length)return ''}catch(e){}return `<a class="miss lv" href="/akis/seviye/"><b>Seviyeni ölç →</b><span>Dinleme, okuma, yazma · 45 dk · sana özel öneriler</span></a>`})()}
+      ${(()=>{const m=missingOf(cur);return m.tr+m.s+m.g?`<button class="miss" data-prep><b>Listen yarım kalmış · Tamamla →</b><span>${[m.tr&&m.tr+' anlam',m.s&&m.s+' cümle',m.g&&m.g+' kelimenin paragrafı'].filter(Boolean).join(', ')} eksik</span></button>`:''})()}
+      <div class="ifoot"><div class="swipe">${ic('up')}<span>Yukarı kaydır, ilk kart geliyor</span></div><div class="lhwrap">${LH}</div></div></div></section>`}
   if(c.k==='flip')return `<section class="card c-flip" data-id="${id}"><div class="in">
       <div class="lab">Kelime · biliyor musun?</div>
       <div class="flip" data-flip><div class="fr"><h2 class="big">${esc(x.en)}</h2>${x.s?`<p class="ctx">${hl(x.s,x.en)}</p>`:''}<span class="hint">Dokun, anlamını gör</span></div>
