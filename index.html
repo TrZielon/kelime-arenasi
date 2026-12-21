@@ -24,7 +24,7 @@
 <script>try{var m=localStorage.getItem('ka_pal');document.documentElement.dataset.mode=(m==='derin_akdeniz')?'dark':'light';if(sessionStorage.getItem('ka_gate'))document.documentElement.classList.add('ka-gin')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ortak.css?v=56">
+<link rel="stylesheet" href="ortak.css?v=57">
 <style>
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:30px 32px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%)}
 .hero h1{font-size:clamp(28px,4vw,40px);margin:8px 0 10px}
@@ -203,7 +203,7 @@
 </head>
 <body>
 <main class="ka-wrap" id="main"><div id="home"></div><section id="act" class="act" hidden></section></main>
-<script src="firebase-config.js?v=56"></script><script src="ortak.js?v=56"></script>
+<script src="firebase-config.js?v=57"></script><script src="ortak.js?v=57"></script>
 <script>
 (function(){
 'use strict';
@@ -340,6 +340,7 @@ const MIC={
   para:'<path d="M9 21l1-11h4l1 11M7.5 21h9M10 10V7h4v3M12 4v3M16.5 6.5l3-1.5M16.5 9l3 1"/>'
 };
 const mic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MIC[k]}</svg>`;
+addEventListener('ka-exam',()=>{try{if(mode<0)renderHome()}catch(e){}});
 const MODES=[
   {k:'kart',n:'Liman',d:'Yolculuk burada başlar. Kelimeyi örnek cümlesiyle gör, ne kadar emin olduğunu söyle, fener anlamı aydınlatsın. Bilmediklerin geri döner.',x:15},
   {k:'esle',n:'Pusula',d:'Ortadaki anlamın kelimesini pusuladan seç. Altı yön yanınca pusula döner.',x:20},
@@ -530,7 +531,7 @@ function todayHtml(nx){
   const step=(x,i)=>{const tag=x.attr.startsWith('href')?'a':'button';return `<${tag} class="st ${x.ok?'done':''} ${i===nowI?'now':''}" ${x.attr}><i>${ic(x.ok?'check':x.ic)}</i><span><b>${x.t}</b><small>${x.ok?'Bugün tamamlandı':x.s}</small></span>${i===nowI?`<em>${ic('arrow')}</em>`:''}</${tag}>`};
   const nx2=S[nowI];
   const cta=n===3?`<button class="btn btn-p btn-lg" data-m="${nx}">${ic('play')}Rotaya devam · ${MODES[nx].n}</button>`:nx2.attr.startsWith('href')?`<a class="btn btn-p btn-lg" ${nx2.attr}>${ic('play')}${nx2.k==='okuma'?'Okumaya başla':'Konuşmaya başla'}</a>`:`<button class="btn btn-p btn-lg" ${nx2.attr}>${ic('play')}${r?'Devam et · '+esc(MODES[r.i].n):(d.kelime?'Devam et':'Başla')+' · '+MODES[nx].n}</button>`;
-  return `<p class="hello">${hi}${st?` · ${st} günlük ışık serin var`:''}</p><section class="card today ka-fold"><div class="tx"><span class="eyebrow">Bugünkü rota · ${n} / 3</span><h1>${title}</h1><p class="sub">${sub}</p><div class="steps">${S.map(step).join('')}</div>${cta}</div><div class="vis">${sceneSvg(lit)}</div></section>`;
+  return `<p class="hello">${hi}${st?` · ${st} günlük ışık serin var`:''}</p><section class="card today ka-fold"><div class="tx">${(()=>{const d=KA.examDays&&KA.examDays();return `<div class="t-exam">${d!=null&&d>=0?`<b>${d}</b><span>${d===0?'Sınav bugün, başarılar!':'gün kaldı · sınav'}</span><button class="ed" data-ka-exam>değiştir</button>`:`<button data-ka-exam>+ Sınav tarihini ekle</button>`}</div>`})()}<span class="eyebrow">Bugünkü rota · ${n} / 3</span><h1>${title}</h1><p class="sub">${sub}</p><div class="steps">${S.map(step).join('')}</div>${cta}</div><div class="vis">${sceneSvg(lit)}</div></section>`;
 }
 // başka cihazdan gelen değişiklikler: sayfayı yeniden yüklemeden ana ekranı tazele (çalışma sırasında dokunma)
 KA.onPulled=()=>{if(mode<0&&!BUSY&&!document.querySelector('.ka-modal-bg,.ka-modal')){try{renderHome()}catch(e){}}return true};

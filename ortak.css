@@ -1173,3 +1173,4 @@ html{scroll-padding-top:84px;scroll-padding-bottom:104px}
 .aiw-sel{margin:4px 0 6px;background:var(--p-soft);border-color:transparent}
 .aiw-steps.simple{margin-top:10px}
 @media (max-width:520px){.aiw-paths{grid-template-columns:1fr}}
+body:has(#act:not([hidden])) .aiw-ban{display:none}

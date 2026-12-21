@@ -1,5 +1,5 @@
 /* Pharos · tasarım denemeleri. html[data-tema] ile seçilir: gece · defter · kil · grid. Hiçbiri seçili değilse bu dosya hiçbir şeyi değiştirmez. */
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Press+Start+2P&family=VT323&family=Inter+Tight:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Press+Start+2P&family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter+Tight:wght@500;600;700;800&display=swap");
 html[data-tema]{--ease:cubic-bezier(.22,1,.36,1)}
 
 /* ============ A · GECE VARDİYASI — karanlık cam, akan ışık, imleci izleyen parıltı ============ */
@@ -178,3 +178,80 @@ html[data-tema="okyanus"] .card.t-rv,html[data-tema="cam"] .card.t-rv{opacity:0;
 .t-sw .t-m{max-height:70vh;overflow:auto}
 .t-m .t-h{padding:8px 11px 4px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7f9d99}
 html[data-tema="piksel"] .ka-links a,html[data-tema="piksel"] .ka-chip{font-size:16px;padding-left:8px;padding-right:8px}
+
+/* =====================================================================
+   R: ROTA (önerilen) · genel yapı Rota, okuma yüzeyleri Okuma Masası
+   Kaynak: Duolingo ana sekme yenilemesi (yumuşak köşeli ayrık kartlar),
+   Magic UI blur-fade girişleri, Matter/Readwise okuma tipografisi
+   ===================================================================== */
+html[data-tema="rota"]{--rsans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--rread:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;--hl:#fde68a}
+html[data-tema="rota"][data-mode="light"]{--bg:#f3f6f5;--line:#e1e9e7;--soft:#edf3f2}
+html[data-tema="rota"] :is(h1,h2,h3,.sec-h,.ka-brand),html[data-tema="rota"] .t-sans{font-family:var(--rsans)!important;font-weight:800;letter-spacing:-.03em}
+html[data-tema="rota"] .t-read{font-family:var(--rread)!important;letter-spacing:0}
+html[data-tema="rota"] :is(.para,.psg,.abody,.passage,.pp,.case,.ins,.sc p,.mod .bb,.doc,.stmt,.csent,.fsent){font-family:var(--rread)!important;line-height:1.75}
+html[data-tema="rota"] :is(.para,.psg,.abody,.pp){max-width:68ch}
+/* kartlar ve yüzeyler */
+html[data-tema="rota"] .card{border-radius:24px;border:1px solid var(--line);box-shadow:0 1px 0 #0000000a,0 10px 28px -18px #0f1f1d40}
+html[data-tema="rota"][data-mode="dark"] .card{box-shadow:0 1px 0 #0006,0 12px 30px -18px #000}
+html[data-tema="rota"] .eyebrow{font-weight:800;letter-spacing:.09em}
+/* düğmeler: basılabilir, kalın */
+html[data-tema="rota"] .btn{border-radius:16px;font-weight:800;min-height:46px}
+html[data-tema="rota"] .btn-lg{min-height:54px;border-radius:18px;font-size:16px}
+html[data-tema="rota"] .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--d)}
+/* şıklar: Duolingo karo */
+html[data-tema="rota"] .opt{border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);min-height:60px;font-size:16.5px;transition:transform .1s,box-shadow .1s,border-color .15s,background .15s}
+html[data-tema="rota"] .opt:hover:not(:disabled){border-color:var(--line2);background:var(--card)}
+html[data-tema="rota"] .opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+html[data-tema="rota"] .opt kbd{border-radius:10px;background:none;box-shadow:inset 0 0 0 2px var(--line);width:30px;height:30px;flex-basis:30px}
+html[data-tema="rota"] body .opt.ok{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 45%,transparent)}
+html[data-tema="rota"] body .opt.no{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 40%,transparent);animation:rShake .35s}
+html[data-tema="rota"] .opt.ok kbd,html[data-tema="rota"] .opt.no kbd{box-shadow:none}
+@keyframes rShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* geri bildirim şeridi */
+html[data-tema="rota"] .fbar{border-radius:20px;padding:18px;animation:rUp .35s cubic-bezier(.2,.9,.2,1)}
+html[data-tema="rota"] .fbar .msg b{font-size:19px;font-weight:800}
+@keyframes rUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* mod üst çubuğu: kalın ilerleme */
+html[data-tema="rota"] .actbar .pbar{height:14px;border-radius:99px;background:var(--line)}
+html[data-tema="rota"] .actbar .pbar i{border-radius:99px;background:linear-gradient(90deg,var(--p2),var(--p));box-shadow:inset 0 -3px 0 #0002}
+html[data-tema="rota"] .actbar .t{font-weight:800}
+/* girişler: bulanıktan netleşme (Magic UI blur-fade) */
+html[data-tema="rota"] main>section>.card,html[data-tema="rota"] #home>*{animation:rIn .5s cubic-bezier(.2,.8,.2,1) both}
+html[data-tema="rota"] #home>*:nth-child(2){animation-delay:.05s}html[data-tema="rota"] #home>*:nth-child(3){animation-delay:.1s}html[data-tema="rota"] #home>*:nth-child(4){animation-delay:.15s}html[data-tema="rota"] #home>*:nth-child(n+5){animation-delay:.2s}
+@keyframes rIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* ana sayfa: bugünkü rota = deniz yeşili kahraman kart, sınav geri sayımı */
+html[data-tema="rota"] .today{border:0;color:#fff;background:linear-gradient(155deg,#0f766e 0%,#0b5a54 62%,#083f3b 100%);box-shadow:0 22px 44px -24px #0b5a54cc;position:relative}
+html[data-tema="rota"][data-mode="dark"] .today{background:linear-gradient(155deg,#0e5f58,#083f3b 60%,#052b28)}
+html[data-tema="rota"] .today .eyebrow{color:#99f6e4}
+html[data-tema="rota"] .today h1{color:#fff}
+html[data-tema="rota"] .today .sub{color:#ccfbf1}
+html[data-tema="rota"] .today .st{background:#ffffff14;color:#fff;border-radius:16px}
+html[data-tema="rota"] .today .st:hover{background:#ffffff22}
+html[data-tema="rota"] .today .st i{background:#ffffff22;color:#fff;border-radius:12px}
+html[data-tema="rota"] .today .st small{color:#a7f3d0}
+html[data-tema="rota"] .today .st.done i{background:var(--acc);color:#241600}
+html[data-tema="rota"] .today .st.done b{color:#a7f3d0;text-decoration-color:#a7f3d088}
+html[data-tema="rota"] .today .btn-p{--d:#b45309;background:var(--acc);color:#241600}
+html[data-tema="rota"] .today .btn-ghost{background:#ffffff1a;color:#fff;--d:#0003}
+html[data-tema="rota"] .today .scene{border-radius:20px;box-shadow:0 0 0 1px #ffffff22}
+.t-exam{display:none}
+html[data-tema="rota"] .t-exam{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+html[data-tema="rota"] .t-exam b{font:800 56px/1 var(--rsans);letter-spacing:-.05em}
+html[data-tema="rota"] .t-exam span{font-weight:700;color:#ccfbf1}
+html[data-tema="rota"] .t-exam button{border:0;background:#ffffff1f;color:#fff;font-weight:800;font-size:13px;padding:7px 12px;border-radius:99px}
+html[data-tema="rota"] .t-exam button:hover{background:#ffffff33}
+html[data-tema="rota"] .t-exam .ed{font-size:12px;padding:4px 9px;background:none;color:#99f6e4;text-decoration:underline}
+/* rota yolu (Liman…Fener) düğümleri */
+html[data-tema="rota"] .groups .pill{font-weight:800}
+/* çipler */
+html[data-tema="rota"] .pill{border-radius:99px;font-weight:800}
+/* girdiler */
+html[data-tema="rota"] :is(.input,.textarea,.select){border-width:2px;border-radius:16px}
+/* alt menü */
+html[data-tema="rota"] .ka-tabbar{border-radius:24px}
+/* okuma yüzeyleri: kâğıt hissi + işaret */
+html[data-tema="rota"] :is(.psg,.pp,.para) mark,html[data-tema="rota"] :is(.psg,.pp,.para) .hl{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit}
+@media(min-width:900px){html[data-tema="rota"] .t-exam b{font-size:72px}}
+@media(prefers-reduced-motion:reduce){html[data-tema="rota"] *{animation:none!important}}
+body:has(#act:not([hidden])) .t-sw{display:none}
+@media(max-width:899px){html[data-tema="rota"] .today .scene{height:118px}}

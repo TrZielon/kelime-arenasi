@@ -59,7 +59,7 @@ if(/^#kamig2?=/.test(location.hash)){
 const KA=window.KA={};
 /* Tasarım denemeleri: ?tema=gece|defter|kil|grid açar, ?tema=eski kapatır; sağ üstteki seçiciyle anında değiştirilir */
 (function(){try{
-  const T={gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],okyanus:['Okyanus 3B','Yeni · gerçek zamanlı 3B dalgalar'],cam:['Sıvı Cam','Yeni · ışığı büken cam paneller'],piksel:['Piksel Fener','Yeni · 8-bit oyun dünyası'],eski:['Şu anki tasarım','Değişiklik yok']};
+  const T={rota:['Rota','Önerilen · oyunsu yapı, kitap gibi okuma'],gece:['Gece Vardiyası','Karanlık cam, akan ışık'],defter:['Seyir Defteri','Kâğıt, mürekkep, harita ızgarası'],kil:['Kil Liman','Yumuşak 3B, yuvarlak, oyunsu'],grid:['Kampüs Grid','Konsept dışı · kalın çizgi, canlı renk'],okyanus:['Okyanus 3B','Yeni · gerçek zamanlı 3B dalgalar'],cam:['Sıvı Cam','Yeni · ışığı büken cam paneller'],piksel:['Piksel Fener','Yeni · 8-bit oyun dünyası'],eski:['Şu anki tasarım','Değişiklik yok']};
   let q=new URLSearchParams(location.search).get('tema'),L=localStorage;if(q==='yeni')q='gece';
   if(q&&T[q]){L.setItem('ka_tema',q);L.setItem('ka_tema_seen','1')}
   if(!L.getItem('ka_tema_seen'))return;
@@ -74,10 +74,10 @@ const KA=window.KA={};
       fx=VANTA.WAVES({el:d,mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,color:0x0a3d4d,shininess:42,waveHeight:16,waveSpeed:.55,zoom:.82})}).catch(()=>{})};
   const set=t=>{if(t&&t!=='eski')H.dataset.tema=t;else delete H.dataset.tema;L.setItem('ka_tema',t||'eski');bg(t)};
   set(L.getItem('ka_tema')==='yeni'?'gece':L.getItem('ka_tema'));
-  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=3';document.head.appendChild(ln);
+  const ln=document.createElement('link');ln.rel='stylesheet';ln.href='tema.css?v=4';document.head.appendChild(ln);
   addEventListener('DOMContentLoaded',()=>{
     const w=document.createElement('div');w.className='t-sw';
-    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v],i)=>(i===0?'<div class="t-h">İlk dört</div>':i===4?'<div class="t-h">Yeni üç</div>':i===7?'<div class="t-h">Karşılaştır</div>':'')+`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
+    const draw=()=>{const cur=H.dataset.tema||'eski';w.innerHTML=`<button type="button"><i></i>Tasarım: ${T[cur][0]} ▾</button><div class="t-m">${Object.entries(T).map(([k,v],i)=>({rota:'<div class="t-h">Önerilen</div>',gece:'<div class="t-h">Önceki denemeler</div>',eski:'<div class="t-h">Karşılaştır</div>'}[k]||'')+`<button type="button" data-t="${k}" class="${k===cur?'on':''}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>`};
     bg(H.dataset.tema);draw();w.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){set(b.dataset.t);draw();reveal();return}w.classList.toggle('on')});
     document.addEventListener('click',e=>{if(!w.contains(e.target))w.classList.remove('on')});
     document.body.appendChild(w);
@@ -85,6 +85,17 @@ const KA=window.KA={};
     const reveal=()=>{if(!H.dataset.tema||!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('t-in');io.unobserve(en.target)}}),{threshold:.1});
       document.querySelectorAll('.ka-wrap .card:not(.t-in)').forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add('t-rv');io.observe(c)}})};
     setTimeout(reveal,700);
+    /* Rota: başlıklar düz yazı tipine, okuma metinleri kitap yazı tipine (sayfaların kendi Fraunces kullanımları otomatik sınıflanır) */
+    const fq=new Set();let fr=0;
+    const fcls=el=>{if(!el||el.nodeType!==1||el.classList.contains('t-sans')||el.classList.contains('t-read'))return;const cs=getComputedStyle(el);if(!/Fraunces/i.test(cs.fontFamily))return;
+      const tx=(el.textContent||'').trim(),fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
+      const head=/^(H[1-6]|B|STRONG|BUTTON|LABEL|SUMMARY|LEGEND)$/.test(el.tagName)||fw>=650||(tx.length<70&&fs>=22)||(tx.length<40&&!/[.!?]$/.test(tx));
+      el.classList.add(head?'t-sans':'t-read')};
+    const fscan=r=>{fcls(r);if(r.querySelectorAll)r.querySelectorAll('*').forEach(fcls)};
+    const fflush=()=>{fr=0;if(H.dataset.tema!=='rota'){fq.clear();return}fq.forEach(fscan);fq.clear()};
+    new MutationObserver(ms=>{if(H.dataset.tema!=='rota')return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fq.add(n)}));if(!fr)fr=requestAnimationFrame(fflush)}).observe(document.body,{childList:true,subtree:true});
+    const fall=()=>{if(H.dataset.tema==='rota'){fq.add(document.body);fflush()}};fall();
+    w.addEventListener('click',()=>setTimeout(fall,30));
   });
 }catch(e){}})();
 const $=KA.$=(s,r)=>(r||document).querySelector(s);
@@ -382,6 +393,12 @@ KA.moreMenu=btn=>{
   document.body.appendChild(d);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect();d.style.top=(r.bottom+8)+'px';d.style.right=Math.max(8,innerWidth-r.right)+'px';
 };
+/* ---------- Sınav tarihi (geri sayım) ---------- */
+KA.exam=v=>{if(v!==undefined){if(v)S.set('ka_exam',v);else S.del('ka_exam');dispatchEvent(new Event('ka-exam'))}return S.raw('ka_exam','')};
+KA.examDays=()=>{const v=KA.exam();if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;const d=Math.ceil((new Date(v+'T09:00:00')-Date.now())/864e5);return d};
+KA.examModal=()=>{const {el,close}=KA.modal(`<span class="eyebrow">Sınav tarihin</span><h2 style="margin:6px 0 6px">Ne zaman sınava giriyorsun?</h2><p class="mut" style="margin:0 0 14px">Ana sayfada kaç gün kaldığını gösteririm. İstediğin zaman değiştirebilirsin.</p><input type="date" class="input" id="exd" value="${KA.exam()}"><div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px">${KA.exam()?'<button class="btn btn-ghost" id="exx">Kaldır</button>':''}<button class="btn btn-p" id="exo">Kaydet</button></div>`);
+  el.querySelector('#exo').onclick=()=>{const v=el.querySelector('#exd').value;if(v){KA.exam(v);close()}};const x=el.querySelector('#exx');if(x)x.onclick=()=>{KA.exam('');close()}};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ka-exam]'))KA.examModal()});
 /* ---------- Bölüm bul: tüm sayfalar, oyunlar ve eski adları ---------- */
 const FIND=[
 ['Ana sayfa','kelime listesi liste ekle yükle günün rotası liman pusula dürbün seyir defteri fırtına sinyal fener','Listelerin ve günlük rota','index.html'],
