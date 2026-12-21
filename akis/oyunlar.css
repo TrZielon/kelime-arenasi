@@ -26,3 +26,4 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 .btn:active{transform:translateY(4px);box-shadow:none}.btn-p{background:var(--lime)}.btn-ghost{background:#fff}.btn-sm{min-height:38px;padding:0 12px;font-size:13.5px;border-width:2.5px;box-shadow:0 3px 0 var(--ink)}
 .btn svg{width:18px;height:18px}
 .tag{display:inline-flex;padding:3px 9px;border-radius:9px;border:2px solid var(--ink);font:800 12.5px var(--fb);background:var(--sun)}
+.bar{background:#2b2250}

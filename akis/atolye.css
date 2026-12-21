@@ -123,3 +123,4 @@ svg{width:20px;height:20px;flex:none}
 .why{cursor:pointer;align-items:center}.why.open{align-items:flex-start}
 .why:not(.open) div{display:none}.why:not(.open)::after{content:"Bu alıştırma neden işe yarar? ▾";font-weight:800}
 .why svg{flex:none}
+.bar{background:var(--c)}

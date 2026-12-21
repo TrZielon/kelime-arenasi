@@ -54,3 +54,4 @@ svg{flex:none}
 @keyframes sk{to{background-position:-200% 0}}
 .tk{cursor:pointer;border-radius:5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bar{background:var(--c);box-shadow:0 1px 0 #0b0b0b14}

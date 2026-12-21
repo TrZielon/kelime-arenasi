@@ -1192,7 +1192,7 @@ function bar(host,cfg){
     const chips=c&&c.words?c.words.slice(0,10).map(w=>`<span>${esc(w)}</span>`).join('')+(c.words.length>10?`<span>+${c.words.length-10}</span>`:''):'';
     host.innerHTML=`<div class="wsrc ${st.busy?'busy':''}">
      <div class="wsrc-seg" role="group" aria-label="Kelime kaynağı"><button data-ws="demo" class="${v==='demo'?'on':''}">Örnek set</button><button data-ws="mine" class="${v!=='demo'?'on':''}">Kendi kelimelerim</button></div>
-     ${v==='demo'?`<div class="wsrc-tx">${ps.length?`Hazır örneklerle oynuyorsun. Kendi listenle oynamak için <b>Kendi kelimelerim</b>'e dokun.`:`Kendi kelimelerinle oynamak için önce <a href="index.html">ana sayfadan bir liste oluştur</a> (en az ${cfg.min||cfg.need} kelime).`}</div>`:
+     ${v==='demo'?`<div class="wsrc-tx">${ps.length?`Hazır örneklerle oynuyorsun. Kendi listenle oynamak için <b>Kendi kelimelerim</b>'e dokun.`:`Kendi kelimelerinle oynamak için önce <a href="/akis/">Akış'ta bir liste oluştur</a> (en az ${cfg.min||cfg.need} kelime).`}</div>`:
      `<select class="wsrc-sel" aria-label="Liste seç">${ps.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.name)} · ${p.items.length}</option>`).join('')}</select>
       ${cfg.instant?`<div class="wsrc-tx">${st.err?`<span class="wsrc-err">${esc(st.err)}</span>`:`Bu listedeki kelimelerinle oynuyorsun.`}</div>`:`
       <button class="btn btn-p btn-sm wsrc-go" ${st.busy?'disabled':''}>${st.busy?'<i class="wsrc-spin"></i>Hazırlanıyor…':(c?KA.ic('reset')+'Yeni kelimelerle üret':KA.ic('play')+'Kelimelerimle hazırla')}</button>
