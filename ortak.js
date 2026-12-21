@@ -59,6 +59,8 @@ if(/^#kamig2?=/.test(location.hash)){
 const KA=window.KA={};
 /* Yeni tasarım (önizleme): /yeni/ ziyaret edilince bütün bölümler yeni tasarım diliyle açılır; /?yeni=0 kapatır */
 (function(){try{const L=localStorage,q=new URLSearchParams(location.search).get('yeni');
+  /* önizleme kapatıldı: eski bayrağı temizle, hiçbir sayfayı yönlendirme ya da değiştirme */
+  if(q!=='1'){L.removeItem('ka_yeni');return}
   if(q==='0')L.removeItem('ka_yeni');if(q==='1')L.setItem('ka_yeni','1');
   if(/^\/yeni(\/|\.html)?/.test(location.pathname)){L.setItem('ka_yeni','1');return}
   if(/^\/ders\.html/.test(location.pathname))return;
