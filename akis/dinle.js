@@ -90,7 +90,7 @@ function drawTop(){
 }
 function drawSide(){
   const s=SES;const acc=s&&s.i?Math.round(s.ok/Math.max(1,s.i-(s.state==='ask'?0:0))*100):0;
-  const tip=CFG.mode==='nums'?'<b>İpucu:</b> BUEPT not almada en çok kaybettiren yer sayılar ve isimlerdir. Rakamla yazabilirsin: 15, 1984, 7:45, $12.99.':CFG.mode==='pairs'?'<b>İpucu:</b> Önce iki kelimeyi ayrı ayrı dinle, sonra soruya geç. Farkı duyamıyorsan hızı 0.75× yap.':CFG.mode==='speak'?'<b>İpucu:</b> Önce doğrusunu dinle, sonra mikrofona bas ve net, normal hızda söyle. Puan, telefonun seni hangi kelime olarak duyduğuna göre hesaplanır.':'<b>İpucu:</b> Takıldığında “Yavaş” düğmesiyle tekrar dinle. İpucu harf sayısını ve ilk harfi gösterir. Enter ile kontrol edip sonrakine geçebilirsin.';
+  const tip=CFG.mode==='nums'?'<b>İpucu:</b> Sınavda not almada en çok kaybettiren yer sayılar ve isimlerdir. Rakamla yazabilirsin: 15, 1984, 7:45, $12.99.':CFG.mode==='pairs'?'<b>İpucu:</b> Önce iki kelimeyi ayrı ayrı dinle, sonra soruya geç. Farkı duyamıyorsan hızı 0.75× yap.':CFG.mode==='speak'?'<b>İpucu:</b> Önce doğrusunu dinle, sonra mikrofona bas ve net, normal hızda söyle. Puan, telefonun seni hangi kelime olarak duyduğuna göre hesaplanır.':'<b>İpucu:</b> Takıldığında “Yavaş” düğmesiyle tekrar dinle. İpucu harf sayısını ve ilk harfi gösterir. Enter ile kontrol edip sonrakine geçebilirsin.';
   $('#side').innerHTML=`<h3>Bu tur</h3><div class="stats"><div class="stat"><b>${s?s.ok:0}/${s?s.list.length:0}</b><span>Doğru</span></div><div class="stat"><b>${s?s.streak:0}</b><span>Seri</span></div><div class="stat"><b>${s&&s.i?Math.round(s.ok/s.i*100):0}%</b><span>Başarı</span></div></div>
   <h3>Tekrar çalışılacaklar</h3><div class="miss">${s&&s.miss.length?s.miss.map(m=>`<div>${esc(m.en)} <span>${esc(m.why||'')}</span><button class="say2" data-say="${esc(m.say||m.en)}" aria-label="Dinle">${ic('sound')}</button></div>`).join(''):'<p class="mut" style="margin:0;font-size:13.5px">Hata yaptığın kelimeler burada toplanır.</p>'}</div>
   <div class="tips">${tip}</div>`;
@@ -382,7 +382,7 @@ function drawLec(){
 function stepsHTML(n,v){return `<div class="steps">${[v?'İzle ve not al':'Dinle ve not al','Soruları cevapla','Sonuç ve metin'].map((t,i)=>`<span class="${i<n?'done':i===n?'on':''}"><b>${i+1}</b>${t}</span>`).join('')}</div>`}
 function lecSetup(){
   const H=lecHist(),cv=LEC.fmt==='conv',W=cv?'Sohbet':'Ders';
-  $('#stage').innerHTML=(cv?`<span class="eyebrow">Kampüs sohbeti · TOEFL / IELTS / BUEPT dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">İki kişinin konuşmasını dinle, not al, soruları cevapla</h2>
+  $('#stage').innerHTML=(cv?`<span class="eyebrow">Kampüs sohbeti · akademik dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">İki kişinin konuşmasını dinle, not al, soruları cevapla</h2>
   <p class="mut" style="margin:0 0 16px">Bir öğrenci ile hocası (ya da iki öğrenci) bir ödev, araştırma ya da kampüs sorunu hakkında konuşur. İki farklı sesle okunur; bitince 10 soru gelir.</p>${stepsHTML(-1)}`:`<span class="eyebrow">Ders salonu · BUEPT dinleme</span><h2 class="serif" style="margin:6px 0 4px;font-size:28px">Bir ders dinle, not al, soruları notlarınla cevapla</h2>
   <p class="mut" style="margin:0 0 16px">BUEPT'teki gibi: ders sırasında soruları görmezsin, sadece not alırsın. Ders bitince 10 soru gelir.</p>${stepsHTML(-1)}`)+`
   <div class="olab" style="margin:18px 0 8px">Konu</div><div class="chips2">${TOPICS.map(([t],i)=>`<button data-topic="${i}" class="${LEC.topic===i?'on':''}">${t}</button>`).join('')}</div>

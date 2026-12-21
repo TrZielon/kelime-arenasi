@@ -193,3 +193,7 @@ mark{background:var(--sun);color:var(--ink);padding:0 4px;border-radius:6px;box-
   .lnav a.ok em{background:var(--lime);color:var(--ink)}
 }
 .miss.lv{background:var(--sun);color:var(--ink);text-decoration:none}.set a.row{text-decoration:none;color:inherit}
+body.has-alt .feed{bottom:calc(72px + env(safe-area-inset-bottom))}
+body.has-alt .card{height:calc(100dvh - 72px - env(safe-area-inset-bottom))}
+body.has-alt .sheet-bg{bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:1100px){body.has-alt .feed{bottom:0}body.has-alt .card{height:100dvh;padding-bottom:96px}body.has-alt .sheet-bg{bottom:0}}

@@ -165,7 +165,7 @@ const ST=['Liman','Pusula','Dürbün','Seyir Defteri','Fırtına','Sinyal','Fene
 const SEC=[['/akis/seviye/','Seviye testi','Dinleme, okuma, yazma · 45 dk'],['/akis/kamp/','Okuma Kampı','7 okuma soru tipi'],['/akis/sinav/','Sınav','Deneme oluştur ya da PDF sınavını çöz'],['/akis/dergi/','Dergi','Gündem ve araştırma yazıları'],['/akis/dinle/','Dinle & Konuş','Dikte, ders salonu, konuşma koçu'],['/akis/sozluk/','Sözlük','Bağlamıyla öğren'],['/akis/oyunlar/','Oyun Salonu','Hikâyeli ve hızlı oyunlar']];
 function updateTop(){const st=KA.streak(KA.meta()),ex=KA.examDays?KA.examDays():null;
   $('#top').innerHTML=`<a class="logo" href="/akis/" aria-label="Pharos"><img src="/favicon.svg" alt="" width="34" height="34"></a>
-  <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button><button data-tab="bolum">Bölümler</button></nav>
+  <nav class="tabs"><button class="on">Akış</button><button data-tab="rota">Rota</button></nav>
   <div class="tr">${ex!=null&&ex>=0?`<button class="mini exam" data-exam aria-label="Sınava ${ex} gün">${ex}g</button>`:''}<span class="mini fire" aria-label="${st} gün seri">${ic('flame')}${st}</span><button class="mini me" data-tab="ben" aria-label="Hesap ve ayarlar">${ic('user')}</button></div>`}
 function openSheet(k){const s=$('#sheet');let h='';
   if(k==='rota'){const steps=cur?cur.prog.steps:[];const nx=steps.findIndex(v=>!v);
@@ -243,9 +243,12 @@ async function runPrep(fresh){PREP=true;const id=KA.activeId();
 
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwa=e});
 try{localStorage.setItem('ka_akis','1')}catch(e){}
+window.KA_openSheet=openSheet;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['rota','bolum','ben','daha'].includes(h)){openSheet(h==='daha'?'bolum':h);history.replaceState(null,'',location.pathname)}});
 /* ---------- başlat ---------- */
 updateTop();left();
 if(!cur||!pool().length){$('#feed').innerHTML=`<section class="card c-intro"><div class="in"><div class="stk s-date">Başlangıç</div><h1>Akışın boş.<br><span>Önce kelimelerini getir.</span></h1><p class="tipx" style="opacity:.85">Kelimeleri yaz, yapıştır ya da listenin fotoğrafını çek. Anlamlar, örnek cümleler ve paragraflar senin için hazırlanır.</p><div class="estk"><button class="pill yes" data-tab="yeni">Kendi listeni oluştur ${ic('arrow')}</button><button class="pill" data-sample>Örnek akademik liste</button></div><div class="lhwrap">${LH}</div></div></section>`}
 else{append([{k:'intro'}]);more();more();if(/[?&]hazirla=1/.test(location.search)){history.replaceState(null,'',location.pathname);const m=missingOf(cur);if(m.tr+m.s+m.g)runPrep(false)}}
+{const h=location.hash.slice(1);if(['rota','bolum','ben','daha'].includes(h)){setTimeout(()=>openSheet(h==='daha'?'bolum':h),50);history.replaceState(null,'',location.pathname)}}
 updateRight();addEventListener('ka-exam',()=>{updateTop()});
 })();

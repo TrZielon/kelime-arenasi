@@ -54,3 +54,11 @@
 .wsrc-ch{display:flex;flex-wrap:wrap;gap:5px}.wsrc-ch span{font-size:12px;font-weight:800;background:#ffd23f;border:2px solid #0b0b0b;border-radius:999px;padding:2px 9px}
 .wsrc-spin{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:akSpin .8s linear infinite;margin-right:4px}
 @media(max-width:560px){.wsrc-sel{flex:1;max-width:none}.wsrc-go{flex:1 1 100%;justify-content:center}}
+/* alttaki sabit menü */
+#altnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fffaf0;border-top:3px solid #0b0b0b}
+#altnav a{flex:1;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:14px;color:#0b0b0b;text-decoration:none;font:800 11.5px "Figtree",system-ui,sans-serif;opacity:.6}
+#altnav a svg{width:24px;height:24px}
+#altnav a.on{opacity:1;background:#c6f36b;box-shadow:inset 0 0 0 2.5px #0b0b0b}
+#altnav a:active{transform:scale(.94)}
+body.has-alt:not(.alt-off){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:1100px){#altnav{left:50%;right:auto;transform:translateX(-50%);bottom:12px;border:3px solid #0b0b0b;border-radius:22px;box-shadow:0 5px 0 #0b0b0b;padding:6px}#altnav a{min-width:84px}}

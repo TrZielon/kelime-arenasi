@@ -1264,11 +1264,12 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 })();
 /* Uygulamada sınavın adı geçmez: ekrana yazılan her metinde (yapay zekâ çıktıları dahil) sınav adını genel ifadeye çevir */
 (function(){const RX=/(B[UÜ]EPT|BÜYES)/;
-const fix=t=>t.replace(/(?:B[UÜ]EPT|BÜYES)\s+Akademik Örnek Liste/g,'Akademik Örnek Liste')
+const fix=t=>t.replace(/(?:B[UÜ]EPT|BÜYES)\s+Akademik Örnek Liste/g,'Akademik Örnek Liste').replace(/(?:B[UÜ]EPT|BÜYES)\s+temel kelimeler/g,'Temel akademik kelimeler')
   .replace(/(?:B[UÜ]EPT|BÜYES)(?:\/(?:B[UÜ]EPT|BÜYES))?['’](?:ten|den|tan|dan)/g,'sınavdan').replace(/(?:B[UÜ]EPT|BÜYES)['’](?:te|de|ta|da)/g,'sınavda')
   .replace(/(?:B[UÜ]EPT|BÜYES)['’](?:nin|in|ın|un|ün)/g,'sınavın').replace(/(?:B[UÜ]EPT|BÜYES)['’](?:ye|e|ya|a)/g,'sınava').replace(/(?:B[UÜ]EPT|BÜYES)['’](?:yi|i|yı|ı)/g,'sınavı')
   .replace(/(?:B[UÜ]EPT|BÜYES)\s+(tarzı|üslubu|üslubunda|düzeyinde|düzeyindeki|metinleri|reading|okuma|sınavı|sınavına|denemesi|denemeleri)/g,(m,a)=>'sınav '+a).replace(/(?:B[UÜ]EPT|BÜYES)/g,'yeterlik sınavı');
-const walk=n=>{if(n.nodeType===3){if(RX.test(n.nodeValue))n.nodeValue=fix(n.nodeValue);return}if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName))return;
+const SKIP=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;const okT=t=>!(t.parentNode&&SKIP.test(t.parentNode.nodeName));
+const walk=n=>{if(n.nodeType===3){if(okT(n)&&RX.test(n.nodeValue))n.nodeValue=fix(n.nodeValue);return}if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName))return;
   ['placeholder','title','aria-label','alt'].forEach(a=>{const v=n.getAttribute&&n.getAttribute(a);if(v&&RX.test(v))n.setAttribute(a,fix(v))});for(const c of n.childNodes)walk(c)};
-const go=()=>{if(RX.test(document.title))document.title=fix(document.title);walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(RX.test(m.target.nodeValue))m.target.nodeValue=fix(m.target.nodeValue)}else m.addedNodes.forEach(walk)}if(RX.test(document.title))document.title=fix(document.title)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+const go=()=>{if(RX.test(document.title))document.title=fix(document.title);walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(okT(m.target)&&RX.test(m.target.nodeValue))m.target.nodeValue=fix(m.target.nodeValue)}else m.addedNodes.forEach(walk)}if(RX.test(document.title))document.title=fix(document.title)}).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();

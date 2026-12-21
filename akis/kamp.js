@@ -64,7 +64,7 @@ function hub(){
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Akışa dön">${X}</a><span class="stk s-mode">Okuma Kampı</span><span></span>`;
   $('#bar').className='lb';$('#bar').innerHTML='';
   $('#stage').innerHTML=`<div class="hub in">
-    <h1 class="hh">BUEPT'in<br><span>soru tipleri.</span></h1>
+    <h1 class="hh">Sınavın<br><span>soru tipleri.</span></h1>
     <p class="hp">20 Boğaziçi deneme sınavından çıkarılan kalıplar. Paragraflar senin kelimelerinle sıfırdan yazılır, her tur yeni.</p>
     <div class="mcs">${Object.entries(MODES).map(([k,m],i)=>`<button class="mc mc-${k}" data-go="${k}" style="--r:${[-1,1,-.5][i]}deg">
       <span class="stk s-no">0${i+1}</span>${ART[k]}<b>${esc(m.n)}</b><p>${esc(m.d)}</p>

@@ -20,8 +20,8 @@
 .olab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:16px;align-items:start}
 .stage{padding:0;overflow:hidden}
-.bar{height:6px;background:var(--soft)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));transition:width .35s}
+.pbar{height:6px;background:var(--soft)}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));transition:width .35s}
 .sin{padding:26px 28px 28px;min-height:420px;display:flex;flex-direction:column}
 .stop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .stop .eyebrow{margin:0}
