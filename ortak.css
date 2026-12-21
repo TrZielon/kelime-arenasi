@@ -644,7 +644,8 @@ body:has(.ka-modal) .aiw-ban,body:has(.aiw) .aiw-ban{display:none}
 .ka-acc img{object-fit:cover}
 .ka-menu{position:fixed;z-index:120;min-width:240px;padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh2);display:grid;gap:4px;animation:kaFade .12s}
 .km-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:12px;font:700 14px var(--sans,inherit);color:var(--ink);background:transparent;border:0;text-align:left;width:100%}
-.km-ai{cursor:pointer;flex-direction:column;align-items:flex-start;gap:1px}.km-ai:hover{background:var(--soft)}.km-ai small{color:var(--mut);font-weight:600;font-size:12.5px}
+.km-find span{display:flex;align-items:center;gap:8px}.km-find svg{width:17px;height:17px}
+.km-ai,.km-find{cursor:pointer;flex-direction:column;align-items:flex-start;gap:1px}.km-ai:hover,.km-find:hover{background:var(--soft)}.km-ai small,.km-find small{color:var(--mut);font-weight:600;font-size:12.5px}
 .ka-menu .ka-mode button span{display:inline!important}.ka-menu .ka-mode button{padding:0 10px!important}
 @media (max-width:560px){
   .ka-tools>.ka-mode,.ka-tools>.ka-snd-top,.ka-tools>.ka-ai:not(.low){display:none}

@@ -11,7 +11,8 @@ let NOLOOP=false;
 try{const now=Date.now();let nt='';try{nt=performance.getEntriesByType('navigation')[0].type}catch(e){}
   let rf='';try{rf=document.referrer?new URL(document.referrer):''}catch(e){}
   const byLink=rf&&rf.origin===location.origin&&rf.pathname!==location.pathname;
-  if(!byLink)LG.push({t:now,u:location.href.slice(0,70),n:nt});while(LG.length>14)LG.shift();
+  const u0=location.href.slice(0,70);const again=nt==='reload'||LG.some(x=>!x.r&&x.u===u0&&now-x.t<30000);
+  if(!byLink&&again)LG.push({t:now,u:u0,n:nt});while(LG.length>14)LG.shift();
   const until=+localStorage.getItem('ka_noloop')||0;
   if(LG.filter(x=>!x.r&&now-x.t<30000).length>=5&&until<now){localStorage.setItem('ka_noloop',String(now+600000))}
   NOLOOP=(+localStorage.getItem('ka_noloop')||0)>now;
@@ -19,7 +20,7 @@ try{const now=Date.now();let nt='';try{nt=performance.getEntriesByType('navigati
 const why=r=>{try{LG.push({t:Date.now(),r});while(LG.length>14)LG.shift();localStorage.setItem('ka_rl_log',JSON.stringify(LG))}catch(e){}};
 window.KA_WHY=why;window.KA_NOLOOP=()=>NOLOOP;
 if(NOLOOP)addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7c2d12;color:#fff;padding:12px 14px;border-radius:14px;font:600 13px/1.45 system-ui;box-shadow:0 8px 30px #0005';
-  b.innerHTML='Sayfa art arda yenilendiği için otomatik yenilemeyi 10 dakika durdurdum; şimdi rahatça çalışabilirsin. Bu kutunun ekran görüntüsünü Claude\'a gönder:<br><small>Hafıza: '+(window.KA&&KA.storageKB?KA.storageKB():'?')+' KB</small><br><small style="opacity:.85;word-break:break-all">'+LG.slice(-8).map(x=>new Date(x.t).toTimeString().slice(0,8)+' '+(x.r||((x.n||'')+' '+x.u))).join('<br>')+'</small> <button style="margin-left:6px;border:0;border-radius:8px;padding:3px 8px">Kapat</button>';
+  b.innerHTML='Sayfa kendini art arda yeniliyordu. Otomatik yenilemeyi 10 dakika durdurdum; çalışmaya devam edebilirsin, verilerin yerinde. <button style="margin-left:6px;border:0;border-radius:8px;padding:3px 8px">Tamam</button><details style="margin-top:6px;opacity:.85"><summary style="cursor:pointer;font-weight:500">Teknik ayrıntı</summary><small>Hafıza: '+(window.KA&&KA.storageKB?KA.storageKB():'?')+' KB</small><br><small style="word-break:break-all">'+LG.slice(-8).map(x=>new Date(x.t).toTimeString().slice(0,8)+' '+(x.r||((x.n||'')+' '+x.u))).join('<br>')+'</small></details>';
   b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b)});
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
@@ -375,12 +376,52 @@ KA.moreMenu=btn=>{
   const old=document.querySelector('.ka-menu');if(old){old.remove();btn.setAttribute('aria-expanded','false');return}
   const m=KA.mode(),ai=document.getElementById('kaAi');
   const d=document.createElement('div');d.className='ka-menu';d.setAttribute('role','menu');
-  d.innerHTML=`<div class="km-row"><span>Görünüm</span><div class="ka-mode"><button data-m="light" class="${m!=='dark'?'on':''}">${KA.ic('sun')}<span>Açık</span></button><button data-m="dark" class="${m==='dark'?'on':''}">${KA.ic('moon')}<span>Koyu</span></button></div></div>
+  d.innerHTML=`<button class="km-row km-find" data-ka-find><span>${KA.ic('search')} Bölüm bul</span><small>Bütün bölümler ve oyunlar</small></button><div class="km-row"><span>Görünüm</span><div class="ka-mode"><button data-m="light" class="${m!=='dark'?'on':''}">${KA.ic('sun')}<span>Açık</span></button><button data-m="dark" class="${m==='dark'?'on':''}">${KA.ic('moon')}<span>Koyu</span></button></div></div>
   <div class="km-row"><span>Sesler</span><button class="ka-icon-btn" data-ka-snd title="${muted?'Sesi aç':'Sesi kapat'}">${KA.ic(muted?'mute':'sound')}</button></div>
   ${ai?`<button class="km-row km-ai" data-ka-aiw><span>Yapay zekâ</span><small>${ai.classList.contains('on')?'Kendi anahtarın bağlı':'Bugün '+(KA.aiLeft?KA.aiLeft():'')+' ücretsiz hak kaldı · bağla'}</small></button>`:''}`;
   document.body.appendChild(d);btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect();d.style.top=(r.bottom+8)+'px';d.style.right=Math.max(8,innerWidth-r.right)+'px';
 };
+/* ---------- Bölüm bul: tüm sayfalar, oyunlar ve eski adları ---------- */
+const FIND=[
+['Ana sayfa','kelime listesi liste ekle yükle günün rotası liman pusula dürbün seyir defteri fırtına sinyal fener','Listelerin ve günlük rota','index.html'],
+['BUEPT Okuma Kampı','kamp reading','Cümle yerleştirme, vaka, ana fikir','kamp.html'],
+['Cümle Yerleştir','sentence insertion eksik cümle','Okuma Kampı','kamp.html#yer'],
+['Vaka Dosyası','case kavram uygula','Okuma Kampı','kamp.html#vaka'],
+['Ana Fikir Avı','main idea','Okuma Kampı','kamp.html#ana'],
+['Reading Atölyesi','atölye','Paraphrase, referans, bağlam, kelime ailesi','atolye.html'],
+['Paraphrase Avı','doğru yanlış parçada yok true false not given','Reading Atölyesi','atolye.html#par'],
+['İz Sürücü','reference it they this zamir','Reading Atölyesi','atolye.html#iz'],
+['Bağlam Dedektifi','context bilmediğin kelime','Reading Atölyesi','atolye.html#det'],
+['Kelime Ailesi','word family','Reading Atölyesi','atolye.html#fam'],
+['Sınav Odası','kendi sınavım pdf yükle optik fotoğraf kâğıt','PDF sınavını yükle ve çöz','sinav.html'],
+['Sınav oluştur','deneme sınavı mock test','Süreli, tam BUEPT reading denemesi','deneme.html'],
+['Dergi','haber news gündem makale','Gündem, araştırma ve kavram yazıları','haber.html'],
+['Dinle & Konuş','dinleme dikte telaffuz ses ayrımı sesli oku ders salonu kampüs sohbeti ted listening','Dinleme ve telaffuz','dinle.html'],
+['Konuşma Koçu','speaking konuşma ielts sohbet','IELTS tarzı sınav ya da sohbet','konus.html'],
+['Sözlük','dictionary kelime ara anlam','Kelimeyi bağlamıyla öğren','sozluk.html'],
+['Oyun Salonu','oyunlar games','Bütün oyunlar','oyunlar.html'],
+['Okuma Oyunları','lab laboratuvar','Mimar, Sempozyum, Tuzak, Radar, Bütçe','lab.html'],
+['Metin Mimarı','paragraf yapısı','Okuma Oyunları','lab.html#mimar'],
+['Sempozyum: Kim Ne Dedi?','eşleştirme tutum','Okuma Oyunları','lab.html#sempo'],
+['Tuzak Laboratuvarı','çeldirici','Okuma Oyunları','lab.html#tuzak'],
+['Tarama Radarı','scanning','Okuma Oyunları','lab.html#radar'],
+['Kelime Bütçesi','kısa cevap kelime sınırı','Okuma Oyunları','lab.html#butce'],
+['Takımada','arena fethi arena fetih harita ada','Kelime strateji oyunu (eski adı Arena Fethi)','fetih.html'],
+['Dedektif Masası','dava','Hikâyeli okuma oyunu','dava.html'],
+['ARI\'yı Eğit','arı ari','Hikâyeli okuma oyunu','ari.html'],
+['The Impostor: Ravenwood Files','ravenwood impostor','Hikâyeli okuma oyunu','ravenwood.html'],
+['Bağlaç Makası','makas bağlaç tren however therefore','Oyun Salonu','oyunlar.html'],
+['Gizlilik politikası','gizlilik privacy','','gizlilik.html']];
+const fnorm=t=>String(t).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+KA.finder=()=>{
+  const {el,close}=KA.modal(`<span class="eyebrow">Bölüm bul</span><h2 style="margin:6px 0 12px">Nereye gitmek istersin?</h2><input class="input" id="kfq" placeholder="Örnek: dikte, Arena Fethi, sınav" autocomplete="off" style="width:100%"><div id="kfl" style="margin-top:10px;max-height:min(60vh,460px);overflow:auto"></div>`);
+  const q=el.querySelector('#kfq'),l=el.querySelector('#kfl');
+  const draw=()=>{const w=fnorm(q.value).split(/\s+/).filter(Boolean);const r=FIND.filter(f=>{const h=fnorm(f[0]+' '+f[1]+' '+f[2]);return w.every(x=>h.includes(x))});
+    l.innerHTML=r.length?r.map(f=>`<a href="${f[3]}" style="display:block;padding:11px 12px;border-radius:12px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)"><b style="display:block">${f[0]}</b>${f[2]?`<small class="mut">${f[2]}</small>`:''}</a>`).join(''):'<p class="mut" style="padding:10px 4px">Bu adla bir bölüm yok. Başka bir kelime dene.</p>'};
+  q.addEventListener('input',draw);q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=l.querySelector('a');if(a)location.href=a.getAttribute('href')}});
+  l.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.pathname===location.pathname){close();setTimeout(()=>dispatchEvent(new HashChangeEvent('hashchange')),0)}});
+  draw();setTimeout(()=>q.focus(),30)};
 KA.muted=v=>{if(v!==undefined){muted=!!v;S.set('ka_mute',muted?'1':'0');if(muted)KA.stopSpeak();document.querySelectorAll('[data-ka-snd]').forEach(b=>{b.innerHTML=KA.ic(muted?'mute':'sound');b.title=muted?'Sesi aç':'Sesi kapat'})}return muted};
 let ac=null;
 function tone(fs,d,ty,vol){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.005;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*d;o.type=ty;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(1e-4,s);g.gain.exponentialRampToValueAtTime(vol||.12,s+.012);g.gain.exponentialRampToValueAtTime(1e-4,s+d);o.start(s);o.stop(s+d+.03)})}catch(e){}}
@@ -1225,6 +1266,7 @@ document.addEventListener('click',e=>{
   const mo=e.target.closest('.ka-more');if(mo){KA.moreMenu(mo);return}
   if(e.target.closest('[data-ka-aiw]')){document.querySelector('.ka-menu')?.remove();KA.aiWizard&&KA.aiWizard('');return}
   if(!e.target.closest('.ka-menu')){const mm=document.querySelector('.ka-menu');if(mm){mm.remove();document.querySelector('.ka-more')?.setAttribute('aria-expanded','false')}}
+  if(e.target.closest('[data-ka-find]')){document.querySelector('.ka-menu')?.remove();KA.finder();return}
   if(e.target.closest('[data-ka-snd]')){KA.muted(!muted);const l=document.querySelector('.ka-menu [data-ka-snd] + small');return}
 });
 })();
