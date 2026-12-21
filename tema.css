@@ -254,7 +254,7 @@ html[data-tema="rota"] :is(.psg,.pp,.para) mark,html[data-tema="rota"] :is(.psg,
 @media(min-width:900px){html[data-tema="rota"] .t-exam b{font-size:72px}}
 @media(prefers-reduced-motion:reduce){html[data-tema="rota"] *{animation:none!important}}
 body:has(#act:not([hidden])) .t-sw{display:none}
-@media(max-width:899px){html[data-tema="rota"] .today .scene{height:118px}}
+@media(max-width:899px){html[data-tema="rota"] .t-sw{top:70px;bottom:auto}html[data-tema="rota"] .t-sw .t-m{top:calc(100% + 8px);bottom:auto}}
 
 /* ---------- ROTA: bütüncül düzen ---------- */
 html[data-tema="rota"] body{background:radial-gradient(1100px 380px at 50% -160px,color-mix(in srgb,var(--p2) 18%,transparent),transparent 70%),var(--bg)}
@@ -283,7 +283,7 @@ html[data-tema="rota"] .r-l .road-in .prog{animation-name:kaRoadV}
 html[data-tema="rota"] .r-l .rstop{left:var(--vx);top:var(--vy)}
 html[data-tema="rota"] .r-l .rstop .lab,html[data-tema="rota"] .r-l .rstop.up .lab,html[data-tema="rota"] .r-l .rstop.dn .lab{top:8px;bottom:auto;left:77px;width:140px;text-align:left}
 html[data-tema="rota"] .r-l .rstop.dn .lab{left:auto;right:77px;text-align:right}
-@media(min-width:1000px){html[data-tema="rota"] .r-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(min-width:1240px){html[data-tema="rota"] .r-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 /* bölüm sayfalarının üst kartı: deniz yeşili başlık alanı */
 html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty){border:0;color:#fff;background:linear-gradient(155deg,#0f766e,#0b5a54 62%,#083f3b);box-shadow:0 22px 44px -26px #0b5a54cc}
 html[data-tema="rota"] .ka-wrap .card:is(:has(>h1),:has(>.eyebrow+h1),:has(>.tx>h1)):not(.today):not(.empty) :is(h1,h2,h3,b,strong){color:#fff}
