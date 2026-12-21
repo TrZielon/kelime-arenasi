@@ -1,0 +1,190 @@
+/* Pharos · yeni tasarım dili
+   Temel: shadcn/ui (nötr çinko tonları, 1px kenar, sakin tipografi) · Ana sayfa = günün planı (Trainest, Speak)
+   Rota: Speak'in konuşma balonu yolu, sıradaki durak nabız gibi atar · Marka rengi yalnızca vurguda */
+:root,[data-mode="light"]{
+  --bg:#fafafa;--card:#ffffff;--sub:#f4f4f5;--line:#e4e4e7;--line2:#d4d4d8;
+  --fg:#09090b;--fg2:#3f3f46;--mut:#71717a;
+  --brand:#0f766e;--brand2:#14b8a6;--brand-soft:#f0fdfa;--brand-ink:#ffffff;
+  --amber:#f59e0b;--amber-soft:#fffbeb;--ok:#16a34a;--ok-soft:#f0fdf4;
+  --r:14px;--r2:10px;--sh:0 1px 2px #0000000d;--sh2:0 12px 32px -12px #00000026;color-scheme:light
+}
+[data-mode="dark"]{
+  --bg:#09090b;--card:#111113;--sub:#18181b;--line:#27272a;--line2:#3f3f46;
+  --fg:#fafafa;--fg2:#d4d4d8;--mut:#a1a1aa;
+  --brand:#2dd4bf;--brand2:#5eead4;--brand-soft:#042f2e;--brand-ink:#042f2e;
+  --amber:#fbbf24;--amber-soft:#2a1f05;--ok:#4ade80;--ok-soft:#052e16;
+  --sh:0 1px 2px #0006;--sh2:0 12px 32px -12px #000;color-scheme:dark
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 14.5px/1.5 Geist,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+.i{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.muted{color:var(--mut)}
+.lab{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:var(--mut)}
+.t-sw,.aiw-ban{display:none!important}
+
+/* ---------- iskelet: sol ray · içerik · sağ panel ---------- */
+.app{display:grid;grid-template-columns:1fr;min-height:100vh}
+.rail{display:none}
+.main{padding:20px 16px 16px;min-width:0;outline:0}
+.side{padding:0 16px 110px;display:grid;gap:12px;align-content:start}
+@media(min-width:1024px){
+  .app{grid-template-columns:240px minmax(0,1fr) 320px}
+  .rail{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;padding:20px 12px;border-right:1px solid var(--line);background:var(--card)}
+  .main{padding:32px 36px 60px}
+  .side{padding:32px 24px 60px 0;position:sticky;top:0;max-height:100vh;overflow:auto}
+  .tabs{display:none!important}
+}
+@media(min-width:1024px) and (max-width:1279px){.app{grid-template-columns:220px minmax(0,1fr)}.side{grid-column:2;padding:0 36px 60px;grid-template-columns:1fr 1fr;position:static;max-height:none}}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 16px;font-weight:600;font-size:16px}
+.brand img{border-radius:8px}.brand em{font:500 11px "Geist Mono",monospace;font-style:normal;color:var(--brand);background:var(--brand-soft);padding:2px 6px;border-radius:6px}
+.nav{display:grid;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r2);color:var(--fg2);font-weight:500;transition:background .12s,color .12s}
+.nav a:hover{background:var(--sub);color:var(--fg)}
+.nav a.on{background:var(--sub);color:var(--fg)}
+.nav a.on .i{color:var(--brand)}
+.rail-foot{margin-top:auto;display:grid;gap:2px}
+.ghost{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r2);color:var(--mut);font-size:13.5px;text-align:left}
+.ghost:hover{background:var(--sub);color:var(--fg)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:500;color:var(--mut)}
+.tabs a .i{width:22px;height:22px}.tabs a.on{color:var(--fg)}.tabs a.on .i{color:var(--brand)}
+
+/* ---------- başlık ---------- */
+.hd{margin-bottom:20px}
+.date{margin:0 0 4px;color:var(--mut);font-size:13px}
+.hd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hd h1{font-size:30px;letter-spacing:-.035em}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;color:var(--fg2);box-shadow:var(--sh)}
+.chip:hover{border-color:var(--line2)}
+.chip.exam{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));background:var(--amber-soft)}
+.chip.exam b{font-weight:700;color:var(--fg)}
+
+/* ---------- kart ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 18px 6px}
+.card-hd h3{font-size:15px}
+.card-hd .muted{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.link{color:var(--brand);font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+
+/* ---------- düğmeler ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;box-shadow:var(--sh);transition:background .12s,transform .08s}
+.btn:hover{background:var(--sub)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.primary:hover{background:color-mix(in srgb,var(--fg) 86%,var(--bg))}
+.btn.lg{height:46px;padding:0 20px;font-size:15px;border-radius:12px}
+.btn.sm{height:32px;font-size:13px}
+.btn .i{width:16px;height:16px}
+
+/* ---------- sıradaki (tek ana eylem) ---------- */
+.next{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,var(--card),var(--brand-soft));box-shadow:var(--sh);overflow:hidden;margin-bottom:16px}
+.next::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand2) 22%,transparent),transparent 70%);pointer-events:none}
+.nx-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);box-shadow:0 8px 20px -8px var(--brand)}
+.nx-ic .i{width:28px;height:28px}
+.nx-tx h2{font-size:22px;margin:6px 0 2px;letter-spacing:-.03em}.nx-tx p{margin:0;color:var(--mut)}
+.next .btn{grid-column:1/-1;width:100%;position:relative;z-index:1}
+.next.done{grid-template-columns:1fr}
+@media(min-width:640px){.next{grid-template-columns:auto 1fr auto;padding:24px}.next .btn{grid-column:auto;width:auto}.next.done{grid-template-columns:1fr auto}}
+
+/* ---------- plan ve rota ---------- */
+.cols{display:grid;gap:16px}
+@media(min-width:1280px){.cols{grid-template-columns:1fr 1fr;align-items:start}}
+.steps{list-style:none;margin:0;padding:6px 8px 10px}
+.step{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:"b t m" "b r r";column-gap:12px;row-gap:6px;align-items:center;padding:10px;border-radius:12px;transition:background .12s}
+.step:hover{background:var(--sub)}
+.step .box{grid-area:b;width:30px;height:30px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;font:600 13px "Geist Mono",monospace;color:var(--mut);align-self:start}
+.step.ok .box{background:var(--ok);border-color:var(--ok);color:#fff}.step.ok .box .i{width:16px;height:16px}
+.step.cur .box{border-color:var(--amber);color:var(--fg);background:var(--amber-soft)}
+.st-tx{grid-area:t;min-width:0}.st-tx b{display:block;font-weight:600}.st-tx small{color:var(--mut);font-size:12.5px}
+.step.ok .st-tx b{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line2)}
+.step .bar{grid-area:r;height:4px;border-radius:99px;background:var(--sub);overflow:hidden}
+.step .bar i{display:block;height:100%;background:var(--brand);border-radius:inherit}
+.step.ok .bar i{background:var(--ok)}
+.step .min{grid-area:m;font:500 12px "Geist Mono",monospace;color:var(--mut)}
+
+.path{list-style:none;margin:0;padding:8px 12px 14px;position:relative}
+.path li{position:relative}
+.path li:not(:last-child)::before{content:"";position:absolute;left:29px;top:44px;bottom:-8px;width:2px;background:var(--line)}
+.path li.ok:not(:last-child)::before{background:var(--brand)}
+.path a{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:8px;border-radius:12px;transition:background .12s}
+.path a:hover{background:var(--sub)}
+.node{position:relative;width:40px;height:40px;border-radius:14px 14px 14px 4px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--card);color:var(--mut)}
+.path li.ok .node{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.path li.nx .node{background:var(--amber);border-color:var(--amber);color:#1c1300}
+.path li.nx .node::after{content:"";position:absolute;inset:-5px;border-radius:17px 17px 17px 7px;border:2px solid var(--amber);opacity:.6;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{transform:scale(.9);opacity:.7}to{transform:scale(1.18);opacity:0}}
+.p-tx{min-width:0}.p-tx b{display:block;font-weight:600}.p-tx small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
+.path li.nx .p-tx small{color:var(--fg2)}
+.go{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--fg);color:var(--bg)}
+.tag{font:500 11px "Geist Mono",monospace;padding:3px 7px;border-radius:6px;background:var(--sub);color:var(--mut)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* ---------- çalış ---------- */
+.work{margin-top:24px}
+.sec-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}.sec-hd h3{font-size:15px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.wgrid{grid-template-columns:repeat(4,1fr)}}
+.witem{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);transition:border-color .12s,transform .12s}
+.witem:hover{border-color:var(--line2);transform:translateY(-1px)}
+.wi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--sub);color:var(--fg2);flex:none}
+.witem b{display:block;font-weight:600;font-size:14px;line-height:1.25}.witem small{display:block;color:var(--mut);font-size:12px;line-height:1.35;margin-top:2px}
+
+/* ---------- sağ panel ---------- */
+.ex{padding:18px}
+.ex-n{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}.ex-n b{font-size:52px;line-height:1;font-weight:700;letter-spacing:-.05em}.ex-n span{color:var(--mut)}
+.ex-bar{height:6px;border-radius:99px;background:var(--sub);overflow:hidden;margin-bottom:12px}.ex-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#f97316);border-radius:inherit}
+.ex p{margin:8px 0 12px;font-size:13.5px}
+.prog{padding-bottom:16px}
+.pg-main{display:flex;align-items:center;gap:16px;padding:6px 18px 12px}
+.ring .tr{stroke:var(--sub)}.ring .fg{stroke:var(--brand);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.big{display:block;font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1.1}.big span{font-size:15px;color:var(--mut);font-weight:500}
+.kv{margin:0;padding:0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv div{padding:10px;border:1px solid var(--line);border-radius:10px}
+.kv dt{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}.kv dt .i{width:14px;height:14px}
+.kv dd{margin:4px 0 0;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:12px 18px 0}
+.week span{height:28px;border-radius:8px;display:grid;place-items:center;font:500 11.5px "Geist Mono",monospace;color:var(--mut);background:var(--sub)}
+.week span.on{background:var(--brand);color:var(--brand-ink)}.week span.today{outline:1.5px solid var(--amber);outline-offset:1px}
+.wod{padding:18px}
+.wd-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.wd-row b{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.icb{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--fg2)}
+.icb:hover{background:var(--sub)}
+.wod p{margin:2px 0 0;color:var(--fg2)}
+.wod blockquote{margin:12px 0 0;padding-left:12px;border-left:2px solid var(--brand2);font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.6;color:var(--fg2)}
+.lists{padding-bottom:8px}
+.li{display:grid;gap:8px;width:100%;text-align:left;padding:10px 18px}
+.li:hover{background:var(--sub)}
+.li b{display:block;font-weight:600;font-size:13.5px}.li small{color:var(--mut);font-size:12px}
+.li.on b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brand);margin-right:7px;vertical-align:1px}
+.mini{height:4px;border-radius:99px;background:var(--sub);overflow:hidden}.mini i{display:block;height:100%;background:var(--brand)}
+
+/* ---------- boş durum ---------- */
+.empty{padding:32px 24px;text-align:center}
+.em-ic{width:52px;height:52px;margin:0 auto 14px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.empty h2{font-size:20px}.empty p{color:var(--mut);max-width:46ch;margin:8px auto 18px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- ortak.js pencereleri (sınav tarihi) ---------- */
+.ka-modal{position:fixed;inset:0;z-index:90;background:#09090b88;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.ka-modal-box{position:relative;width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);padding:22px}
+.ka-modal-box h2{font-size:19px}.ka-modal-box .eyebrow{font:500 12px "Geist Mono",monospace;text-transform:uppercase;color:var(--mut)}
+.ka-modal-box .mut{color:var(--mut)}
+.ka-modal-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--mut)}
+.ka-modal-x svg{width:18px;height:18px}
+.ka-modal .input{width:100%;height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.ka-modal .row{justify-content:flex-end}
+.ka-modal .btn{height:38px}
+.ka-modal .btn-p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ka-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:95;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13.5px;box-shadow:var(--sh2)}
+
+/* giriş animasyonu */
+.main>*,.side>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.main>*:nth-child(2){animation-delay:.04s}.main>*:nth-child(3){animation-delay:.08s}.main>*:nth-child(4){animation-delay:.12s}
+.side>*:nth-child(2){animation-delay:.06s}.side>*:nth-child(3){animation-delay:.1s}.side>*:nth-child(4){animation-delay:.14s}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ka-foot{display:none!important}
