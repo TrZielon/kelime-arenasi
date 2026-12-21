@@ -343,7 +343,7 @@ const mic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 addEventListener('ka-exam',()=>{try{if(mode<0)renderHome()}catch(e){}});
 /* yeni tasarım önizlemesinden (/yeni/) bir durak açılırsa: #m=N; ders bitince yeni ana sayfaya dön */
 addEventListener('load',()=>{if(/[?&]liste=1/.test(location.search))setTimeout(()=>{const b=document.querySelector('[data-a="new"]');b&&b.click()},500)});
-const mHash=()=>{const m=/^#m=(\d)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{openMode(+m[1]);sessionStorage.setItem('ka_ret','/yeni/')}catch(e){}},350)};addEventListener('load',mHash);addEventListener('hashchange',mHash);
+const mHash=()=>{const m=/^#m=(\d)$/.exec(location.hash);if(!m)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{try{openMode(+m[1]);sessionStorage.setItem('ka_ret','/akis/')}catch(e){}},350)};addEventListener('load',mHash);addEventListener('hashchange',mHash);
 const MODES=[
   {k:'kart',n:'Liman',d:'Yolculuk burada başlar. Kelimeyi örnek cümlesiyle gör, ne kadar emin olduğunu söyle, fener anlamı aydınlatsın. Bilmediklerin geri döner.',x:15},
   {k:'esle',n:'Pusula',d:'Ortadaki anlamın kelimesini pusuladan seç. Altı yön yanınca pusula döner.',x:20},
@@ -539,7 +539,7 @@ function todayHtml(nx){
 // başka cihazdan gelen değişiklikler: sayfayı yeniden yüklemeden ana ekranı tazele (çalışma sırasında dokunma)
 KA.onPulled=()=>{if(mode<0&&!BUSY&&!document.querySelector('.ka-modal-bg,.ka-modal')){try{renderHome()}catch(e){}}return true};
 function renderHome(){
-  try{const r=sessionStorage.getItem('ka_ret')||(KA.yeni&&'/yeni/');if(r&&mode>=0){sessionStorage.removeItem('ka_ret');location.href=r;return}}catch(e){}
+  try{const r=sessionStorage.getItem('ka_ret')||(KA.yeni&&'/akis/');if(r&&mode>=0){sessionStorage.removeItem('ka_ret');location.href=r;return}}catch(e){}
   mode=-1;$('#act').hidden=true;const H=$('#home');H.hidden=false;KA.closeLookup();
   packs=KA.listPacks().map(KA.normPack);
   if(!packs.length){

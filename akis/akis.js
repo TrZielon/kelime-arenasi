@@ -223,6 +223,6 @@ async function runPrep(fresh){PREP=true;const id=KA.activeId();
 /* ---------- başlat ---------- */
 updateTop();left();
 if(!cur||!pool().length){$('#feed').innerHTML=`<section class="card c-intro"><div class="in"><div class="stk s-date">Başlangıç</div><h1>Akışın boş.<br><span>Önce kelimelerini getir.</span></h1><p class="tipx" style="opacity:.85">Kelimeleri yaz, yapıştır ya da listenin fotoğrafını çek. Anlamlar, örnek cümleler ve paragraflar senin için hazırlanır.</p><div class="estk"><button class="pill yes" data-tab="yeni">Kendi listeni oluştur ${ic('arrow')}</button><button class="pill" data-sample>Örnek akademik liste</button></div><div class="lhwrap">${LH}</div></div></section>`}
-else{append([{k:'intro'}]);more();more()}
+else{append([{k:'intro'}]);more();more();if(/[?&]hazirla=1/.test(location.search)){history.replaceState(null,'',location.pathname);const m=missingOf(cur);if(m.tr+m.s+m.g)runPrep(false)}}
 updateRight();addEventListener('ka-exam',()=>{updateTop()});
 })();

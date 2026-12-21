@@ -23,7 +23,7 @@ const MODES=[
   {n:'Sinyal',k:'cumle',x:25,how:'Cümlenin çevirisini seç'},
   {n:'Fener',k:'para',x:35,how:'Paragrafı oku ve özetle'}
 ];
-const HOME='/yeni/';
+const HOME='/akis/';
 
 /* ---------- veri ---------- */
 const packs=KA.listPacks().map(KA.normPack);
@@ -161,7 +161,7 @@ function over(){
 function empty(msg){
   $('#top').innerHTML=`<a class="lx" href="${HOME}" aria-label="Kapat">${ic('x')}</a><div class="lp"><i style="width:0"></i></div>`;
   $('#stage').innerHTML=`<div class="done"><span class="qk">${esc(M.n)}</span><h1>Bu durak henüz hazır değil</h1><p class="muted">${msg}</p></div>`;
-  $('#bar').innerHTML=`<div class="lb-in two"><a class="btn lg" href="${HOME}">Rotaya dön</a><a class="btn primary lg" href="/index.html?ev=1">Listeyi hazırla</a></div>`;
+  $('#bar').innerHTML=`<div class="lb-in two"><a class="btn lg" href="${HOME}">Rotaya dön</a><a class="btn primary lg" href="/akis/?hazirla=1">Listeyi hazırla</a></div>`;
 }
 
 /* ---------- Fener: paragrafı oku, Türkçe özetle, yapay zekâ puanlar ---------- */
