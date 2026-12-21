@@ -94,13 +94,14 @@ async function load(){if(!BANK)BANK=await (await fetch('/konus-banka.json?v=1'))
 function hub(){
   stopAll();location.hash='';
   const H=HIST().slice(-8);
-  $('#main').innerHTML=`<div class="exh"><a class="btn btn-ghost btn-sm" href="/akis/dinle/">${ic('back')}Dinle & Konuş</a></div><section class="card kh"><span class="eyebrow">Dinle & Konuş · Konuşma Koçu</span><h1>İngilizce konuş, yapay zekâ sesli cevap versin</h1><p>Telefon görüşmesi gibi: sen konuşursun, susunca koç sesli cevap verir ve seni dinlemeye devam eder. Yazı yok, düğmeye basmak yok. Görüşme bitince neyi daha iyi söyleyebileceğini gösterir.</p></section>
+  const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  $('#main').innerHTML=`<section class="kh2"><h1 class="hh">Konuş.<br><span>Koç dinliyor.</span></h1><p class="hp">Telefon görüşmesi gibi: sen konuşursun, susunca koç sesli cevap verir. Bitince neyi daha iyi söyleyebileceğini gösterir.</p></section>
   <div class="kmodes">
-   <button class="card kmode" data-go="exam" style="--g:#0f766e"><span class="mi">${I.exam}</span><b>Akademik sınav</b><p>IELTS Speaking'deki 3 bölümün aynısı: sınav görevlisi soru sorar, sen konuşursun, sonunda band tahmini alırsın.</p><ul><li>Part 1: kendin ve günlük konular (4-5 dk)</li><li>Part 2: konu kartı, 1 dk hazırlık + 2 dk konuşma</li><li>Part 3: konu üzerine tartışma (4-5 dk)</li></ul></button>
-   <button class="card kmode" data-go="chat" style="--g:#b45309"><span class="mi">${I.chat}</span><b>Serbest sohbet</b><p>İstediğin konuda ya da hazır bir senaryoda doğal bir sohbet. İstersen yapay zekâ cümlelerini anında düzeltir.</p><ul><li>Kampüs, kafe, film, seyahat, mülakat…</li><li>Her cevabın Türkçesi ve sesli okunuşu</li><li>Sohbet sonunda kısa değerlendirme</li></ul></button>
+   <button class="kmode k-exam" data-go="exam"><span class="go">${ARW}</span><span class="mi">${I.exam}</span><b>Akademik sınav</b><p>Sınav görevlisi soru sorar, sen konuşursun. Üç bölüm: kendin, konu kartı, tartışma.</p><div class="tags"><span>3 bölüm</span><span>~12 dk</span><span>band tahmini</span></div></button>
+   <button class="kmode k-chat" data-go="chat"><span class="go">${ARW}</span><span class="mi">${I.chat}</span><b>Serbest sohbet</b><p>İstediğin konuda ya da hazır bir senaryoda doğal sohbet. Cümlelerin anında düzeltilir.</p><div class="tags"><span>kampüs, kafe, mülakat</span><span>Türkçesi yanında</span><span>değerlendirme</span></div></button>
   </div>
-  ${H.length?`<section class="card hist"><span class="eyebrow">Son sınavların · band tahmini</span><div class="bars">${H.map(h=>`<div style="height:${Math.max(10,(h.o/9)*100)}%" title="${new Date(h.d).toLocaleDateString('tr-TR')}"><span>${h.o}</span></div>`).join('')}</div></section>`:''}
-  <p class="mut" style="font-size:13px;margin-top:14px">Band puanı resmî bir IELTS sonucu değil, konuşma dökümüne dayanan bir tahmindir. Telaffuz puanı, ses tanımanın seni ne kadar doğru anladığına dayanır.</p>`;
+  ${H.length?`<section class="hist"><div class="ht">Son sınavların</div><div class="bars">${H.map(h=>`<div style="height:${Math.max(10,(h.o/9)*100)}%" title="${new Date(h.d).toLocaleDateString('tr-TR')}"><span>${h.o}</span></div>`).join('')}</div></section>`:''}
+  <p class="knote">Band puanı resmî bir sonuç değil; konuşma dökümüne dayanan bir tahmin. Telaffuz puanı, ses tanımanın seni ne kadar doğru anladığına dayanır.</p>`;
 }
 function stopAll(){recStop();cStop();KA.stopSpeak();clearInterval(EX.tick)}
 

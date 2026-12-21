@@ -60,7 +60,7 @@ function list(){
   const dn=DONE(),A=ARTS();
   const hist=Object.values(A).sort((a,b)=>(b.at||0)-(a.at||0)).filter(a=>FILTER==='all'||a.type===FILTER);
   const more=(FILTER==='all'?Object.keys(SEED):[FILTER]).flatMap(t=>SEED[t].map(x=>({type:t,title:x[0],tr:x[1]})));
-  $('#main').innerHTML=`<div class="dh"><div><span class="eyebrow">Pharos Dergi · oku, anla, tartış</span><h1>Dünyayı <span class="sq">akademik İngilizceyle<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 6 C 12 1, 20 9, 32 5 S 52 1, 64 5 S 86 9, 99 3"/></svg></span> oku</h1><p>Güncel meseleler, yeni araştırmalar ve sosyal bilimlerin temel kavramları; BUEPT, IELTS ve TOEFL okuma metinleri düzeyinde, sınav tipi sorularla.</p></div>
+  $('#main').innerHTML=`<div class="dh"><div><h1 class="hh">Dergi.<br><span>Dünyayı oku.</span></h1><p>Gündem, yeni araştırmalar ve temel kavramlar; akademik okuma düzeyinde, sınav tipi sorularla.</p></div>
   <div class="dtabs">${[['all','Tümü'],['gundem','Gündem'],['arastirma','Araştırma'],['kavram','Kavram']].map(([k,t])=>`<button class="pill ${FILTER===k?'on':''}" data-f="${k}">${t}</button>`).join('')}</div></div>
   <div class="sech"><h2>${fresh?'Bugünün seçkisi':'Seçki'}</h2><span>${fresh?'Güncel aramayla seçildi · '+new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):DAYBUSY?'<span class="ka-spin"></span> Güncel konular aranıyor…':''}</span></div>
   <div class="feat">${pool.length?pool.map((x,i)=>card(x,i===0)).join(''):'<p class="mut">Bu türde bugün konu yok.</p>'}</div>
