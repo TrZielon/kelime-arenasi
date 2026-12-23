@@ -16,7 +16,7 @@
 .gart .pb{border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)!important;background:var(--lime)!important;color:var(--ink)!important}
 .gbody h3{font:800 25px/1.05 var(--fd)!important;letter-spacing:-.02em}
 .gcats span{color:var(--ink)!important;opacity:.55}
-.gbody .skills span{background:var(--sf,#fff)!important;border:2px solid var(--ink);color:var(--tx,var(--ink))!important}
+.gbody .skills span{background:var(--ksf,#fff)!important;border:2px solid var(--ink);color:var(--ktx,var(--ink))!important}
 #view>.atl a{background:var(--sun)!important;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)!important;border-radius:18px}
 #view>.atl a:nth-child(2){background:var(--lime)!important}
 #view>.atl a b{font:800 18px var(--fd)}
@@ -25,7 +25,7 @@
 .gopts button,.chunks button,.diff button{border:3px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important}
 .gopts button.ok{background:var(--lime)!important}.gopts button.no{background:var(--bad)!important;color:#fff!important}
 .diff button.on{background:var(--sun)!important}
-.howto div{background:var(--sf2,var(--paper))!important;border:2px solid var(--ink);color:var(--tx,inherit)}
-.hud span{background:var(--sf,#fff)!important;border:2px solid var(--ink);color:var(--tx,inherit)}
+.howto div{background:var(--ksf2,var(--paper))!important;border:2px solid var(--ink)}
+.hud span{background:var(--ksf,#fff)!important;border:2px solid var(--ink)}
 .endc .big{font-family:var(--fd)!important}
 .review div{border:2px solid var(--ink)!important}

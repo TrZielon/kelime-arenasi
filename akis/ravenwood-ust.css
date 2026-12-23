@@ -7,7 +7,7 @@ body.rwb{background:#1b1536 radial-gradient(#ffffff14 1.5px,transparent 2px) 0 0
 .title h1{font-size:clamp(36px,9vw,56px)!important;line-height:.98}
 .rbtn{background:var(--lime)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;box-shadow:0 4px 0 #000!important;border-radius:16px!important;font:800 15.5px var(--fb)!important;min-height:50px}
 .rbtn:active{transform:translateY(4px);box-shadow:none!important}
-.rbtn.ghost{background:var(--sf,#fff)!important;color:var(--tx,inherit)}.rbtn.red{background:var(--bad)!important;color:#fff!important}
+.rbtn.ghost{background:var(--ksf,#fff)!important}.rbtn.red{background:var(--bad)!important;color:#fff!important}
 .rbtn.sm{min-height:40px;font-size:14px!important}.rbtn[disabled]{opacity:.45}
 .panel{border:2.5px solid #ffffff33!important;border-radius:22px!important}
 .lbl{font:800 12px var(--fb)!important;letter-spacing:.12em}
@@ -21,7 +21,7 @@ body.rwb{background:#1b1536 radial-gradient(#ffffff14 1.5px,transparent 2px) 0 0
 .part b,.loc b,.voice b,.npc b{font-family:var(--fd)!important}
 .opt2{border:2.5px solid #ffffff55!important;border-radius:16px!important;font-family:var(--fb)!important}
 .opt2:hover{border-color:var(--sun)!important}.opt2.ok{background:var(--lime)!important;color:var(--ink)!important;border-color:var(--ink)!important}
-.chip{border:2.5px solid var(--ink)!important;border-radius:999px!important;background:var(--sf,#fff)!important;color:var(--tx,var(--ink))!important;font:800 14px var(--fb)!important}
+.chip{border:2.5px solid var(--ink)!important;border-radius:999px!important;background:var(--ksf,#fff)!important;color:var(--ktx,var(--ink))!important;font:800 14px var(--fb)!important}
 .chip.sel{background:var(--sun)!important}.chip.used{opacity:.4}
 .gap{border-color:var(--sun)!important}.gap.ok{background:var(--lime)!important;color:var(--ink)!important}.gap.bad{background:var(--bad)!important}
 .tip{border:2.5px solid #ffffff44!important;border-radius:16px!important}.tip.ok{border-color:var(--lime)!important}.tip.no{border-color:var(--bad)!important}

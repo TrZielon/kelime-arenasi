@@ -1,12 +1,12 @@
 /* Koyu görünüm · Akış: zeminler ve kâğıt yüzeyler koyulaşır, renkli çıkartmalar (limon, sarı, pembe…) aynı kalır */
-html[data-tema="koyu"]{color-scheme:dark;--sf:#25252b;--sf2:#1c1c21;--tx:#f3f3f3;
+html[data-tema="koyu"]{color-scheme:dark;--ksf:#25252b;--ksf2:#1c1c21;--ktx:#f3f3f3;
   --card:#25252b;--card2:#1c1c21;--soft:#2e2e35;--mut:#ffffffa6;--ink2:#ffffffd0;--line:#ffffff2e;--line2:#ffffff55;--p-soft:#3a3320;--acc-soft:#3a3320;--ok-soft:#1f3a1a;--bad-soft:#3d1c1f}
-html[data-tema="koyu"] body{background-color:color-mix(in srgb,var(--c,#111) 20%,#0e0e11)!important;background-image:radial-gradient(#ffffff10 1.5px,transparent 2px)!important;background-size:22px 22px!important;color:var(--tx)}
+html[data-tema="koyu"] body{background-color:color-mix(in srgb,var(--c,#111) 20%,#0e0e11)!important;background-image:radial-gradient(#ffffff10 1.5px,transparent 2px)!important;background-size:22px 22px!important;color:var(--ktx)}
 html[data-tema="koyu"] .bar{background:color-mix(in srgb,var(--c,#111) 20%,#0e0e11)!important}
 html[data-tema="koyu"] #altnav{background:#16161a!important;border-top-color:#000!important}
 html[data-tema="koyu"] #altnav a{color:#ffffffb0}
 html[data-tema="koyu"] #altnav a.on{color:var(--ink)}
-html[data-tema="koyu"] input,html[data-tema="koyu"] select,html[data-tema="koyu"] textarea{color:var(--tx)}
+html[data-tema="koyu"] input,html[data-tema="koyu"] select,html[data-tema="koyu"] textarea{color:var(--ktx)}
 html[data-tema="koyu"] ::placeholder{color:#ffffff70}
 html[data-tema="koyu"] .seg2{background:#ffffff1a!important}
 html[data-tema="koyu"] .seg2 a:not(.on){color:#ffffffc0!important}

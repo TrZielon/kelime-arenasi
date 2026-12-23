@@ -11,7 +11,7 @@ body[data-ton="gece"] .pg canvas{filter:invert(.88) hue-rotate(180deg) sepia(.18
 body[data-ton="gece"] .pg .pgno{color:#ffffff80}
 /* çevredeki çerçeveler: kalın mürekkep yerine ince, gölgesiz */
 body[data-ton] .exbar,body[data-ton] #sheet,body[data-ton] .sheet,body[data-ton] #hint{border-width:1.5px!important;border-color:#0b0b0b2e!important;box-shadow:0 1px 3px #0000000f!important}
-body[data-ton] .exbar{backdrop-filter:blur(8px);background-color:color-mix(in srgb,var(--sf,#fff) 88%,transparent)!important}
+body[data-ton] .exbar{backdrop-filter:blur(8px);background-color:color-mix(in srgb,var(--ksf,#fff) 88%,transparent)!important}
 body[data-ton] #hint{background:#fbf3d6!important}
 body[data-ton] .btn,body[data-ton] .input,body[data-ton] .textarea,body[data-ton] .select{box-shadow:none!important}
 body[data-ton="gece"] .exbar,body[data-ton="gece"] #sheet,body[data-ton="gece"] .sheet,body[data-ton="gece"] #hint{border-color:#ffffff1f!important}
