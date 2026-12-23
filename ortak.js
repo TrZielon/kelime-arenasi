@@ -1288,7 +1288,7 @@ const bgL=el=>{for(let e=el;e&&e!==document.documentElement;e=e.parentElement){c
 let q=0;const run=()=>{q=0;if(!on())return;
   document.querySelectorAll('body *:not(script):not(style):not(svg *)').forEach(el=>{
     let has=false;for(const n of el.childNodes){if((n.nodeType===3&&n.nodeValue.trim())||n.nodeName==='svg'){has=true;break}}if(!has)return;
-    const cs=getComputedStyle(el);if(cs.display==='none')return;const fc=P(cs.color);if(!fc)return;
+    if(el.closest('.textLayer,.annotationLayer'))return;const cs=getComputedStyle(el);if(cs.display==='none')return;const fc=P(cs.color);if(!fc||fc[3]<.2)return;
     const b=bgL(el),t=Lu(fc),cr=(Math.max(b,t)+.05)/(Math.min(b,t)+.05);
     if(cr<3){el.style.setProperty('color',b>.35?'#0b0b0b':'#f3f3f3','important');el.dataset.kx='1'}
   })};
