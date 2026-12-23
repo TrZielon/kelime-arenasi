@@ -23,3 +23,10 @@ body[data-ton="gece"] #hint{background:#2a2617!important;color:#f3ead0!important
 /* 6+ şıklı sorular cevap kâğıdına sığsın; etiket gerekirse alt satıra geçsin */
 .qrow{flex-wrap:wrap;row-gap:4px}
 .bub{flex-wrap:wrap;row-gap:5px;min-width:0}
+/* sayfada görünmeyen şık harfi: halkanın içinde küçük harf etiketi */
+.mk.lbl{display:grid;place-items:center}
+.mk.lbl::before{content:attr(data-l);inset:auto;position:static;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font:800 10.5px/1 var(--fb);color:#4b4636;background:#f7f0e1;box-shadow:0 0 0 1.3px #8a8270}
+.mk.lbl:hover::before{background:#e9e0c8;box-shadow:0 0 0 1.5px #4b4636}
+body[data-ton="gece"] .mk.lbl::before{background:#2a2823;color:#e9e1cc;box-shadow:0 0 0 1.3px #8a8270}
+/* pencere.css'teki .mk (mini kart) kuralı sayfadaki şık halkalarına karışmasın: harfler görünsün */
+.qlay .mk{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;max-width:none!important;color:inherit!important}
