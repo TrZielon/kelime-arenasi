@@ -114,3 +114,19 @@
 /* okuma ilerlemesi */
 .rprog{position:fixed;left:0;right:0;top:0;height:6px;z-index:200;background:#0b0b0b1a}
 .rprog i{display:block;height:100%;width:0;background:var(--ink);transition:width .12s linear}
+
+/* ================= Okuyucu düzeni (yeniden kuruldu) =================
+   geniş ekranda metin + yanında sabit soru kartı: kanıt ve soru aynı anda görünür */
+.rgrid{display:block}
+.rside .quiz{margin-top:26px}
+#fsz{font-family:var(--fr);font-weight:700}
+#fszv{font:800 11px var(--fb);opacity:.6;margin-left:2px}
+@media(min-width:1040px){
+  .reader{max-width:1180px}
+  .reader>.rh,.reader>.rtools,.reader>.btn{max-width:720px}
+  .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}
+  .rside{position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;padding-bottom:8px}
+  .rside .quiz{margin-top:14px}
+  .reader .think,.reader .srcs,.reader>.note2{max-width:720px}
+  .rtools{position:sticky}
+}

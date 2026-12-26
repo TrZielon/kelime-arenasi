@@ -96,7 +96,10 @@ function drawSide(){
   <div class="tips">${tip}</div>`;
 }
 function cur(){return SES.list[SES.i]}
-function say(t,r){KA.speak(t,(r||1)*CFG.rate)}
+function say(t,r){KA.speak(t,(r||1)*CFG.rate);const d=document.getElementById('deck');if(d){d.classList.add('playing');clearTimeout(say.t);say.t=setTimeout(()=>{const e=document.getElementById('deck');e&&e.classList.remove('playing')},Math.min(9000,500+String(t).length*70/((r||1)*CFG.rate)))}}
+// oturuma dokununca odak düzenine geç (başlık küçülür, alt menü gizlenir, cevap çubuğu sabitlenir)
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#stage'))document.body.classList.add('dfocus')},true);
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#stage'))document.body.classList.add('dfocus')});
 function draw(){
   drawTop();
   document.body.dataset.long=(CFG.mode==='lec'||CFG.mode==='conv')?'1':'';
@@ -106,17 +109,18 @@ function draw(){
   if(SES.done)return drawEnd();
   ({dict:drawDict,speak:drawSpeak,pairs:drawPairs,nums:drawNums})[CFG.mode]();
 }
-const head=t=>`<div class="stop"><span class="eyebrow">${t}</span><span class="cnt">${SES.i+1} / ${SES.list.length}</span></div>`;
+const segsHTML=()=>SES.list.map((_,k)=>`<i class="${SES.r&&SES.r[k]===1?'ok':SES.r&&SES.r[k]===0?'no':''}${k===SES.i?' cur':''}"></i>`).join('');
+const head=t=>`<div class="hud"><div class="segs2" id="segs2" aria-label="İlerleme ${SES.i+1} / ${SES.list.length}">${segsHTML()}</div><div class="hrow"><span class="htask">${t}</span><span class="hsc" id="hsc"><b>${SES.ok}</b> doğru<em>·</em><b>${SES.streak}</b> seri<em>·</em>${SES.i+1}/${SES.list.length}</span></div></div>`;
+function hudUp(){const g=document.getElementById('segs2');if(g)g.innerHTML=segsHTML();const h=document.getElementById('hsc');if(h)h.innerHTML=`<b>${SES.ok}</b> doğru<em>·</em><b>${SES.streak}</b> seri<em>·</em>${SES.i+1}/${SES.list.length}`}
 /* ---------- 1. Dinle ve yaz ---------- */
 function drawDict(){
   const x=cur(),sent=CFG.unit==='sent',T=sent?x.s:x.en;
   $('#stage').innerHTML=head(sent?'Duyduğun cümleyi yaz':'Duyduğun kelimeyi yaz')+`<div class="center-col">
-    <button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
-    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button><button class="btn btn-ghost btn-sm" id="hint">İpucu</button></div>
+    <div class="deck" id="deck"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
+    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button><button class="btn btn-ghost btn-sm" id="hint">İpucu</button></div></div>
     <div class="mask" id="mask"></div>
     <div class="ans">${sent?'<textarea id="in" rows="3" placeholder="Duyduğun cümleyi yaz…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>':'<input id="in" placeholder="Kelimeyi yaz…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'}</div>
-    <div id="fbx" style="width:100%;display:flex;justify-content:center"></div>
-    <div class="acts2" id="acts"><button class="btn btn-p btn-lg" id="check">${ic('check')}Kontrol et</button><button class="btn btn-ghost" id="skip">Bilmiyorum</button></div>
+    <div class="dock" id="dock"><div id="fbx"></div><div class="acts2" id="acts"><button class="btn btn-p btn-lg" id="check">${ic('check')}Kontrol et</button><button class="btn btn-ghost" id="skip">Bilmiyorum</button></div></div>
   </div>`;
   const play=r=>{$('#play').classList.remove('pulse');void $('#play').offsetWidth;$('#play').classList.add('pulse');say(T,r)};
   $('#play').onclick=()=>play(1);$('#slow').onclick=()=>play(.7);
@@ -142,19 +146,18 @@ function checkDict(skip){
     ${sent&&x.tr?`<div class="tr" style="margin-top:8px">Anahtar kelime: <b>${esc(x.en)}</b> · ${esc(x.tr)}</div>`:''}</div>`;
   seeFb();
 }
-function seeFb(){setTimeout(()=>{const a=$('#acts');if(a&&a.getBoundingClientRect().bottom>innerHeight-80)a.scrollIntoView({behavior:'smooth',block:'center'})},60)}
+function seeFb(){setTimeout(()=>{if(getComputedStyle(document.getElementById('dock')||document.body).position==='fixed')return;const a=$('#acts');if(a&&a.getBoundingClientRect().bottom>innerHeight-80)a.scrollIntoView({behavior:'smooth',block:'center'})},60)}
 /* ---------- 2. Sesli oku ---------- */
 function drawSpeak(o={}){
   const x=cur(),sent=o.sent!==undefined?o.sent:CFG.unit==='sent',T=sent?x.s:x.en;
   SES.sent=sent;
   $('#stage').innerHTML=head(sent?'Cümleyi sesli oku':'Kelimeyi sesli oku')+`<div class="center-col">
-    <p class="target ${sent?'sent':'serif'}">${esc(T)}</p>${!sent&&x.tr?`<div class="ttr">${esc(x.tr)}</div>`:''}
+    <div class="deck spk" id="deck"><p class="target ${sent?'sent':'serif'}">${esc(T)}</p>${!sent&&x.tr?`<div class="ttr">${esc(x.tr)}</div>`:''}
     <div class="minis"><button class="btn btn-ghost btn-sm" data-say="${esc(T)}">${ic('sound')}Doğrusunu dinle</button><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button></div>
     <button class="mic" id="mic" aria-label="Konuşmaya başla">${I.mic}</button>
-    <div class="heard" id="heard">${SR?'Mikrofona dokun ve oku':''}</div>
+    <div class="heard" id="heard">${SR?'Mikrofona dokun ve oku':''}</div></div>
     ${SR?'':`<div class="warnbox">Bu tarayıcı konuşma tanımayı desteklemiyor. Puan için Chrome ya da Safari kullan. Yine de sesini kaydedip doğrusuyla karşılaştırabilirsin.</div>`}
-    <div id="fbx" style="width:100%;display:flex;justify-content:center"></div>
-    <div class="acts2" id="acts"><button class="btn btn-ghost" id="skip">Geç</button></div>
+    <div class="dock" id="dock"><div id="fbx"></div><div class="acts2" id="acts"><button class="btn btn-ghost" id="skip">Geç</button></div></div>
   </div>`;
   $('#slow').onclick=()=>say(T,.7);
   $('#mic').onclick=()=>REC?stopRec():startRec(T,sent);
@@ -205,11 +208,10 @@ function selfJudge(){
 function drawPairs(){
   const x=cur(),opts=Math.random()<.5?[x.a,x.b]:[x.b,x.a];
   $('#stage').innerHTML=head('Hangisini duydun?')+`<div class="center-col">
-    <button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
-    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button></div>
+    <div class="deck" id="deck"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
+    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button></div></div>
     <div class="pairs">${opts.map(w=>`<button class="pair" data-pick="${esc(w)}"><b>${esc(w)}</b><i>${esc(w===x.a?x.ipa.split('·')[0]:x.ipa.split('·')[1]||'')}</i></button>`).join('')}</div>
-    <div id="fbx" style="width:100%;display:flex;justify-content:center"></div>
-    <div class="acts2" id="acts"></div>
+    <div class="dock" id="dock"><div id="fbx"></div><div class="acts2" id="acts"></div></div>
   </div>`;
   const play=r=>{$('#play').classList.remove('pulse');void $('#play').offsetWidth;$('#play').classList.add('pulse');say(x.ans,r)};
   $('#play').onclick=()=>play(1);$('#slow').onclick=()=>play(.7);
@@ -250,11 +252,10 @@ function drawNums(){
   const x=cur();
   $('#stage').innerHTML=head('Duyduğunu rakam ya da kelimeyle yaz')+`<div class="center-col">
     <span class="tag">${esc(x.cat)}</span>
-    <button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
-    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button></div>
+    <div class="deck" id="deck"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="bigplay" id="play" aria-label="Dinle">${ic('sound')}</button>
+    <div class="minis"><button class="btn btn-ghost btn-sm" id="slow">${I.turtle}Yavaş</button></div></div>
     <div class="ans"><input id="in" placeholder="${x.cat==='İsim hecele'?'İsmi yaz…':'Örn. 15, 1984, 7:45, $12.99'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="${/İsim|Tarih/.test(x.cat)?'text':'text'}"></div>
-    <div id="fbx" style="width:100%;display:flex;justify-content:center"></div>
-    <div class="acts2" id="acts"><button class="btn btn-p btn-lg" id="check">${ic('check')}Kontrol et</button><button class="btn btn-ghost" id="skip">Bilmiyorum</button></div>
+    <div class="dock" id="dock"><div id="fbx"></div><div class="acts2" id="acts"><button class="btn btn-p btn-lg" id="check">${ic('check')}Kontrol et</button><button class="btn btn-ghost" id="skip">Bilmiyorum</button></div></div>
   </div>`;
   const play=r=>{$('#play').classList.remove('pulse');void $('#play').offsetWidth;$('#play').classList.add('pulse');say(x.say,r)};
   $('#play').onclick=()=>play(1);$('#slow').onclick=()=>play(.7);
@@ -467,6 +468,7 @@ function vocBind(v){$('#stage').querySelectorAll('[data-voc]').forEach(b=>b.oncl
 
 /* ---------- Ortak ---------- */
 function score(ok,m){
+  (SES.r=SES.r||[])[SES.i]=ok?1:0;setTimeout(hudUp,0);
   if(ok){KA.logDay&&KA.logDay(1,"konus");SES.ok++;SES.streak++;SES.best=Math.max(SES.best,SES.streak);KA.sfx&&KA.sfx.ok()}
   else{SES.streak=0;SES.miss.push(m);KA.sfx&&KA.sfx.bad()}
   drawSide();

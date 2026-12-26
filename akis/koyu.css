@@ -14,3 +14,5 @@ html[data-tema="koyu"] img:not([src$=".svg"]):not([src*="favicon"]){filter:brigh
 /* seçili durumlar: mürekkep zemin koyuda kaybolmasın */
 html[data-tema="koyu"] .on:not(#altnav a):not(.ka-ai):not(.cur):not(.sn){background-color:var(--lime)!important;color:var(--ink)!important;border-color:var(--ink)}
 html[data-tema="koyu"] .on:not(#altnav a):not(.ka-ai) svg{color:var(--ink)}
+/* lab oyunları: oyun rengindeki üst bant ve alt düğme çubuğu koyu zemine uysun */
+html[data-tema="koyu"] body[data-g] .top2,html[data-tema="koyu"] body[data-g] .cta{background:color-mix(in srgb,var(--c,#111) 20%,#0e0e11)!important;border-color:#000!important}

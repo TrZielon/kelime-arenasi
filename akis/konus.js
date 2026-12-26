@@ -234,22 +234,22 @@ async function examEval(silent){
   const B={fc:hb(j.band.fc),lr:hb(j.band.lr),gra:hb(j.band.gra),p:hb(j.band.p)};const ov=hb(j.band.overall!=null?j.band.overall:(B.fc+B.lr+B.gra+B.p)/4);
   const H=HIST();H.push({d:Date.now(),o:ov});KA.store.set('ka_konus',H.slice(-20));try{KA.addXp(20)}catch(e){}
   const L=a=>(Array.isArray(a)?a:[]);
-  $('#main').innerHTML=head()+`<section class="card room"><span class="eyebrow">Sonuç · band tahmini</span>
-  <div class="bands"><div class="band ov"><b>${ov}</b><span>Genel</span></div><div class="band"><b>${B.fc}</b><span>Akıcılık ve tutarlılık</span></div><div class="band"><b>${B.lr}</b><span>Kelime çeşitliliği</span></div><div class="band"><b>${B.gra}</b><span>Dilbilgisi</span></div><div class="band"><b>${B.p}</b><span>Telaffuz*</span></div></div>
-  <div class="stat"><span>${st.w} kelime</span>${st.wpm?`<span>${st.wpm} kelime/dk</span>`:''}<span>${st.fil} dolgu kelimesi (um, like…)</span><span>${st.uniq} farklı kelime</span>${st.p2s?`<span>Part 2: ${mm(st.p2s)}</span>`:""}</div>
-  <p style="margin:12px 0 0;line-height:1.6">${esc(j.ozet||'')}</p>
-  ${L(j.guclu).length?`<div class="rsec"><h3>Güçlü yönlerin</h3><ul>${L(j.guclu).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  ${L(j.gelisim).length?`<div class="rsec"><h3>Geliştirmen gerekenler</h3><ul>${L(j.gelisim).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  ${L(j.duzelt).length?`<div class="rsec"><h3>Daha doğru ve doğal söyleyiş</h3><div class="fix">${L(j.duzelt).map(d=>`<div><s>${esc(d.sen)}</s> → <ins>${esc(d.daha_iyi)}</ins> <button class="btn btn-ghost btn-sm" data-say="${esc(d.daha_iyi)}" style="min-height:28px;padding:2px 8px">${I.play}</button><small>${esc(d.neden||'')}</small></div>`).join('')}</div></div>`:''}
-  ${L(j.kelime).length?`<div class="rsec"><h3>Kelimeni yükselt</h3><div class="fix">${L(j.kelime).map(k=>`<div><b>${esc(k.sen)}</b> → <ins>${esc(k.oneri)}</ins><small lang="en">${esc(k.ornek||'')}</small></div>`).join('')}</div></div>`:''}
-  ${j.ornek_cevap&&j.ornek_cevap.cevap?`<div class="rsec"><h3>Band 8 örnek cevap</h3><div class="fix"><div><b lang="en">${esc(j.ornek_cevap.soru||'')}</b><br><span lang="en">${esc(j.ornek_cevap.cevap)}</span><br><button class="btn btn-ghost btn-sm" data-say="${esc(j.ornek_cevap.cevap)}" style="margin-top:6px">${I.play}Dinle</button></div></div></div>`:''}
-  ${L(j.ipuclari).length?`<div class="rsec"><h3>IELTS taktikleri</h3><ul>${L(j.ipuclari).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  const lvl=ov>=7?'Çok iyi':ov>=6?'İyi':ov>=5?'Gelişiyor':'Başlangıç';
+  $('#main').innerHTML=head()+`<div class="res">
+  <section class="rhero"><div class="rbig"><b>${ov}</b><span>band tahmini</span></div><div class="rtxt"><span class="rlv">${lvl}</span><p>${esc(j.ozet||'')}</p>
+   <div class="rchips"><span>${st.w} kelime</span>${st.wpm?`<span>${st.wpm} kelime/dk</span>`:''}<span>${st.fil} dolgu (um, like…)</span><span>${st.uniq} farklı kelime</span>${st.p2s?`<span>Part 2: ${mm(st.p2s)}</span>`:""}</div></div></section>
+  <section class="rbars">${[['Akıcılık ve tutarlılık',B.fc],['Kelime çeşitliliği',B.lr],['Dilbilgisi',B.gra],['Telaffuz*',B.p]].map(([t,v])=>`<div class="rbar"><span>${t}</span><i><em style="width:${(Number(v)||0)/9*100}%"></em></i><b>${v}</b></div>`).join('')}</section>
+  ${L(j.guclu).length||L(j.gelisim).length?`<section class="rtwo">${L(j.guclu).length?`<div class="rgood"><h3>İyi gidenler</h3><ul>${L(j.guclu).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${L(j.gelisim).length?`<div class="rwork"><h3>Sıradaki adım</h3><ul>${L(j.gelisim).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</section>`:''}
+  ${L(j.duzelt).length?`<section class="rsec"><h3>Daha doğru ve doğal söyleyiş</h3><div class="fix2">${L(j.duzelt).map(d=>`<div class="fx2"><p class="was" lang="en">${esc(d.sen)}</p><p class="now" lang="en">${esc(d.daha_iyi)} <button class="say3" data-say="${esc(d.daha_iyi)}" aria-label="Dinle">${I.play}</button></p>${d.neden?`<small>${esc(d.neden)}</small>`:''}</div>`).join('')}</div></section>`:''}
+  ${L(j.kelime).length?`<section class="rsec"><h3>Kelimeni yükselt</h3><div class="vup">${L(j.kelime).map(k=>`<div><span class="o" lang="en">${esc(k.sen)}</span><span class="ar">→</span><span class="n" lang="en">${esc(k.oneri)}</span>${k.ornek?`<small lang="en">${esc(k.ornek)}</small>`:''}</div>`).join('')}</div></section>`:''}
+  ${j.ornek_cevap&&j.ornek_cevap.cevap?`<section class="rsec"><h3>Band 8 örnek cevap</h3><div class="model"><b lang="en">${esc(j.ornek_cevap.soru||'')}</b><p lang="en">${esc(j.ornek_cevap.cevap)}</p><button class="btn btn-ghost btn-sm" data-say="${esc(j.ornek_cevap.cevap)}">${I.play}Dinle</button></div></section>`:''}
+  ${L(j.ipuclari).length?`<details class="rsec rdet"><summary>Sınav taktikleri</summary><ul>${L(j.ipuclari).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
   ${transHtml()}
-  <p class="mut" style="font-size:12.5px">* Telaffuz, ses tanımanın seni ne kadar doğru anladığına dayanan kaba bir tahmindir. Band puanları resmî IELTS sonucu değildir.</p>
-  <div class="row" style="gap:8px"><button class="btn btn-p" data-go="exam">${ic('reset')}Yeni sınav</button><button class="btn btn-ghost" data-a="hub">Konuşma Koçu</button></div></section>`;
+  <p class="mut rnote">* Telaffuz, ses tanımanın seni ne kadar doğru anladığına dayanan kaba bir tahmindir. Band puanları resmî bir sınav sonucu değildir.</p>
+  <div class="rcta"><button class="btn btn-ghost" data-a="hub">Konuşma Koçu</button><button class="btn btn-p" data-go="exam">${ic('reset')}Yeni sınav</button></div></div>`;
   KA.sfx.win();
 }
-function transHtml(){return `<details class="rsec"><summary style="cursor:pointer;font-weight:800">Konuşmanın dökümü</summary><div class="trans">${EX.log.map(l=>`<p><b>Part ${l.part} · ${esc(l.q)}</b><br>${esc(l.a)} <span class="mut">(${l.sec||0} sn)</span></p>`).join('')}</div></details>`}
+function transHtml(){return `<details class="rsec rdet"><summary>Konuşmanın dökümü</summary><div class="trans">${EX.log.map(l=>`<p><b>Part ${l.part} · ${esc(l.q)}</b><br>${esc(l.a)} <span class="mut">(${l.sec||0} sn)</span></p>`).join('')}</div></details>`}
 
 /* ---------- Serbest sohbet ---------- */
 let CH={};

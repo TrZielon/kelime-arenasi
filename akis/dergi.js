@@ -144,11 +144,11 @@ function reader(a){
   $('#main').innerHTML=`<div class="rprog" aria-hidden="true"><i id="rpi"></i></div><article class="reader tp ${a.type}"><a href="#" class="btn btn-ghost btn-sm">${ic('back')}Dergi</a>
   <div class="rh"><span class="tbadge"><i></i>${t.n}</span><h1>${esc(a.title)}</h1>${a.dek?`<p class="dek">${esc(a.dek)}</p>`:''}
    <div class="rmeta"><span>${Math.max(2,Math.round(words(a)/170))} dk okuma</span><span>·</span><span>B2-C1</span><span>·</span>${a.searched?`<span class="src">✓ Güncel kaynaklarla yazıldı (${(a.sources||[]).length})</span>`:`<span class="nosrc">Genel bilgiyle yazıldı (web araması yok)</span>`}<span>·</span><span>${new Date(a.at).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}</span></div></div>
-  <div class="rtools"><button class="btn btn-ghost btn-sm" id="play">${ic('sound')}Dinle</button><button class="btn btn-ghost btn-sm" data-goq>${ic('check')}Sorulara geç</button></div>
-  <div class="abody" id="body" lang="en">${body}</div>
+  <div class="rtools"><button class="btn btn-ghost btn-sm" id="play">${ic('sound')}Dinle</button><button class="btn btn-ghost btn-sm" id="fsz" aria-label="Yazı boyutu" title="Yazı boyutu">Aa <span id="fszv"></span></button><button class="btn btn-ghost btn-sm" data-goq>${ic('check')}Sorulara geç</button></div>
+  <div class="rgrid"><div class="rcol"><div class="abody" id="body" lang="en">${body}</div>
   <p class="note2" style="margin-top:2px">Bir kelimeye dokun: anlamı açılır, istersen <b>Bilmediklerim</b> listene eklenir. Noktalı altı çizili kelimelerin anlamı hazır gelir.</p>
   ${(a.terms||[]).length?`<section class="terms"><h3>Anahtar kavramlar</h3><div lang="en">${a.terms.map((x,i)=>`<div class="term"><b>${esc(x.en)}</b><span>${esc(x.tr)}</span>${x.def?`<em>${esc(x.def)}</em>`:''}<button data-term="${i}" ${KA.findWord(x.en)?'disabled':''}>${KA.findWord(x.en)?'Listende':'+ Listeme'}</button></div>`).join('')}</div></section>`:''}
-  <section class="card quiz" id="quiz"></section>
+  </div><aside class="rside"><section class="card quiz" id="quiz"></section></aside></div>
   ${a.think?`<div class="think"><span class="qk">Tartışma sorusu · konuşma ve yazma için</span><b>${esc(a.think)}</b><p class="note2" style="margin:8px 0 0">Bu soruyu <a href="/akis/konus/">Konuşma Koçu</a>'nda sesli cevaplayabilir ya da 150 kelimelik bir paragraf yazarak çalışabilirsin.</p></div>`:''}
   ${a.searched&&(a.sources||[]).length?`<section class="card srcs"><h3>Kaynaklar</h3><ol>${a.sources.map(s=>`<li><a href="${/^https?:\/\//i.test(s.u||'')?esc(s.u):'#'}" target="_blank" rel="noopener nofollow">${esc(s.t||'kaynak')}</a></li>`).join('')}</ol>${a.sh?'<div class="gsugg" id="gsugg"></div>':''}<p class="note2" style="margin:10px 0 0">Yazı bu kaynaklardan yararlanılarak özgün olarak yazıldı; cümleler kaynaklardan alınmadı.</p></section>`:''}
   <p class="note2" style="margin-top:16px">Yapay zekâ hata yapabilir. <a href="#" data-redo>Yazıyı yeniden yaz</a></p>
@@ -158,6 +158,7 @@ function reader(a){
   const gs=$('#gsugg');if(gs&&a.sh){try{gs.attachShadow({mode:'open'}).innerHTML=a.sh}catch(e){}}
   // hazır anlamları işaretle
   document.querySelectorAll('#body .tk').forEach(el=>{if(G[el.dataset.w.toLowerCase()])el.classList.add('gl')});
+  {const FS=[['K',17],['O',20],['B',23]];let fi=+(KA.store.get('ka_dergi_fs',1));if(!(fi>=0&&fi<3))fi=1;const ap=()=>{const b=$('#body');if(b)b.style.fontSize=FS[fi][1]+'px';const v=$('#fszv');if(v)v.textContent=FS[fi][0]};ap();const fb=$('#fsz');if(fb)fb.onclick=()=>{fi=(fi+1)%3;KA.store.set('ka_dergi_fs',fi);ap()}}
   QS={a,G,ans:{},i:dn&&dn.ans?Object.keys(dn.ans).length:0};if(dn&&dn.ans){QS.ans=Object.assign({},dn.ans);QS.i=Math.min(QS.i,a.qs.length)}
   drawQuiz();scrollTo(0,0);
 }

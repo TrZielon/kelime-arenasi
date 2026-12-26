@@ -6,7 +6,7 @@ const L=[['/akis/','Akış','feed',p=>p==='/akis/'||p==='/akis/index.html'],['/a
 const n=document.createElement('nav');n.id='altnav';n.setAttribute('aria-label','Ana menü');
 n.innerHTML=L.map(([h,t,i,on])=>`<a href="${h}" class="${on(P)?'on':''}" ${on(P)?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[i]}</svg><span>${t}</span></a>`).join('');
 const put=()=>{document.body.appendChild(n);document.body.classList.add('has-alt');
-  const chk=()=>{const b=document.body,m=b.dataset.m;const foc=/\/akis\/(konus|dergi|pdf)\//.test(P)&&location.hash.length>1;const hide=b.classList.contains('ex')||foc||(m&&m!=='hub'&&m!=='')||!!document.querySelector('.lb.fb');n.hidden=hide;b.classList.toggle('alt-off',hide)};
+  const chk=()=>{const b=document.body,m=b.dataset.m;const foc=/\/akis\/(konus|dergi|pdf)\//.test(P)&&location.hash.length>1;const hide=b.classList.contains('ex')||b.classList.contains('dfocus')||foc||(m&&m!=='hub'&&m!=='')||!!document.querySelector('.lb.fb');n.hidden=hide;b.classList.toggle('alt-off',hide)};
   chk();addEventListener('hashchange',chk);new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class','data-m']});
   n.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='/akis/#daha'&&(P==='/akis/'||P==='/akis/index.html')){e.preventDefault();window.KA_openSheet&&window.KA_openSheet('bolum')}})};
 if(document.body)put();else document.addEventListener('DOMContentLoaded',put);

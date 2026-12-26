@@ -218,7 +218,7 @@ KA.ai=async(prompt,o={})=>{
   await gIn();
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),o.ms||62000);
   try{
-    const r=await netRetry(()=>fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json','x-ka-dev':(KA.uid?KA.uid():'')},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{},o.search?{search:true}:{})),signal:ac.signal}),ac);
+    const r=await netRetry(()=>fetch('/api/claude',{method:'POST',headers:{'content-type':'application/json','x-ka-dev':(KA.uid?KA.uid():''),'x-ka-kind':(o&&o.kind)||''},body:JSON.stringify(Object.assign({prompt,tier:o.tier||'default'},o.image?{image:o.image}:{},o.mode?{mode:o.mode}:{},o.json?{json:true}:{},o.search?{search:true}:{})),signal:ac.signal}),ac);
     if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(SRV[j.error]?SRV[j.error]+(j.detail?' ['+String(j.detail).slice(0,140)+']':''):(j.detail||('Sunucu hatası '+r.status)))}
     {const lf=r.headers.get('x-ka-left');if(lf!=null&&KA.aiSync)KA.aiSync(+lf)}
     const j=await r.json();if(o.search&&j.ground)KA.grounding({groundingMetadata:j.ground},o);return String(j.text||'');
@@ -686,16 +686,18 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|clau
 
 /* ---------- Kendi yapay zekân (kullanıcı anahtarı) ---------- */
 (function(){
-const K='ka_ai',QK='ka_aiq',LIM=10;
+// liste hazırlama (görünmez motor çerçevesi) günlük hakkı değil ayrı bir kotayı kullanır
+const LISTE=/[?&]motor=1\b/.test(location.search);
+const K='ka_ai',QK=LISTE?'ka_aiq_liste':'ka_aiq',LIM=LISTE?40:10;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const wr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const quota=()=>{let o=rd(QK);if(!o||o.d!==today())o={d:today(),n:0};return o};
 const conf=()=>{const c=rd(K);return c&&c.key?c:null};
 KA.aiConf=conf;
-KA.aiLeft=()=>Math.max(0,LIM-quota().n);
+KA.aiLeft=()=>LISTE?10:Math.max(0,LIM-quota().n);
 KA.aiSync=left=>{if(!(left>=0))return;const Q=quota();Q.n=Math.max(Q.n,LIM-left-1);wr(QK,Q)};
-KA.aiLimit=LIM;
+KA.aiLimit=LISTE?10:LIM;
 /* ---------- Sağlayıcılar: ücretsiz ve ücretli yapay zekâ servisleri ----------
    kind: 'gemini' (Google'ın kendi API'si), 'anthropic' (Claude), yoksa OpenAI uyumlu (/chat/completions).
    cors:0 olan servisler tarayıcıdan doğrudan bağlantıya izin vermez; istek sitenin sunucusundan (api/relay) iletilir, kod saklanmaz.
@@ -869,6 +871,7 @@ KA.ai=async(p,o={})=>{
   }
   const Q=quota();
   if(Q.n>=LIM){KA.aiWizard('limit');throw new Error('Bugünkü ücretsiz deneme hakların bitti. Kendi yapay zekânı bağlarsan sınırsız devam edersin.')}
+  if(LISTE)o=Object.assign({},o,{kind:'liste'});
   let r;try{r=await base(p,o)}catch(e){if(/ücretsiz deneme hakların bitti/.test(e.message||'')){const Qx=quota();Qx.n=LIM;wr(QK,Qx);chip();KA.aiWizard('limit')}throw e}
   const Q2=quota();Q2.n++;wr(QK,Q2);chip();
   const left=LIM-Q2.n;

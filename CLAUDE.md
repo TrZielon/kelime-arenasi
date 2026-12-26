@@ -66,7 +66,6 @@ Bu dosya, claude.ai'deki uzun bir sohbetten (Aralık 2026) Claude Code'a devir i
 ## Açık işler (26 Aralık 2026 itibarıyla)
 
 - **Upstash bağlanmadı:** günlük 10 ücretsiz hak şu an sadece tarayıcıda sayılıyor. Kod hazır (`api/claude.js` → `quota()`); kullanıcı Vercel → Storage → Upstash for Redis (Free, Frankfurt) → Connect Project (pharosapp, Production) yapınca yeniden yayınla, canlıda `x-ka-left` başlığını kontrol et.
-- 10 hak sınırı yüzünden 87 kelimelik bir liste (~20 istek) aynı gün tamamlanamıyor; kullanıcıya söylendi, karar onda.
-- Dinle, Konuşma Koçu ve Dergi'nin giriş ekranları ve stilleri sıfırdan; içerdeki alıştırma ekranlarının yapısı ise yeniden giydirme. Kullanıcı tam sıfırdan istiyor.
+- Liste hazırlama (görünmez motor çerçevesi, `?motor=1`) günlük 10 haktan düşmez; ayrı kotası var: cihaz başına günde 40 (`ka_aiq_liste`, sunucuda `x-ka-kind: liste` → `q:l:` anahtarı). IP başına toplam sınır 250.
+- Dinle oturum ekranı (bölmeli ilerleme `.segs2`, koyu dinleme kartı `.deck`, sabit cevap çubuğu `.dock`), Dergi okuyucu (geniş ekranda yanında sabit soru kartı `.rgrid/.rside`, yazı boyutu `ka_dergi_fs`) ve Koç sonuç ekranı (`.res`) yeniden kuruldu. Hâlâ eski yapıda olanlar: Dinle'nin ders/kampüs sohbeti ekranları, Koç'un kurulum ve sınav odası işaretlemesi (stilleri yeni).
 - Gerçek telefonda (iOS Safari) test yapılmadı; kullanıcı ve arkadaşlarıyla deneme önerildi.
-- Lab oyunlarının üst/alt bandı koyu modda açık renk kalıyor (küçük tutarsızlık).
